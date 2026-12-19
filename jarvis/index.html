@@ -10,11 +10,11 @@
 :root{color-scheme:dark;--bg:#03090b;--panel:rgba(10,24,28,.78);--line:rgba(255,181,61,.24);--ink:#f3ead6;--dim:#bba987;--cy:#ffb53d;--warn:#ffcf7a;--bad:#ff8a7a}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-main{max-width:760px;margin:0 auto;padding:16px 16px calc(48px + env(safe-area-inset-bottom))}
+main{max-width:760px;margin:0 auto;padding:10px 16px calc(48px + env(safe-area-inset-bottom))}
 h1{font:700 32px/1.05 'Chakra Petch',sans-serif;margin:0;letter-spacing:.04em}
 h2{font:700 18px/1.2 'Chakra Petch',sans-serif;margin:0 0 8px}
 .core{display:grid;place-items:center;padding:4px 0 0}
-#core{position:relative;display:block;width:min(88vw,400px);aspect-ratio:1;border:0;background:none;padding:0;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#core{position:relative;display:block;width:clamp(200px,min(84vw,100svh - 540px),400px);aspect-ratio:1;border:0;background:none;padding:0;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #holo{width:100%;height:100%;display:block}
 #coreL{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);font:700 14px 'Chakra Petch',sans-serif;letter-spacing:.14em;color:var(--cy);background:rgba(3,9,11,.75);border:1px solid var(--line);border-radius:99px;padding:5px 14px;white-space:nowrap}
 #core:focus-visible,button:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--cy);outline-offset:3px}
@@ -42,14 +42,95 @@ section{background:var(--panel);border:1px solid var(--line);border-radius:16px;
 ul{margin:4px 0 0;padding-left:20px}
 details{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:6px 16px;margin-top:16px}
 summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600;color:var(--cy)}
-#ef pre{white-space:pre-wrap;word-break:break-all}details ol{padding-left:20px}details li{margin:6px 0}code{font:13px ui-monospace,monospace;color:var(--cy)}
+#ef pre{white-space:pre-wrap;word-break:break-all}
+h1{font-size:24px!important;letter-spacing:.06em!important}
+.core{position:relative;display:grid;place-items:center;padding:14px 0 6px;margin-top:4px}
+.core::before{content:"";position:absolute;inset:0;pointer-events:none;--b:rgba(255,181,61,.55);background:
+ linear-gradient(var(--b),var(--b)) 0 0/26px 1px no-repeat,linear-gradient(var(--b),var(--b)) 0 0/1px 26px no-repeat,
+ linear-gradient(var(--b),var(--b)) 100% 0/26px 1px no-repeat,linear-gradient(var(--b),var(--b)) 100% 0/1px 26px no-repeat,
+ linear-gradient(var(--b),var(--b)) 0 100%/26px 1px no-repeat,linear-gradient(var(--b),var(--b)) 0 100%/1px 26px no-repeat,
+ linear-gradient(var(--b),var(--b)) 100% 100%/26px 1px no-repeat,linear-gradient(var(--b),var(--b)) 100% 100%/1px 26px no-repeat,
+ linear-gradient(90deg,var(--b),transparent) 0 50%/12% 1px no-repeat,linear-gradient(270deg,var(--b),transparent) 100% 50%/12% 1px no-repeat}
+#core::before{content:"";position:absolute;inset:7%;border-radius:50%;border:1px solid rgba(120,185,195,.28);pointer-events:none}
+#core{position:relative;display:block;;aspect-ratio:1;border:0;background:none;padding:0;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent}
+
+#coreL{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);font:700 14px 'Chakra Petch',sans-serif;letter-spacing:.14em;color:var(--cy);background:rgba(3,9,11,.85);border:1px solid var(--cy);border-radius:99px;padding:7px 26px;white-space:nowrap;font-size:18px;box-shadow:0 0 0 4px rgba(3,9,11,.9),0 0 0 5px rgba(255,181,61,.45)}
+#coreL::before,#coreL::after{content:"";position:absolute;top:50%;width:30px;height:6px;margin-top:-3px;background:radial-gradient(circle,var(--cy) 2px,transparent 2.5px) var(--d) 50%/6px 6px no-repeat,linear-gradient(rgba(255,181,61,.5),rgba(255,181,61,.5)) 50% 50%/100% 1px no-repeat}
+#coreL::before{right:calc(100% + 6px);--d:0}#coreL::after{left:calc(100% + 6px);--d:100%}
+
+#status{text-align:center;color:var(--ink);min-height:1.5em;margin:4px 0 12px;font:500 20px Inter,sans-serif}
+/* HUD-hörn: guldvinklar i varje hörn */
+.hud{--br:rgba(255,181,61,.7);background:
+ linear-gradient(var(--br),var(--br)) 7px 7px/16px 1px no-repeat,linear-gradient(var(--br),var(--br)) 7px 7px/1px 16px no-repeat,
+ linear-gradient(var(--br),var(--br)) calc(100% - 7px) 7px/16px 1px no-repeat,linear-gradient(var(--br),var(--br)) calc(100% - 7px) 7px/1px 16px no-repeat,
+ linear-gradient(var(--br),var(--br)) 7px calc(100% - 7px)/16px 1px no-repeat,linear-gradient(var(--br),var(--br)) 7px calc(100% - 7px)/1px 16px no-repeat,
+ linear-gradient(var(--br),var(--br)) calc(100% - 7px) calc(100% - 7px)/16px 1px no-repeat,linear-gradient(var(--br),var(--br)) calc(100% - 7px) calc(100% - 7px)/1px 16px no-repeat,
+ var(--panel)}
+.glow{border-color:rgba(255,181,61,.45);box-shadow:0 0 22px rgba(255,181,61,.12)}
+/* transkript */
+.cap{position:relative;border:1px solid var(--line);border-radius:14px;padding:10px 18px;margin:0 0 12px}
+#prov{position:absolute;top:-9px;right:16px;font:600 11px/1 Inter,sans-serif;color:var(--dim);background:var(--bg);padding:2px 8px;border:1px solid var(--line);border-radius:99px;display:inline-flex;gap:5px;align-items:center}
+#prov .dot{width:5px;height:5px;border-radius:50%;background:var(--cy)}
+#capLog{list-style:none;margin:0;padding:0;display:grid;gap:2px;font-size:14px}
+#capLog li{line-height:1.45;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#capLog li b{font-weight:600;color:var(--ink);margin-right:6px}
+#capLog li.j b{color:var(--cy)}
+#capLog li.empty{color:var(--cy);text-align:center;font-size:15px;padding:2px 0}
+/* inmatningsrad */
+form.bar{align-items:center;gap:10px;border:1px solid var(--line);border-radius:16px;padding:10px}
+form.bar:focus-within{border-color:var(--cy)}
+form.bar textarea{border:0;background:transparent;min-height:60px;max-height:140px;padding:4px 2px;resize:none;border-radius:8px;font-size:16px;line-height:1.4}
+form.bar textarea::placeholder{color:var(--dim);font-size:14px;line-height:1.35}
+form.bar textarea:focus-visible{outline:none}
+form.bar .ico{width:48px;height:48px;padding:0;justify-content:center;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:var(--dim);border-radius:12px;flex:none}
+form.bar .ico:hover,form.bar .ico.has{color:var(--cy);border-color:var(--cy)}
+form.bar .ico.has{background:rgba(255,181,61,.14)}
+form.bar .ico svg{width:24px;height:24px}
+form.bar #send{flex:none;border-radius:12px;min-height:48px;padding:0 16px;font-size:16px}
+/* snabbval */
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.quick button{font-size:13.5px;min-height:40px;padding:0 10px;border-radius:10px;border-color:rgba(255,181,61,.45);background:rgba(255,181,61,.06);color:var(--ink);position:relative}
+.quick button::after{content:"";position:absolute;inset:-2px 0}
+.quick button:hover{border-color:var(--cy);color:var(--cy)}
+/* segmentrad */
+.toggles{display:grid;grid-template-columns:repeat(3,1fr);padding:3px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:rgba(255,255,255,.03)}
+.toggles button{justify-content:center;font-size:14px;padding:0 4px;white-space:nowrap;border:0;border-radius:11px;color:var(--ink);position:relative}
+.toggles button+button::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:1px;background:rgba(255,255,255,.16)}
+.toggles button[aria-pressed=true]{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.toggles button[aria-pressed=true]::before,.toggles button[aria-pressed=true]+button::before{display:none}
+.toggles button:hover{color:var(--cy)}
+/* sitrep-list */
+.sitBar{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:14px;padding:10px 14px 10px 18px;margin-top:12px}
+.sitBar h2{margin:0;font-size:15px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#priv{flex:none;white-space:nowrap;font:600 13px Inter,sans-serif;min-height:36px;padding:0 12px;border-radius:99px;border-color:rgba(255,181,61,.6);color:var(--cy);background:transparent;position:relative}
+#priv::after{content:"";position:absolute;inset:-4px 0}
+#priv[aria-pressed=true]{color:var(--bg);background:var(--cy)}
+
+/* sitrep */
+.sHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+#hH{color:var(--cy);font-size:20px}
+.slots[hidden]{display:none}
+.slots{margin-bottom:10px}
+.sHead h2{margin:0}
+.sm{font-size:13px;padding:0 12px}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin:0}
+.slots dt{font-size:12px;color:var(--dim);letter-spacing:.02em}
+.slots dd{margin:2px 0 0;font-size:14px;line-height:1.4;color:var(--ink);overflow-wrap:anywhere}
+.slots dd.none{color:var(--dim)}
+#hBody{margin:0;font-size:15px;color:var(--ink);opacity:.85}
+#imp textarea{width:100%;min-height:90px;font:13px/1.4 ui-monospace,monospace}
+
+.slots dd{color:var(--ink)}
+#q{flex:1;min-height:60px;resize:none}#picL{margin-top:8px}#picL[hidden]{display:none}
+details.hud{padding:6px 16px}
+details ol{padding-left:20px}details li{margin:6px 0}code{font:13px ui-monospace,monospace;color:var(--cy)}
 </style>
 </head>
 <body>
 <main>
 <h1>JARVIS</h1>
-<div class="core"><button id="core" aria-label="Starta live-samtal"><canvas id="holo" aria-hidden="true"></canvas><span id="coreL">LIVE</span></button></div>
-<p id="status" aria-live="polite">Tryck på kärnan för att prata live.</p>
+<div class="core"><button id="core" aria-label="Starta live-samtal"><canvas id="holo" aria-hidden="true"></canvas><span id="coreL">PRATA</span></button></div>
+<p id="status" aria-live="polite">Redo.</p>
 
 <section id="keyBox" hidden>
  <h2>Gemini-nyckel</h2>
@@ -57,18 +138,46 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weig
  <div class="row"><input id="key" type="password" autocomplete="off" placeholder="Klistra in nyckeln" aria-label="Gemini-nyckel"><button id="keySave" class="pri">Spara</button></div>
 </section>
 
-<form id="f">
- <textarea id="q" rows="2" aria-label="Skriv till Jarvis" placeholder="Eller skriv här"></textarea>
- <button class="pri" type="submit">Skicka</button>
-</form>
-<div class="row"><button id="save" type="button">Spara läge</button><button id="copyHand" type="button">Kopiera överlämning</button></div>
+<div class="cap hud glow">
+ <span id="prov" title="Vem som svarar"><span class="dot" aria-hidden="true"></span>Gemini</span>
+ <ol id="capLog" aria-label="Live-transkript"><li class="empty">Live-transkript: Redo för röstinmatning…</li></ol>
+</div>
 
-<section aria-labelledby="hH">
- <h2 id="hH">Senast</h2>
- <div id="hBody" class="muted">Inga anteckningar än.</div>
+<form id="f" class="bar hud glow">
+ <button id="picB" class="ico" type="button" aria-label="Bifoga foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7.5 6.5H4a2 2 0 0 0-2 2V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8.5a2 2 0 0 0-2-2h-3.5Z"/><circle cx="12" cy="13" r="3.5"/></svg></button><input type="file" id="pic" accept="image/*" hidden>
+ <textarea id="q" rows="2" aria-label="Skriv till Jarvis" placeholder="Till exempel: sätt på lugn pluggmusik, eller skriv till Alex att jag är sen"></textarea>
+ <button class="pri" id="send" type="submit">Skicka</button>
+</form>
+<p id="picL" class="muted" hidden></p>
+
+<div class="quick" role="group" aria-label="Snabbval">
+ <button type="button" data-q="rap">Lägesrapport</button><button type="button" data-q="miss">Vad saknas?</button><button type="button" data-q="stop">Pausa/Avbryt</button>
+</div>
+
+<div class="toggles" role="group" aria-label="Lägen"><button id="live" type="button" aria-pressed="false">Live-samtal: av</button><button id="voice" type="button" aria-pressed="true">Röstsvar: på</button><button id="save" type="button">Spara läge</button></div>
+
+<div class="sitBar hud glow"><h2>EchoFrame Sitrep / Handoff</h2><button type="button" id="priv" aria-pressed="false" title="När Privacy är PÅ skickas inga minnen eller överlämningar till AI:n">Privacy: AV</button></div>
+
+<section id="hand" class="hud" aria-labelledby="hH">
+ <div class="sHead"><h2 id="hH">Senast</h2><button type="button" class="sm" id="impB" aria-expanded="false" aria-controls="imp">Importera JSON</button></div>
+ <dl class="slots" hidden>
+  <div><dt>Uppgift / steg</dt><dd id="sTask" class="none">–</dd></div>
+  <div><dt>Saknas</dt><dd id="sMiss" class="none">–</dd></div>
+  <div><dt>Senaste anteckning</dt><dd id="sNote" class="none">–</dd></div>
+  <div><dt>Nästa steg</dt><dd id="sNext" class="none">–</dd></div>
+ </dl>
+ <p id="hBody">Inga anteckningar än. Tryck på Spara läge när du slutar, så minns jag var du var.</p>
+ <div class="row"><button id="copyHand" type="button" class="sm">Kopiera överlämning</button></div>
+ <div id="imp" hidden>
+  <label class="muted" for="impT">Klistra in handoff_*.json eller call_context.json</label>
+  <textarea id="impT" spellcheck="false"></textarea>
+  <div class="row"><button type="button" class="pri" id="impGo">Läs in</button><button type="button" id="impF">Välj fil</button><button type="button" id="impX">Rensa import</button></div>
+  <input type="file" id="impFile" accept=".json,application/json" hidden>
+  <p id="impMsg" class="muted" role="status"></p>
+ </div>
 </section>
 
-<details id="ef">
+<details id="ef" class="hud">
  <summary>Använd Jarvis i Echo Frames</summary>
  <p><b>Live via glasögonen:</b> para ihop Echo Frames med iPhonen via Bluetooth och öppna den här sidan. Tryck på kärnan: du pratar i glasögonens mikrofon och hör Jarvis i deras högtalare. Skärmen måste vara på.</p>
  <p><b>Helt handsfree med Siri:</b> Alexa kan inte svenska, så vi går via Siri. Gör en genväg som heter Jarvis i appen Genvägar:</p>
@@ -142,6 +251,7 @@ const LS=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
 const LSset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const now=()=>new Date().toLocaleString('sv-SE',{dateStyle:'short',timeStyle:'short'});
 const GK='studiepilot.gemini',key=()=>LS(GK)?.key||'';
+let side=LS('jarvis.sitrep'),priv=LS('jarvis.priv')===true,speakOn=LS('jarvis.speak')!==false,pic=null,ctl=null;
 let turns=LS('jarvis.turns')||[],hand=LS('jarvis.hand'),notes=LS('jarvis.notes')||[],busy=false,live=false,model=LS('jarvis.model');
 
 // ---- nyckel
@@ -166,21 +276,38 @@ async function pickModel(){
  model=(ok.find(m=>!/preview|exp/.test(m.name))||ok[0]||{}).name;
  if(!model)throw Error('Hittade ingen passande Gemini-modell.');
  LSset('jarvis.model',model);return model}
-async function gemini(system,msgs){
+async function gemini(system,msgs,img=null,signal){
  const m=await pickModel();
  const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/${m}:generateContent`,{method:'POST',headers:{'content-type':'application/json','x-goog-api-key':key()},
-  body:JSON.stringify({systemInstruction:{parts:[{text:system}]},contents:msgs.map(t=>({role:t.role==='user'?'user':'model',parts:[{text:t.content}]})),generationConfig:{responseMimeType:'application/json',temperature:.7}})});
+  body:JSON.stringify({systemInstruction:{parts:[{text:system}]},contents:msgs.map((t,i)=>({role:t.role==='user'?'user':'model',parts:[{text:t.content},...(img&&i===msgs.length-1?[{inlineData:{mimeType:img.type||'image/jpeg',data:img.data}}]:[])]})),generationConfig:{responseMimeType:'application/json',temperature:.7}}),signal});
  if(r.status===404){model=null;LSset('jarvis.model',null)}
  if(!r.ok)throw Error(r.status===429?'Gemini-kvoten är slut för stunden.':'Gemini svarade inte ('+r.status+').');
  const txt=(await r.json()).candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('')||'';
  try{return JSON.parse(txt)}catch{const a=txt.indexOf('{'),b=txt.lastIndexOf('}');return JSON.parse(txt.slice(a,b+1))}}
 
 // ---- överlämning
-function showHand(){if(!hand)return;const b=$('#hBody');b.className='';b.replaceChildren(
- el('p',{class:'muted',style:'margin:0',text:'Sparad '+(hand.at||'')}),
- el('p',{style:'margin:6px 0 0'},el('b',{text:'Höll på med: '}),hand.doing||'–'),
- el('p',{style:'margin:4px 0 0'},el('b',{text:'Nästa steg: '}),hand.next||'–'),
- ...(hand.open?.length?[el('ul',{},...hand.open.slice(0,5).map(x=>el('li',{text:String(x)})))]:[]))}
+// Senast: importerad JSON (EchoFrame) eller sparad överlämning
+function norm(j){if(!j||typeof j!=='object'||Array.isArray(j))throw Error('Det är inte ett JSON-objekt.');
+ const tm=Array.isArray(j.topMissing)?j.topMissing:[],pct=j.completionPercent,stage=j.stage??j.activeStage??null;
+ const miss=tm.map(m=>typeof m==='string'?m:`${m?.count??''} ${String(m?.id||'').replace(/^minecraft:/,'').replace(/_/g,' ')}`.trim()).filter(Boolean);
+ const o={task:stage?String(stage)+(pct!=null?` (${pct} %)`:''):(j.doing?String(j.doing):null),miss,note:(j.note??j.manualNote??j.watchNote)?String(j.note??j.manualNote??j.watchNote):null,next:j.next?String(j.next):null};
+ if(!o.task&&!o.miss.length&&!o.note&&!o.next)throw Error('Hittade inga fält jag känner igen (stage, topMissing, note, doing, next).');return o}
+const slot=(id,v)=>{const d=$('#'+id);d.textContent=v||'–';d.classList.toggle('none',!v)};
+function showHand(){const s=side||{},h=hand||{};
+ slot('sTask',s.task||h.doing);slot('sMiss',(s.miss?.length?s.miss:h.open||[]).slice(0,4).join(', '));slot('sNote',s.note);slot('sNext',s.next||h.next);
+ $('.slots').hidden=!document.querySelector('.slots dd:not(.none)');
+ const src=[side?'Importerad '+(side.at||''):'',hand?'Sparad '+(hand.at||''):''].filter(Boolean);
+ $('#hBody').textContent=src.length?src.join(' · '):'Inga anteckningar än. Tryck på Spara läge när du slutar, så minns jag var du var.'}
+const impMsg=t=>$('#impMsg').textContent=t;
+$('#impB').onclick=e=>{const o=$('#imp').hidden;$('#imp').hidden=!o;e.currentTarget.setAttribute('aria-expanded',o);if(o)$('#impT').focus()};
+function impRead(txt){try{side={...norm(JSON.parse(txt)),at:now()};LSset('jarvis.sitrep',side);showHand();impMsg('Inläst. Jarvis använder det i nästa svar.');$('#imp').hidden=true;$('#impB').setAttribute('aria-expanded',false)}catch(e){impMsg(e instanceof SyntaxError?'Det är inte giltig JSON. Kolla att hela filen är med.':e.message)}}
+$('#impGo').onclick=()=>impRead($('#impT').value);
+$('#impF').onclick=()=>$('#impFile').click();
+$('#impFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;const t=await f.text();$('#impT').value=t;impRead(t);e.target.value=''};
+$('#impX').onclick=()=>{side=null;LSset('jarvis.sitrep',null);showHand();impMsg('Importen är borttagen.')};
+// privacy
+const pv=$('#priv'),pvSet=()=>{pv.textContent='Privacy: '+(priv?'PÅ':'AV');pv.setAttribute('aria-pressed',priv)};pvSet();
+pv.onclick=()=>{priv=!priv;LSset('jarvis.priv',priv);pvSet();say(priv?'Privacy PÅ: minnen och överlämningar skickas inte till AI:n.':'Privacy AV.')};
 const handText=()=>hand?`Överlämning (${hand.at}): Höll på med: ${hand.doing}. Nästa steg: ${hand.next}.${hand.open?.length?' Lösa trådar: '+hand.open.join('; ')+'.':''}`:'';
 async function saveHandoff(){
  if(!key()){keyUI();say('Lägg in Gemini-nyckeln först.');return}
@@ -193,11 +320,13 @@ $('#save').onclick=saveHandoff;
 $('#copyHand').onclick=async()=>{if(!hand){say('Spara läget först.');return}try{await navigator.clipboard.writeText(handText());say('Kopierat. Klistra in det i Jarvis i Claude så finns det där också.')}catch{say('Kunde inte kopiera.')}};
 
 // ---- röst ut
-function speak(t,done){try{const u=new SpeechSynthesisUtterance(t);u.lang='sv-SE';const v=speechSynthesis.getVoices().find(v=>v.lang==='sv-SE');if(v)u.voice=v;u.onend=u.onerror=()=>done&&done();speechSynthesis.cancel();speechSynthesis.speak(u)}catch{done&&done()}}
+function speak(t,done){if(!speakOn){done&&done();return}try{const u=new SpeechSynthesisUtterance(t);u.lang='sv-SE';const v=speechSynthesis.getVoices().find(v=>v.lang==='sv-SE');if(v)u.voice=v;u.onend=u.onerror=()=>done&&done();speechSynthesis.cancel();speechSynthesis.speak(u)}catch{done&&done()}}
 
 // ---- flöde och åtgärder
 const feed=$('#feed');
-const bubble=(r,t)=>{const b=el('div',{class:'msg '+(r==='user'?'me':'ai'),text:t});feed.prepend(b);return b};
+let capL=[];
+function capShow(){const l=$('#capLog');l.replaceChildren(...(capL.length?capL.map(c=>el('li',{class:c.r==='user'?'u':'j',title:c.t},el('b',{text:c.r==='user'?'Du':'Jarvis'}),c.t.replace(/\s+/g,' '))):[el('li',{class:'empty',text:'Live-transkript: Redo för röstinmatning…'})]))}
+const bubble=(r,t)=>{const b=el('div',{class:'msg '+(r==='user'?'me':'ai'),text:t});feed.prepend(b);capL=[...capL,{r,t:String(t)}].slice(-3);capShow();return b};
 const card=(t,...k)=>{const c=el('div',{class:'card'},el('h3',{text:t}),...k);feed.prepend(c);return c};
 function act(a){
  const t=a?.type;
@@ -219,17 +348,21 @@ Svara ENDAST med JSON: {"say":"det du säger","actions":[...]}. Möjliga actions
 {"type":"remember","text":"något eleven vill att du minns"}
 {"type":"handoff"} när eleven slutar för dagen.
 {"type":"open","app":"..."} eller {"type":"command","cmd":"..."} om eleven vill att något görs på datorn.
-Tid: ${now()}. Senaste överlämning: ${JSON.stringify(hand||{})}. Minnen: ${JSON.stringify(notes.slice(-12).map(n=>n.text))}`;
+Tid: ${now()}. ${priv?'Privacy-läge är PÅ: du har inte elevens minnen eller överlämning. Säg det om frågan kräver dem.':`Senaste överlämning: ${JSON.stringify(hand||{})}. Minnen: ${JSON.stringify(notes.slice(-12).map(n=>n.text))}.${side?' Importerad sitrep: '+JSON.stringify(side).slice(0,600):''}`}`;
 
 async function ask(text){
  text=text.trim();if(!text||busy)return;
  if(!key()){keyUI();say('Lägg in Gemini-nyckeln först.');return}
  busy=true;H.set('think');say('Tänker…');bubble('user',text);turns=[...turns,{role:'user',content:text}].slice(-20);
- try{const j=await gemini(RULES(),turns.slice(-10));const s=String(j?.say||'Okej.');bubble('assistant',s);
+ const f=pic;pic=null;$('#pic').value='';$('#picL').hidden=true;$('#picB').classList.remove('has');
+ try{ctl=new AbortController();
+  // shortcut: fotot skickas i full storlek, nedskalning behövs om Gemini klagar på storleken
+  const img=f?{type:f.type,data:await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(f)})}:null;
+  const j=await gemini(RULES(),turns.slice(-10),img,ctl.signal);const s=String(j?.say||'Okej.');bubble('assistant',s);
   turns=[...turns,{role:'assistant',content:s}].slice(-20);LSset('jarvis.turns',turns);
   (Array.isArray(j?.actions)?j.actions:[]).slice(0,4).forEach(act);
-  busy=false;H.set('speak');speak(s,()=>{if(live)listen();else{say('Redo.');H.set('idle')}})}
- catch(e){turns.pop();busy=false;H.set(live?'listen':'idle');say(e.message||'Något gick fel.');if(live)setTimeout(listen,1500)}}
+  busy=false;H.set('speak');if(speakOn)say('Pratar…');speak(s,()=>{if(live)listen();else{say('Redo.');H.set('idle')}})}
+ catch(e){turns.pop();busy=false;if(ctl?.signal.aborted){H.set('idle');say('Avbrutet.');return}H.set(live?'listen':'idle');say(e.message||'Något gick fel.');if(live)setTimeout(listen,1500)}}
 $('#f').addEventListener('submit',e=>{e.preventDefault();const v=$('#q').value;$('#q').value='';ask(v)});
 $('#q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#f').requestSubmit()}});
 
@@ -243,14 +376,25 @@ function listen(){
   if(!ghost){ghost=el('div',{class:'msg me',style:'opacity:.6'});feed.prepend(ghost)}ghost.textContent=(fin+tmp).trim()};
  rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){stop();say('Safari får inte använda mikrofonen. Tillåt det i Inställningar och försök igen.')}};
  rec.onend=()=>{const t=(fin||ghost?.textContent||'').trim();ghost?.remove();ghost=null;rec=null;if(!live)return;if(t)ask(t);else listen()};
- try{rec.start();H.set('listen');say('Lyssnar… prata bara.')}catch{say('Tryck på kärnan för att prata igen.');stop()}}
-function stop(){live=false;H.set('idle');$('#coreL').textContent='LIVE';try{rec?.abort()}catch{}try{speechSynthesis.cancel()}catch{}ghost?.remove();ghost=null}
+ try{rec.start();H.set('listen');say('Lyssnar…')}catch{say('Tryck på kärnan för att prata igen.');stop()}}
+const lv=$('#live');function liveUI(on){$('#coreL').textContent=on?'AVSLUTA':'PRATA';lv.textContent='Live-samtal: '+(on?'på':'av');lv.setAttribute('aria-pressed',on)}
+function stop(){live=false;liveUI(false);H.set('idle');try{rec?.abort()}catch{}try{speechSynthesis.cancel()}catch{}ghost?.remove();ghost=null}
 $('#core').onclick=()=>{
  if(live){stop();say('Samtalet avslutat.');return}
  if(!SR){say('Den här webbläsaren kan inte lyssna. Öppna sidan i Safari.');return}
  if(!key()){keyUI();say('Lägg in Gemini-nyckeln först.');return}
  try{speechSynthesis.speak(new SpeechSynthesisUtterance(''))}catch{} // låser upp uppläsning på iPhone
- live=true;$('#coreL').textContent='AVSLUTA';listen()};
+ live=true;liveUI(true);listen()};
+lv.onclick=()=>$('#core').click();
+const vb=$('#voice'),vSet=()=>{vb.textContent='Röstsvar: '+(speakOn?'på':'av');vb.setAttribute('aria-pressed',speakOn)};vSet();
+vb.onclick=()=>{speakOn=!speakOn;LSset('jarvis.speak',speakOn);vSet();if(!speakOn)try{speechSynthesis.cancel()}catch{}};
+document.querySelector('.quick').onclick=e=>{const k=e.target.closest('button')?.dataset.q;if(!k)return;
+ if(k==='rap')ask('Ge mig en kort lägesrapport: vad jag höll på med, vad som saknas och nästa steg.');
+ else if(k==='miss')ask('Vad saknas för att jag ska bli klar med det jag håller på med?');
+ else{ctl?.abort();busy=false;stop();say('Pausat.')}};
+$('#picB').onclick=()=>$('#pic').click();
+$('#pic').onchange=e=>{pic=e.target.files[0]||null;$('#picB').classList.toggle('has',!!pic);$('#picB').setAttribute('aria-label',pic?'Foto bifogat, byt foto':'Bifoga foto');$('#picL').hidden=!pic;$('#picL').textContent=pic?'Foto bifogat: '+pic.name:''};
+$('#q').addEventListener('input',e=>{const t=e.target;t.style.height='auto';t.style.height=Math.min(t.scrollHeight,140)+'px'});
 
 showHand();
 if(hand?.next)say('Välkommen tillbaka. Senast: '+hand.next);
