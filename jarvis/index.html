@@ -7,21 +7,23 @@
 <title>Jarvis live</title>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#05080f;--panel:#0b1220;--line:#17324a;--ink:#dceeff;--dim:#8fb0c8;--cy:#3fd8ff;--warn:#ffb347}
-@media(prefers-color-scheme:light){:root{color-scheme:light;--bg:#eef4fa;--panel:#fff;--line:#bfd3e4;--ink:#0b1a2a;--dim:#46627a;--cy:#006f99;--warn:#a35a00}}
+:root{color-scheme:dark;--bg:#03090b;--panel:rgba(10,24,28,.78);--line:rgba(255,181,61,.24);--ink:#f3ead6;--dim:#bba987;--cy:#ffb53d;--warn:#ffcf7a;--bad:#ff8a7a}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 main{max-width:760px;margin:0 auto;padding:16px 16px calc(48px + env(safe-area-inset-bottom))}
 h1{font:700 32px/1.05 'Chakra Petch',sans-serif;margin:0;letter-spacing:.04em}
 h2{font:700 18px/1.2 'Chakra Petch',sans-serif;margin:0 0 8px}
-.core{display:grid;place-items:center;padding:20px 0 8px}
-#core{width:min(62vw,240px);aspect-ratio:1;border-radius:50%;border:0;cursor:pointer;color:var(--bg);font:700 18px 'Chakra Petch',sans-serif;
- background:radial-gradient(circle,#e8fbff 0 18%,var(--cy) 19% 34%,transparent 35% 44%,var(--cy) 45% 47%,transparent 48% 60%,color-mix(in srgb,var(--cy) 55%,transparent) 61% 62%,transparent 63%);
- box-shadow:0 0 60px color-mix(in srgb,var(--cy) 45%,transparent)}
-#core.on{animation:pulse 1.4s ease-in-out infinite}
-@keyframes pulse{50%{box-shadow:0 0 110px color-mix(in srgb,var(--cy) 75%,transparent);transform:scale(1.03)}}
-@media(prefers-reduced-motion:reduce){#core.on{animation:none}}
+.core{display:grid;place-items:center;padding:4px 0 0}
+#core{position:relative;display:block;width:min(88vw,400px);aspect-ratio:1;border:0;background:none;padding:0;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#holo{width:100%;height:100%;display:block}
+#coreL{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);font:700 14px 'Chakra Petch',sans-serif;letter-spacing:.14em;color:var(--cy);background:rgba(3,9,11,.75);border:1px solid var(--line);border-radius:99px;padding:5px 14px;white-space:nowrap}
 #core:focus-visible,button:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--cy);outline-offset:3px}
+body{background:radial-gradient(120% 60% at 50% 0%,#0f2e31 0%,#03090b 65%) fixed,#03090b}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,181,61,.035) 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,rgba(255,181,61,.035) 0 1px,transparent 1px 44px)}
+main{position:relative}
+h1{color:var(--cy);text-shadow:0 0 18px rgba(255,181,61,.55)}
+section,.card,.ai{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.card{box-shadow:0 0 24px rgba(255,181,61,.08) inset}
 #status{text-align:center;color:var(--dim);min-height:1.6em;margin:6px 0 14px}
 form{display:flex;gap:8px}
 textarea,input{flex:1;font:16px/1.4 Inter,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
@@ -43,7 +45,7 @@ ul{margin:4px 0 0;padding-left:20px}
 <body>
 <main>
 <h1>JARVIS</h1>
-<div class="core"><button id="core" aria-label="Starta live-samtal">LIVE</button></div>
+<div class="core"><button id="core" aria-label="Starta live-samtal"><canvas id="holo" aria-hidden="true"></canvas><span id="coreL">LIVE</span></button></div>
 <p id="status" aria-live="polite">Tryck på kärnan för att prata live.</p>
 
 <section id="keyBox" hidden>
@@ -69,6 +71,49 @@ ul{margin:4px 0 0;padding-left:20px}
 
 <script>
 {
+// Holografiskt klot: rutnät, banringar, partiklar och kärna. Läge: idle | listen | think | speak
+function holo(cv){
+ const x=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion: reduce)').matches,TAU=Math.PI*2;
+ let st='idle',t=0,last=0,w=0,spin=0,pulse=.2;
+ const P=Array.from({length:800},()=>{const out=Math.random()<.2;return{la:Math.asin(Math.random()*2-1),lo:Math.random()*TAU,r:out?1.06+Math.random()*.55:1,v:(Math.random()-.5)*.5,s:Math.random()*1.3+.5}});
+ const RINGS=[[1.18,.9,.4,.35],[1.32,-.6,1.2,-.22],[1.08,.2,-1,.5]]; // radie, lutning, roll, fart
+ const SPD={idle:.16,listen:.32,think:1.05,speak:.42};
+ function proj(la,lo,r,yaw,tilt,roll=0){const cl=Math.cos(la);let X=cl*Math.cos(lo+yaw),Y=Math.sin(la),Z=cl*Math.sin(lo+yaw);
+  if(roll){const a=X*Math.cos(roll)-Y*Math.sin(roll);Y=X*Math.sin(roll)+Y*Math.cos(roll);X=a}
+  const c=Math.cos(tilt),s=Math.sin(tilt);return[X*r,Y*c-Z*s,Y*s+Z*c]}
+ function size(){const d=Math.min(devicePixelRatio||1,2);w=cv.clientWidth;if(!w)return;cv.width=cv.height=Math.round(w*d);x.setTransform(d,0,0,d,0,0);draw()}
+ const ro=new ResizeObserver(size);ro.observe(cv);
+ function draw(){
+  if(!w)return;const c=w/2,R=w*.3,tilt=.42;
+  x.globalCompositeOperation='source-over';x.clearRect(0,0,w,w);x.globalCompositeOperation='lighter';
+  const g=x.createRadialGradient(c,c,0,c,c,w*.5);g.addColorStop(0,`rgba(255,170,40,${.16+pulse*.14})`);g.addColorStop(.45,'rgba(255,130,20,.05)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,w,w);
+  // rutnät: framsida och baksida som två banor var
+  const grid=(r,yaw,mer,par,aF,aB)=>{const F=new Path2D(),B=new Path2D();
+   const add=pts=>{for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],p=(a[2]+b[2])>0?F:B;p.moveTo(c+a[0]*R,c+a[1]*R);p.lineTo(c+b[0]*R,c+b[1]*R)}};
+   for(let m=0;m<mer;m++){const lo=m*Math.PI/mer*2,pts=[];for(let i=0;i<=36;i++)pts.push(proj(-Math.PI/2+i*Math.PI/36,lo,r,yaw,tilt));add(pts)}
+   for(let p=1;p<par;p++){const la=-Math.PI/2+p*Math.PI/par,pts=[];for(let i=0;i<=48;i++)pts.push(proj(la,i*TAU/48,r,yaw,tilt));add(pts)}
+   x.strokeStyle=`rgba(255,150,40,${aB})`;x.stroke(B);x.strokeStyle=`rgba(255,205,110,${aF})`;x.stroke(F)};
+  x.lineWidth=1;grid(1,spin,12,8,.55,.14);grid(.48,-spin*1.6,6,4,.35,.1);
+  // banringar med luckor och pärlor
+  RINGS.forEach(([rr,tl,rl,sp],k)=>{const yaw=spin*sp*3+k,F=new Path2D();x.lineWidth=k?1.2:2;
+   for(let i=0;i<96;i++){if(i%12>8)continue;const a=proj(0,i*TAU/96,rr,yaw,tl,rl),b=proj(0,(i+1)*TAU/96,rr,yaw,tl,rl);F.moveTo(c+a[0]*R,c+a[1]*R);F.lineTo(c+b[0]*R,c+b[1]*R)}
+   x.strokeStyle=`rgba(255,190,80,${.45+pulse*.3})`;x.stroke(F);
+   for(let j=0;j<3;j++){const p=proj(0,j*TAU/3+t*sp,rr,yaw,tl,rl);x.fillStyle=`rgba(255,235,180,${.4+.5*(p[2]+1)/2})`;x.beginPath();x.arc(c+p[0]*R,c+p[1]*R,2.2,0,TAU);x.fill()}});
+  // partiklar
+  const swirl=st==='think'?1+.08*Math.sin(t*5):1;
+  for(const p of P){const q=proj(p.la,p.lo,p.r*swirl,spin,tilt),d=(q[2]+1)/2,s=p.s*(.6+d);x.fillStyle=`rgba(255,${180+d*60|0},${90+d*80|0},${.15+.75*d})`;x.fillRect(c+q[0]*R-s/2,c+q[1]*R-s/2,s,s)}
+  // yttre HUD-bågar och skala
+  x.lineWidth=3;[[1.55,spin*-.8,.55],[1.62,spin*.5+2,.3]].forEach(([r,a,len])=>{x.strokeStyle='rgba(255,181,61,.5)';x.beginPath();x.arc(c,c,R*r,a,a+len*Math.PI);x.stroke();x.beginPath();x.arc(c,c,R*r,a+Math.PI,a+Math.PI+len*Math.PI*.6);x.stroke()});
+  x.lineWidth=1;x.strokeStyle='rgba(255,181,61,.28)';const T=new Path2D();for(let i=0;i<72;i++){const a=i*TAU/72+spin*.2,l=i%6?4:9;T.moveTo(c+Math.cos(a)*R*1.45,c+Math.sin(a)*R*1.45);T.lineTo(c+Math.cos(a)*(R*1.45+l),c+Math.sin(a)*(R*1.45+l))}x.stroke(T);
+  // kärna
+  const cr=R*(.14+pulse*.07),k=x.createRadialGradient(c,c,0,c,c,cr*2.6);k.addColorStop(0,'rgba(255,255,245,1)');k.addColorStop(.25,'rgba(255,215,130,.95)');k.addColorStop(.6,'rgba(255,150,30,.35)');k.addColorStop(1,'rgba(0,0,0,0)');
+  x.fillStyle=k;x.beginPath();x.arc(c,c,cr*2.6,0,TAU);x.fill()}
+ function loop(ts){const dt=Math.min(.05,(ts-last)/1000||0);last=ts;t+=dt;spin+=dt*SPD[st];
+  pulse=st==='speak'?.55+.35*Math.abs(Math.sin(t*7))*Math.abs(Math.sin(t*2.3)):st==='think'?.45+.25*Math.sin(t*6):st==='listen'?.35+.15*Math.sin(t*3):.18+.08*Math.sin(t*1.4);
+  if(st==='think')for(const p of P)p.lo+=p.v*dt*3;draw();requestAnimationFrame(loop)}
+ if(!still)requestAnimationFrame(loop);
+ return{set(s){if(s===st||!SPD[s])return;st=s;if(still){pulse={idle:.18,listen:.35,think:.5,speak:.6}[s];draw()}}}}
+const H=holo(document.querySelector("#holo"));
 const $=s=>document.querySelector(s);
 const el=(t,a={},...k)=>{const e=document.createElement(t);for(const[n,v]of Object.entries(a))n==='on'?Object.entries(v).forEach(([x,f])=>e.addEventListener(x,f)):n==='text'?e.textContent=v:e.setAttribute(n,v);e.append(...k);return e};
 const say=t=>$('#status').textContent=t;
@@ -151,12 +196,12 @@ Tid: ${now()}. Senaste överlämning: ${JSON.stringify(hand||{})}. Minnen: ${JSO
 async function ask(text){
  text=text.trim();if(!text||busy)return;
  if(!key()){keyUI();say('Lägg in Gemini-nyckeln först.');return}
- busy=true;say('Tänker…');bubble('user',text);turns=[...turns,{role:'user',content:text}].slice(-20);
+ busy=true;H.set('think');say('Tänker…');bubble('user',text);turns=[...turns,{role:'user',content:text}].slice(-20);
  try{const j=await gemini(RULES(),turns.slice(-10));const s=String(j?.say||'Okej.');bubble('assistant',s);
   turns=[...turns,{role:'assistant',content:s}].slice(-20);LSset('jarvis.turns',turns);
   (Array.isArray(j?.actions)?j.actions:[]).slice(0,4).forEach(act);
-  busy=false;speak(s,()=>{if(live)listen();else say('Redo.')})}
- catch(e){turns.pop();busy=false;say(e.message||'Något gick fel.');if(live)setTimeout(listen,1500)}}
+  busy=false;H.set('speak');speak(s,()=>{if(live)listen();else{say('Redo.');H.set('idle')}})}
+ catch(e){turns.pop();busy=false;H.set(live?'listen':'idle');say(e.message||'Något gick fel.');if(live)setTimeout(listen,1500)}}
 $('#f').addEventListener('submit',e=>{e.preventDefault();const v=$('#q').value;$('#q').value='';ask(v)});
 $('#q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#f').requestSubmit()}});
 
@@ -170,14 +215,14 @@ function listen(){
   if(!ghost){ghost=el('div',{class:'msg me',style:'opacity:.6'});feed.prepend(ghost)}ghost.textContent=(fin+tmp).trim()};
  rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){stop();say('Safari får inte använda mikrofonen. Tillåt det i Inställningar och försök igen.')}};
  rec.onend=()=>{const t=(fin||ghost?.textContent||'').trim();ghost?.remove();ghost=null;rec=null;if(!live)return;if(t)ask(t);else listen()};
- try{rec.start();say('Lyssnar… prata bara.')}catch{say('Tryck på kärnan för att prata igen.');stop()}}
-function stop(){live=false;$('#core').classList.remove('on');$('#core').textContent='LIVE';try{rec?.abort()}catch{}try{speechSynthesis.cancel()}catch{}ghost?.remove();ghost=null}
+ try{rec.start();H.set('listen');say('Lyssnar… prata bara.')}catch{say('Tryck på kärnan för att prata igen.');stop()}}
+function stop(){live=false;H.set('idle');$('#coreL').textContent='LIVE';try{rec?.abort()}catch{}try{speechSynthesis.cancel()}catch{}ghost?.remove();ghost=null}
 $('#core').onclick=()=>{
  if(live){stop();say('Samtalet avslutat.');return}
  if(!SR){say('Den här webbläsaren kan inte lyssna. Öppna sidan i Safari.');return}
  if(!key()){keyUI();say('Lägg in Gemini-nyckeln först.');return}
  try{speechSynthesis.speak(new SpeechSynthesisUtterance(''))}catch{} // låser upp uppläsning på iPhone
- live=true;$('#core').classList.add('on');$('#core').textContent='AVSLUTA';listen()};
+ live=true;$('#coreL').textContent='AVSLUTA';listen()};
 
 showHand();
 if(hand?.next)say('Välkommen tillbaka. Senast: '+hand.next);
