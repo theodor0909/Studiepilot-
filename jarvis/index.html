@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Jarvis live</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#05080f;--panel:#0b1220;--line:#17324a;--ink:#dceeff;--dim:#8fb0c8;--cy:#3fd8ff;--warn:#ffb347}
+@media(prefers-color-scheme:light){:root{color-scheme:light;--bg:#eef4fa;--panel:#fff;--line:#bfd3e4;--ink:#0b1a2a;--dim:#46627a;--cy:#006f99;--warn:#a35a00}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:760px;margin:0 auto;padding:16px 16px calc(48px + env(safe-area-inset-bottom))}
+h1{font:700 32px/1.05 'Chakra Petch',sans-serif;margin:0;letter-spacing:.04em}
+h2{font:700 18px/1.2 'Chakra Petch',sans-serif;margin:0 0 8px}
+.core{display:grid;place-items:center;padding:20px 0 8px}
+#core{width:min(62vw,240px);aspect-ratio:1;border-radius:50%;border:0;cursor:pointer;color:var(--bg);font:700 18px 'Chakra Petch',sans-serif;
+ background:radial-gradient(circle,#e8fbff 0 18%,var(--cy) 19% 34%,transparent 35% 44%,var(--cy) 45% 47%,transparent 48% 60%,color-mix(in srgb,var(--cy) 55%,transparent) 61% 62%,transparent 63%);
+ box-shadow:0 0 60px color-mix(in srgb,var(--cy) 45%,transparent)}
+#core.on{animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 110px color-mix(in srgb,var(--cy) 75%,transparent);transform:scale(1.03)}}
+@media(prefers-reduced-motion:reduce){#core.on{animation:none}}
+#core:focus-visible,button:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--cy);outline-offset:3px}
+#status{text-align:center;color:var(--dim);min-height:1.6em;margin:6px 0 14px}
+form{display:flex;gap:8px}
+textarea,input{flex:1;font:16px/1.4 Inter,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
+button,.btn{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--cy);background:transparent;color:var(--cy);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.pri{background:var(--cy)!important;color:var(--bg)!important}
+section{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:16px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.muted{color:var(--dim);font-size:14px}
+#feed{display:grid;gap:10px;margin-top:16px}
+.msg{padding:10px 14px;border-radius:14px;max-width:88%}
+.me{justify-self:end;background:color-mix(in srgb,var(--cy) 18%,var(--panel))}
+.ai{justify-self:start;border:1px solid var(--line);background:var(--panel)}
+.card{border:1px solid var(--cy);border-radius:14px;padding:12px 14px;background:var(--panel)}
+.card h3{font:700 15px 'Chakra Petch',sans-serif;margin:0 0 6px;color:var(--cy)}
+.card textarea{width:100%;min-height:90px}
+ul{margin:4px 0 0;padding-left:20px}
+</style>
+</head>
+<body>
+<main>
+<h1>JARVIS</h1>
+<div class="core"><button id="core" aria-label="Starta live-samtal">LIVE</button></div>
+<p id="status" aria-live="polite">Tryck på kärnan för att prata live.</p>
+
+<section id="keyBox" hidden>
+ <h2>Gemini-nyckel</h2>
+ <p class="muted" style="margin:0">Jarvis live använder Gemini som hjärna. Nyckeln sparas bara i den här webbläsaren, samma som Studiepilot använder.</p>
+ <div class="row"><input id="key" type="password" autocomplete="off" placeholder="Klistra in nyckeln" aria-label="Gemini-nyckel"><button id="keySave" class="pri">Spara</button></div>
+</section>
+
+<form id="f">
+ <textarea id="q" rows="2" aria-label="Skriv till Jarvis" placeholder="Eller skriv här"></textarea>
+ <button class="pri" type="submit">Skicka</button>
+</form>
+<div class="row"><button id="save" type="button">Spara läge</button><button id="copyHand" type="button">Kopiera överlämning</button></div>
+
+<section aria-labelledby="hH">
+ <h2 id="hH">Senast</h2>
+ <div id="hBody" class="muted">Inga anteckningar än.</div>
+</section>
+
+<div id="feed" aria-live="polite"></div>
+<p class="muted" style="margin-top:24px">Musik, utkast och minnen fungerar här. Att styra datorn och skapa spellistor gör du i Jarvis i Claude-appen.</p>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const el=(t,a={},...k)=>{const e=document.createElement(t);for(const[n,v]of Object.entries(a))n==='on'?Object.entries(v).forEach(([x,f])=>e.addEventListener(x,f)):n==='text'?e.textContent=v:e.setAttribute(n,v);e.append(...k);return e};
+const say=t=>$('#status').textContent=t;
+const LS=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
+const LSset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const now=()=>new Date().toLocaleString('sv-SE',{dateStyle:'short',timeStyle:'short'});
+const GK='studiepilot.gemini',key=()=>LS(GK)?.key||'';
+let turns=LS('jarvis.turns')||[],hand=LS('jarvis.hand'),notes=LS('jarvis.notes')||[],busy=false,live=false,model=LS('jarvis.model');
+
+// ---- nyckel
+function keyUI(){$('#keyBox').hidden=!!key()}
+$('#keySave').onclick=()=>{const v=$('#key').value.trim();if(!v)return;LSset(GK,{...(LS(GK)||{}),key:v});$('#key').value='';model=null;keyUI();say('Nyckeln är sparad.')};
+keyUI();
+
+// ---- Gemini: välj en aktuell flash-modell en gång, spara valet
+async function pickModel(){
+ if(model)return model;
+ const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200',{headers:{'x-goog-api-key':key()}});
+ if(!r.ok)throw Error(r.status===400||r.status===403?'Nyckeln fungerar inte.':'Gemini svarade inte.');
+ const ms=(await r.json()).models||[];
+ const ok=ms.filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')&&/flash/.test(m.name)&&!/tts|image|live|audio|embed|lite/.test(m.name));
+ model=(ok.find(m=>!/preview|exp/.test(m.name))||ok[0]||{}).name;
+ if(!model)throw Error('Hittade ingen passande Gemini-modell.');
+ LSset('jarvis.model',model);return model}
+async function gemini(system,msgs){
+ const m=await pickModel();
+ const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/${m}:generateContent`,{method:'POST',headers:{'content-type':'application/json','x-goog-api-key':key()},
+  body:JSON.stringify({systemInstruction:{parts:[{text:system}]},contents:msgs.map(t=>({role:t.role==='user'?'user':'model',parts:[{text:t.content}]})),generationConfig:{responseMimeType:'application/json',temperature:.7}})});
+ if(r.status===404){model=null;LSset('jarvis.model',null)}
+ if(!r.ok)throw Error(r.status===429?'Gemini-kvoten är slut för stunden.':'Gemini svarade inte ('+r.status+').');
+ const txt=(await r.json()).candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('')||'';
+ try{return JSON.parse(txt)}catch{const a=txt.indexOf('{'),b=txt.lastIndexOf('}');return JSON.parse(txt.slice(a,b+1))}}
+
+// ---- överlämning
+function showHand(){if(!hand)return;const b=$('#hBody');b.className='';b.replaceChildren(
+ el('p',{class:'muted',style:'margin:0',text:'Sparad '+(hand.at||'')}),
+ el('p',{style:'margin:6px 0 0'},el('b',{text:'Höll på med: '}),hand.doing||'–'),
+ el('p',{style:'margin:4px 0 0'},el('b',{text:'Nästa steg: '}),hand.next||'–'),
+ ...(hand.open?.length?[el('ul',{},...hand.open.slice(0,5).map(x=>el('li',{text:String(x)})))]:[]))}
+const handText=()=>hand?`Överlämning (${hand.at}): Höll på med: ${hand.doing}. Nästa steg: ${hand.next}.${hand.open?.length?' Lösa trådar: '+hand.open.join('; ')+'.':''}`:'';
+async function saveHandoff(){
+ if(!key()){keyUI();say('Lägg in Gemini-nyckeln först.');return}
+ say('Sammanfattar…');
+ try{const j=await gemini('Du skriver överlämningsanteckningar för en svensk gymnasieelev. Svara ENDAST med JSON: {"doing":"en mening","next":"en mening om nästa konkreta steg","open":["upp till 4 lösa trådar"]}.',
+  [{role:'user',content:`Tidigare: ${JSON.stringify(hand||{})}\nMinnen: ${JSON.stringify(notes.slice(-10))}\nSamtal:\n${turns.slice(-16).map(t=>(t.role==='user'?'Elev: ':'Jarvis: ')+t.content).join('\n').slice(-6000)}`}]);
+  hand={doing:String(j.doing||''),next:String(j.next||''),open:Array.isArray(j.open)?j.open.map(String):[],at:now()};LSset('jarvis.hand',hand);showHand();say('Läget sparat.')}
+ catch(e){say(e.message||'Kunde inte spara läget.')}}
+$('#save').onclick=saveHandoff;
+$('#copyHand').onclick=async()=>{if(!hand){say('Spara läget först.');return}try{await navigator.clipboard.writeText(handText());say('Kopierat. Klistra in det i Jarvis i Claude så finns det där också.')}catch{say('Kunde inte kopiera.')}};
+
+// ---- röst ut
+function speak(t,done){try{const u=new SpeechSynthesisUtterance(t);u.lang='sv-SE';const v=speechSynthesis.getVoices().find(v=>v.lang==='sv-SE');if(v)u.voice=v;u.onend=u.onerror=()=>done&&done();speechSynthesis.cancel();speechSynthesis.speak(u)}catch{done&&done()}}
+
+// ---- flöde och åtgärder
+const feed=$('#feed');
+const bubble=(r,t)=>{const b=el('div',{class:'msg '+(r==='user'?'me':'ai'),text:t});feed.prepend(b);return b};
+const card=(t,...k)=>{const c=el('div',{class:'card'},el('h3',{text:t}),...k);feed.prepend(c);return c};
+function act(a){
+ const t=a?.type;
+ if(t==='spotify'){const u='https://open.spotify.com/search/'+encodeURIComponent(String(a.query||''));card('Spotify: '+(a.query||''),el('div',{class:'row'},el('a',{class:'btn pri',href:u,target:'_blank',rel:'noopener',text:'Öppna i Spotify'})),el('p',{class:'muted',text:'Välj låt eller spellista och tryck play.'}));return}
+ if(t==='draft'){const box=el('textarea',{'aria-label':'Utkast'});box.value=String(a.text||'');const app=String(a.app||'').toLowerCase();
+  const copy=async()=>{try{await navigator.clipboard.writeText(box.value);say('Kopierat.')}catch{box.select()}};
+  card('Utkast'+(a.to?' till '+a.to:''),box,el('div',{class:'row'},
+   app==='discord'?el('a',{class:'btn pri',href:'https://discord.com/channels/@me',target:'_blank',rel:'noopener',text:'Kopiera och öppna Discord',on:{click:copy}}):el('button',{class:'pri',text:'Kopiera',on:{click:copy}})),
+   el('p',{class:'muted',text:'Jag skickar inget själv. Klistra in och tryck skicka.'}));return}
+ if(t==='remember'){notes=[...notes,{text:String(a.text||''),at:now()}].slice(-40);LSset('jarvis.notes',notes);card('Sparat i minnet',el('p',{text:String(a.text||'')}));return}
+ if(t==='handoff'){saveHandoff();return}
+ if(t==='open'||t==='command'){card('Det här gör datorn',el('p',{class:'muted',text:'Öppna Jarvis i Claude-appen på datorn, eller be om det där från Claude-appen på mobilen så hamnar det i kön.'}))}
+}
+const RULES=()=>`Du är Jarvis, en personlig assistent för en svensk gymnasieelev (Teknikprogrammet). Svara på svenska, kort och lite torrt kvick.${live?' Ni pratar i ett live-röstsamtal: högst 2 korta meningar, inga listor eller markdown.':''}
+Du kan inte skicka meddelanden eller göra något själv. Påstå aldrig att något är skickat.
+Svara ENDAST med JSON: {"say":"det du säger","actions":[...]}. Möjliga actions:
+{"type":"spotify","query":"vad som ska spelas"}
+{"type":"draft","app":"discord|sms|mejl|annat","to":"mottagare","text":"färdigt meddelande"}
+{"type":"remember","text":"något eleven vill att du minns"}
+{"type":"handoff"} när eleven slutar för dagen.
+{"type":"open","app":"..."} eller {"type":"command","cmd":"..."} om eleven vill att något görs på datorn.
+Tid: ${now()}. Senaste överlämning: ${JSON.stringify(hand||{})}. Minnen: ${JSON.stringify(notes.slice(-12).map(n=>n.text))}`;
+
+async function ask(text){
+ text=text.trim();if(!text||busy)return;
+ if(!key()){keyUI();say('Lägg in Gemini-nyckeln först.');return}
+ busy=true;say('Tänker…');bubble('user',text);turns=[...turns,{role:'user',content:text}].slice(-20);
+ try{const j=await gemini(RULES(),turns.slice(-10));const s=String(j?.say||'Okej.');bubble('assistant',s);
+  turns=[...turns,{role:'assistant',content:s}].slice(-20);LSset('jarvis.turns',turns);
+  (Array.isArray(j?.actions)?j.actions:[]).slice(0,4).forEach(act);
+  busy=false;speak(s,()=>{if(live)listen();else say('Redo.')})}
+ catch(e){turns.pop();busy=false;say(e.message||'Något gick fel.');if(live)setTimeout(listen,1500)}}
+$('#f').addEventListener('submit',e=>{e.preventDefault();const v=$('#q').value;$('#q').value='';ask(v)});
+$('#q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#f').requestSubmit()}});
+
+// ---- live: Safaris taligenkänning, en replik i taget
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let rec=null,ghost=null;
+function listen(){
+ if(!live||busy)return;
+ rec=new SR();rec.lang='sv-SE';rec.interimResults=true;rec.continuous=false;let fin='';
+ rec.onresult=e=>{let tmp='';fin='';for(const r of e.results)(r.isFinal?(fin+=r[0].transcript):(tmp+=r[0].transcript));
+  if(!ghost){ghost=el('div',{class:'msg me',style:'opacity:.6'});feed.prepend(ghost)}ghost.textContent=(fin+tmp).trim()};
+ rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){stop();say('Safari får inte använda mikrofonen. Tillåt det i Inställningar och försök igen.')}};
+ rec.onend=()=>{const t=(fin||ghost?.textContent||'').trim();ghost?.remove();ghost=null;rec=null;if(!live)return;if(t)ask(t);else listen()};
+ try{rec.start();say('Lyssnar… prata bara.')}catch{say('Tryck på kärnan för att prata igen.');stop()}}
+function stop(){live=false;$('#core').classList.remove('on');$('#core').textContent='LIVE';try{rec?.abort()}catch{}try{speechSynthesis.cancel()}catch{}ghost?.remove();ghost=null}
+$('#core').onclick=()=>{
+ if(live){stop();say('Samtalet avslutat.');return}
+ if(!SR){say('Den här webbläsaren kan inte lyssna. Öppna sidan i Safari.');return}
+ if(!key()){keyUI();say('Lägg in Gemini-nyckeln först.');return}
+ try{speechSynthesis.speak(new SpeechSynthesisUtterance(''))}catch{} // låser upp uppläsning på iPhone
+ live=true;$('#core').classList.add('on');$('#core').textContent='AVSLUTA';listen()};
+
+showHand();
+if(hand?.next)say('Välkommen tillbaka. Senast: '+hand.next);
+}
+</script>
+</body>
+</html>
