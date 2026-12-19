@@ -40,6 +40,9 @@ section{background:var(--panel);border:1px solid var(--line);border-radius:16px;
 .card h3{font:700 15px 'Chakra Petch',sans-serif;margin:0 0 6px;color:var(--cy)}
 .card textarea{width:100%;min-height:90px}
 ul{margin:4px 0 0;padding-left:20px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:6px 16px;margin-top:16px}
+summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600;color:var(--cy)}
+#ef pre{white-space:pre-wrap;word-break:break-all}details ol{padding-left:20px}details li{margin:6px 0}code{font:13px ui-monospace,monospace;color:var(--cy)}
 </style>
 </head>
 <body>
@@ -64,6 +67,24 @@ ul{margin:4px 0 0;padding-left:20px}
  <h2 id="hH">Senast</h2>
  <div id="hBody" class="muted">Inga anteckningar än.</div>
 </section>
+
+<details id="ef">
+ <summary>Använd Jarvis i Echo Frames</summary>
+ <p><b>Live via glasögonen:</b> para ihop Echo Frames med iPhonen via Bluetooth och öppna den här sidan. Tryck på kärnan: du pratar i glasögonens mikrofon och hör Jarvis i deras högtalare. Skärmen måste vara på.</p>
+ <p><b>Helt handsfree med Siri:</b> Alexa kan inte svenska, så vi går via Siri. Gör en genväg som heter Jarvis i appen Genvägar:</p>
+ <ol>
+  <li><b>Diktera text</b> (Dictate Text). Språk: svenska.</li>
+  <li><b>Text</b>. Klistra in texten nedan och byt ut ordet FRÅGA mot variabeln Dikterad text.</li>
+  <li><b>Hämta innehåll från URL</b> (Get Contents of URL) med adressen nedan. Metod POST. Rubriker: <code>x-goog-api-key</code> = din Gemini-nyckel och <code>Content-Type</code> = <code>application/json</code>. Brödtext: Fil, välj variabeln Text.</li>
+  <li><b>Hämta ordboksvärde</b> (Get Dictionary Value) för nyckeln <code>candidates.1.content.parts.1.text</code>.</li>
+  <li><b>Läs upp text</b> (Speak Text) med ordboksvärdet.</li>
+ </ol>
+ <p>I Alexa-appen: ställ in att lång tryckning på glasögonen startar telefonens röstassistent. Håll inne knappen och säg ”Jarvis”, ställ frågan och svaret hörs i glasögonen.</p>
+ <p class="muted">Adress:</p><pre id="efUrl"></pre>
+ <p class="muted">Text till steg 2:</p><pre id="efBody"></pre>
+ <div class="row"><button type="button" id="efCopyU">Kopiera adress</button><button type="button" id="efCopyB">Kopiera text</button></div>
+ <p class="muted">Nyckeln ligger då i genvägen på din telefon. Dela inte genvägen med någon.</p>
+</details>
 
 <div id="feed" aria-live="polite"></div>
 <p class="muted" style="margin-top:24px">Musik, utkast och minnen fungerar här. Att styra datorn och skapa spellistor gör du i Jarvis i Claude-appen.</p>
@@ -127,6 +148,13 @@ let turns=LS('jarvis.turns')||[],hand=LS('jarvis.hand'),notes=LS('jarvis.notes')
 function keyUI(){$('#keyBox').hidden=!!key()}
 $('#keySave').onclick=()=>{const v=$('#key').value.trim();if(!v)return;LSset(GK,{...(LS(GK)||{}),key:v});$('#key').value='';model=null;keyUI();say('Nyckeln är sparad.')};
 keyUI();
+// Echo Frames: genvägsguide med samma modell som sidan valt
+const EF_BODY=JSON.stringify({system_instruction:{parts:[{text:'Du är Jarvis, en personlig assistent för en svensk gymnasieelev. Svara på svenska i högst 3 korta meningar, som i ett samtal, utan listor eller markdown.'}]},contents:[{parts:[{text:'FRÅGA'}]}]});
+const efUrl=()=>`https://generativelanguage.googleapis.com/v1beta/${model||'models/gemini-flash-latest'}:generateContent`;
+$('#efBody').textContent=EF_BODY;
+$('#ef').addEventListener('toggle',()=>{$('#efUrl').textContent=efUrl()});
+const efCopy=async(t,b)=>{try{await navigator.clipboard.writeText(t);b.textContent='Kopierat'}catch{b.textContent='Markera och kopiera själv'}};
+$('#efCopyU').onclick=e=>efCopy(efUrl(),e.currentTarget);$('#efCopyB').onclick=e=>efCopy(EF_BODY,e.currentTarget);
 
 // ---- Gemini: välj en aktuell flash-modell en gång, spara valet
 async function pickModel(){
