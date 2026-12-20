@@ -7,7 +7,7 @@
 <title>Studiepilot</title>
 <meta name="claude:search" content="En svensk studieapp för gymnasiet med övningsuppgifter i matte, fysik och teknik på E-, C- och A-nivå, AI-bedömda texter, repetitionskort, planering, kalender och fokustimer. Har schackpussel med rating, en profilsida med kroppsmått, viktkurva, träningslogg med övningar och set, och all pluggstatistik, och mörkt läge. Ser ut som rutat mattepapper med blå flikar. Liknar en pluggapp eller ett digitalt övningshäfte.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Barlow:wght@400;500;600&family=Saira+Condensed:wght@600;700;800&family=Caveat:wght@600&family=Inter:wght@400;600&family=JetBrains+Mono&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Barlow:wght@400;500;600&family=Saira+Condensed:wght@600;700;800&family=Caveat:wght@600&family=Inter:wght@400;600&family=JetBrains+Mono&family=Roboto+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <style>
 /* VOICE everyday study tool, calm and encouraging
@@ -698,6 +698,22 @@ details>summary::marker{color:var(--mute)}
 #pluggB+.themeb{margin-left:8px}.themeb[aria-pressed="true"],.themeb[aria-pressed="true"]:hover{background:#ffc233;border-color:#ffc233;color:#14161c}
 #rwNote{margin:0}#rwNote:not(:empty){position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;max-width:min(92vw,520px);padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font-size:15px}
 html.plugg #mmWrap,html.plugg .d-back{display:none!important}
+#v-tempo :is(#tpBox,#tpFree){--tpa:light-dark(#8a5a00,#e2b714);--tpu:light-dark(#64676c,#646669);--tpok:light-dark(#1d1f22,#d1d0c5);--tpno:light-dark(#b3202f,#ca4754);--tpx:light-dark(#7a1b26,#7e2a33);background:light-dark(#f1efe9,#323437);color:var(--tpu);cursor:text}
+#tpBar button{min-height:44px}#tpNew{margin:10px 0}#tpCd{color:var(--tpa);font-weight:700;margin-bottom:.3em}#tpCd[hidden]{display:none}
+#tpWords{position:relative;display:flex;flex-wrap:wrap;align-content:flex-start;column-gap:.6em;height:4.8em;overflow:hidden;user-select:none}
+#tpWords .w{height:1.6em;white-space:nowrap}#tpWords .ok{color:var(--tpok)}#tpWords .no{color:var(--tpno)}#tpWords .extra{color:var(--tpx)}
+#tpWords .w.wrong{text-decoration:underline 2px var(--tpno);text-underline-offset:.25em}
+#tpCaret{position:absolute;width:2px;height:1.1em;margin-top:.25em;background:var(--tpa)}
+@media(prefers-reduced-motion:no-preference){#tpCaret{transition:left .1s,top .1s}#tpWords{scroll-behavior:smooth}}
+#tpOver{position:absolute;inset:0;display:grid;place-items:center;min-height:44px;padding:12px;text-align:center;font:600 18px/1.4 Barlow,Inter,sans-serif;color:var(--tpok);cursor:pointer}
+#tpMeter .meter i{background:var(--blue)}
+.tpch svg{display:block;width:100%;height:auto}.tpch .lg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:4px}.tpch .lg i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.tpbig{display:flex;gap:28px;flex-wrap:wrap}.tpbig b{display:block;font-size:44px;line-height:1.1;font-variant-numeric:tabular-nums}.tpbig span,.tpsm span{color:var(--mute);font-size:13px}.tpsm{display:flex;gap:22px;flex-wrap:wrap;margin:10px 0}.tpsm b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+#tpFree{padding:24px;border-radius:4px}#tpFree label{display:block;font:600 18px/1.4 Barlow,Inter,sans-serif;color:var(--tpok);margin-bottom:12px}#tpFcd{color:var(--tpa);font-weight:700;margin-bottom:.3em}
+#v-tempo #tpTa{display:block;width:100%;box-sizing:border-box;min-height:12em;font:400 24px/1.6 "Roboto Mono","JetBrains Mono",monospace;background:transparent;color:var(--tpok);border:1px solid var(--tpu);border-radius:4px;margin-bottom:12px}#tpDone{min-height:44px}#tpRev{margin-top:12px}
+html.tp-run :is(header,#subnav,#tpBar,#tpMeter,#tpHist){opacity:.25}
+@media(prefers-reduced-motion:no-preference){:is(header,#subnav,#tpBar,#tpMeter,#tpHist){transition:opacity .4s}}
+#tpOver[hidden]{display:none}#tpBox:has(#tpOver:not([hidden])) #tpWords{filter:blur(5px)}
 </style>
 <style id="skin">
 /* ===== Nattpatrull skin: core ===== */
@@ -1589,7 +1605,7 @@ body:has(#gyPill:not([hidden])) .mm{bottom:calc(max(16px,env(safe-area-inset-bot
 @media(max-width:860px){.chrating{justify-content:space-between}.chrating b{font-size:40px}}
 
 /* ===== Nattpatrull skin: Plugga (kurser, öva, A-problem, prog, skriv, kort, lyssna) ===== */
-:is(#v-kurser,#v-ova,#v-aprob,#v-prog,#v-skriv,#v-kort,#v-lyssna){--tier:var(--blue);--hud:"Saira Condensed",Archivo,sans-serif}
+:is(#v-kurser,#v-ova,#v-aprob,#v-prog,#v-skriv,#v-tempo,#v-kort,#v-lyssna){--tier:var(--blue);--hud:"Saira Condensed",Archivo,sans-serif}
 
 /* --- shared bits --- */
 :is(#v-ova,#v-aprob,#v-prog,#v-skriv,#v-lyssna) .qcard{position:relative;border-radius:4px;border:1px solid var(--line);background-color:var(--paper);
@@ -1598,18 +1614,18 @@ body:has(#gyPill:not([hidden])) .mm{bottom:calc(max(16px,env(safe-area-inset-bot
   background-repeat:no-repeat;background-size:18px 2px,2px 18px,18px 2px,2px 18px,18px 2px,2px 18px,18px 2px,2px 18px;
   background-position:-1px -1px,-1px -1px,calc(100% + 1px) -1px,calc(100% + 1px) -1px,-1px calc(100% + 1px),-1px calc(100% + 1px),calc(100% + 1px) calc(100% + 1px),calc(100% + 1px) calc(100% + 1px);
   box-shadow:0 18px 40px -24px rgba(0,0,0,.6),0 0 0 1px color-mix(in srgb,var(--blue) 8%,transparent) inset}
-:is(#v-kurser,#v-ova,#v-aprob,#v-prog,#v-skriv,#v-kort,#v-lyssna) .tag{border-radius:2px;padding:4px 9px;font:700 12px/1.2 var(--hud);letter-spacing:.08em;text-transform:uppercase;background:color-mix(in srgb,var(--blue) 12%,var(--paper));color:var(--blue);border:1px solid color-mix(in srgb,var(--blue) 35%,transparent);white-space:normal}
+:is(#v-kurser,#v-ova,#v-aprob,#v-prog,#v-skriv,#v-tempo,#v-kort,#v-lyssna) .tag{border-radius:2px;padding:4px 9px;font:700 12px/1.2 var(--hud);letter-spacing:.08em;text-transform:uppercase;background:color-mix(in srgb,var(--blue) 12%,var(--paper));color:var(--blue);border:1px solid color-mix(in srgb,var(--blue) 35%,transparent);white-space:normal}
 :is(#v-ova,#v-aprob,#v-kort,#v-lyssna) .tag.ex{color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--paper));border-color:color-mix(in srgb,var(--red) 40%,transparent)}
-:is(#v-ova,#v-aprob,#v-prog,#v-skriv,#v-kort,#v-lyssna) .seg{border-radius:3px;background:var(--paper2);border:1px solid var(--line);padding:3px;gap:3px}
-:is(#v-ova,#v-aprob,#v-prog,#v-skriv,#v-kort,#v-lyssna) .seg button{border-radius:2px;min-height:44px;font:700 14px var(--hud);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
-:is(#v-skriv,#v-lyssna) .seg button.on{background:var(--ink);color:var(--paper);box-shadow:none}
-:is(#v-ova,#v-aprob,#v-prog,#v-skriv,#v-kort,#v-lyssna) .ai{white-space:pre-wrap;border:1px solid color-mix(in srgb,var(--cyan) 40%,var(--line));border-radius:3px;background:color-mix(in srgb,var(--cyan) 6%,var(--paper));padding:12px 14px}
-:is(#v-ova,#v-aprob,#v-prog,#v-skriv,#v-kort,#v-lyssna) .ai:empty{display:none}
+:is(#v-ova,#v-aprob,#v-prog,#v-skriv,#v-tempo,#v-kort,#v-lyssna) .seg{border-radius:3px;background:var(--paper2);border:1px solid var(--line);padding:3px;gap:3px}
+:is(#v-ova,#v-aprob,#v-prog,#v-skriv,#v-tempo,#v-kort,#v-lyssna) .seg button{border-radius:2px;min-height:44px;font:700 14px var(--hud);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+:is(#v-skriv,#v-tempo,#v-lyssna) .seg button.on{background:var(--ink);color:var(--paper);box-shadow:none}
+:is(#v-ova,#v-aprob,#v-prog,#v-skriv,#v-tempo,#v-kort,#v-lyssna) .ai{white-space:pre-wrap;border:1px solid color-mix(in srgb,var(--cyan) 40%,var(--line));border-radius:3px;background:color-mix(in srgb,var(--cyan) 6%,var(--paper));padding:12px 14px}
+:is(#v-ova,#v-aprob,#v-prog,#v-skriv,#v-tempo,#v-kort,#v-lyssna) .ai:empty{display:none}
 :is(#v-ova,#v-aprob,#v-prog,#v-lyssna) :is(.hint,.sol,.abh,.abpol){border-radius:3px}
 :is(#v-ova,#v-aprob) .hint{border:1px solid color-mix(in srgb,var(--blue) 40%,var(--line));background:color-mix(in srgb,var(--blue) 7%,var(--paper));padding:10px 14px}
 :is(#v-ova,#v-aprob) .sol{border:1px solid color-mix(in srgb,var(--green) 40%,var(--line));background:color-mix(in srgb,var(--green) 7%,var(--paper))}
-:is(#v-aprob,#v-prog,#v-skriv,#v-kort,#v-lyssna) .panel h3{font-size:15px;letter-spacing:.08em;color:var(--mute)}
-:is(#v-aprob,#v-skriv,#v-lyssna) textarea{border-radius:3px;line-height:1.6;font-size:16px}
+:is(#v-aprob,#v-prog,#v-skriv,#v-tempo,#v-kort,#v-lyssna) .panel h3{font-size:15px;letter-spacing:.08em;color:var(--mute)}
+:is(#v-aprob,#v-skriv,#v-tempo,#v-lyssna) textarea{border-radius:3px;line-height:1.6;font-size:16px}
 
 /* mission list (topics, decks, episodes, programming tasks) */
 :is(#v-ova #topics,#progList,#deckList,#lsLib,#lsBuilt) .topic{position:relative;border-radius:3px;padding:10px 12px;font:600 16px/1.3 Barlow,sans-serif;text-transform:none;letter-spacing:0;border:1px solid transparent;transition:background .15s,border-color .15s}
@@ -1775,6 +1791,11 @@ body:has(#gyPill:not([hidden])) .mm{bottom:calc(max(16px,env(safe-area-inset-bot
 #v-lyssna #lsMsg{font-size:14px}
 #v-lyssna #lsHand{min-height:44px}
 #lsAskBox{border-radius:3px!important}
+
+#v-tempo #tpMob{display:none}
+@media(max-width:700px){#v-tempo #tpMob{display:block}}
+#v-tempo #tpBox{position:relative;font:400 32px/1.6 "Roboto Mono","JetBrains Mono",monospace;padding:24px;border-radius:4px}
+#v-tempo #tpIn{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
 
 /* ===== Holobord lite: telefoner/touch. Laddas sist. Samma utseende i stort, men inga oändliga animationer
    (utom ett fyrljus), inga filter/stora skuggor i 3D-planet, färre prisma-sidor och inga helskärms-överlägg. ===== */
@@ -2009,6 +2030,30 @@ body:has(#gyPill:not([hidden])) .mm{bottom:calc(max(16px,env(safe-area-inset-bot
     <div id="errList"></div>
     <p class="note" id="errMsg" aria-live="polite"></p>
   </div>
+</section>
+
+<section class="view" id="v-tempo">
+  <div class="top"><div><h1>Skrivtempo</h1><p>Träna tangentbordet i lugn takt. Skriv så rätt och jämnt du kan.</p></div></div>
+  <p class="note" id="tpMob">Skrivtempo är gjort för datorns tangentbord.</p>
+  <div class="panel" id="tpMeter"></div>
+  <div class="row" id="tpBar" role="group" aria-label="Läge"></div>
+  <p class="note" id="tpNote" role="status"></p>
+  <div class="panel" id="tpBox">
+    <div id="tpCd" aria-hidden="true"></div>
+    <div id="tpWords" aria-hidden="true"></div>
+    <input id="tpIn" aria-label="Skriv här" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <div id="tpOver" hidden>Klicka här för att fortsätta skriva</div>
+  </div>
+  <button type="button" id="tpNew">Nytt test</button>
+  <div class="panel" id="tpFree" hidden>
+    <div id="tpFcd" aria-hidden="true"></div>
+    <label for="tpTa" id="tpTask"></label>
+    <textarea id="tpTa" rows="8" autocomplete="off" spellcheck="false"></textarea>
+    <button type="button" class="pri" id="tpDone" disabled>Klar</button>
+  </div>
+  <div class="panel" id="tpRes" aria-live="polite" hidden></div>
+  <div class="panel" id="tpHist"></div>
+  <div class="panel" id="tpRem"></div>
 </section>
 
 <section class="view" id="v-lyssna">
@@ -2502,7 +2547,7 @@ en:{name:'Engelska nivå 2',types:['Argumentative essay','Discussion essay','For
 const KEY='studieplugg.v1';
 let S;
 if('serviceWorker' in navigator&&location.protocol==='https:'&&/github\.io$/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
-const fresh=()=>({v:1,t:0,goal:40,log:{},topics:{},cards:{},custom:[],events:[],essays:[],code:{},timer:null,seeded:false,pods:[],pnotes:{},kladd:{},noai:false,voices:{L:'rounded',E:'airy'},locV:'',engine:'claude',podLang:'en',focusMode:false,reward:{on:false,rule:'min10'},errs:[],examPlans:{},examRes:[],exam:null,merit:{or:'TETEP',g:{},ms:0,spc:false}});
+const fresh=()=>({v:1,t:0,goal:40,log:{},topics:{},cards:{},custom:[],events:[],essays:[],code:{},timer:null,seeded:false,pods:[],pnotes:{},kladd:{},noai:false,voices:{L:'rounded',E:'airy'},locV:'',engine:'claude',podLang:'en',focusMode:false,reward:{on:false,rule:'min10'},errs:[],examPlans:{},examRes:[],exam:null,merit:{or:'TETEP',g:{},ms:0,spc:false},typ:{goal:30,hist:[],rem:null,cache:{},last:{mode:'ord',secs:30,lang:'sv'}}});
 try{S=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=fresh()}
 S.seeded=true;
 // Exempelproven som tidigare lades in vid första start tas bort (bara om titeln är oförändrad).
@@ -2576,9 +2621,9 @@ async function ai(prompt,{json=false,out=null,tier='default',images=null,prog=nu
 const aiErr=e=>e&&e.code==='off'?'Sparläget är på, så AI är avstängt. Stäng av det under Planering.':!window.claude?.use?'AI finns bara när appen är öppen i Claude-appen. Allt annat fungerar här också.':e&&e.code==='rate_limited'?'AI:n är upptagen just nu. Vänta en stund och försök igen.':e&&e.code==='not_granted'?'AI-funktionen är inte tillgänglig här. Öppna sidan i Claude och godkänn att den får fråga Claude.':'Något gick fel med AI-anropet ('+(e&&e.code||'okänd kod')+'): '+(e&&e.message||'okänt fel');
 
 /* ---------- routing ---------- */
-const VIEWS=['karta','idag','gym','kurser','aprob','matte','fysik','teknik','prog','skriv','lyssna','kort','schema','kal','plan','pussel','profil','prov'];
+const VIEWS=['karta','idag','gym','kurser','aprob','matte','fysik','teknik','prog','skriv','tempo','lyssna','kort','schema','kal','plan','pussel','profil','prov'];
 // Fem huvudflikar; Plugga och Planera har underflikar. Huvudfliken minns senaste underfliken.
-const NAVG=[['karta',[]],['idag',[]],['plugga',[['kurser','Kurser'],['aprob','A-problem'],['prog','Programmering'],['skriv','Skriva'],['lyssna','Lyssna'],['kort','Repetera']]],['planera',[['schema','Schema'],['kal','Kalender'],['plan','Planering']]],['pussel',[]],['gym',[]],['profil',[]]],NAVL={plugga:'kurser',planera:'schema'};
+const NAVG=[['karta',[]],['idag',[]],['plugga',[['kurser','Kurser'],['aprob','A-problem'],['prog','Programmering'],['skriv','Skriva'],['tempo','Skrivtempo'],['lyssna','Lyssna'],['kort','Repetera']]],['planera',[['schema','Schema'],['kal','Kalender'],['plan','Planering']]],['pussel',[]],['gym',[]],['profil',[]]],NAVL={plugga:'kurser',planera:'schema'};
 // Pluggläge döljer Karta, Pussel och Gym; tom adress och dolda vyer leder då till Idag.
 const PLUGG_HIDE=['karta','pussel','gym'];
 function route(){let h=location.hash.slice(1);if(S.exam&&h!=='prov'){h='prov';history.replaceState(null,'','#prov')}// under provet finns bara provvyn
@@ -2589,7 +2634,7 @@ function route(){let h=location.hash.slice(1);if(S.exam&&h!=='prov'){h='prov';hi
   const sn=$('#subnav');sn.hidden=!g[1].length;sn.innerHTML=g[1].map(([k,n])=>`<a href="#${k}"${k===sub?' class="on" aria-current="page"':''}>${n}</a>`).join('');
   $$('.view').forEach(v=>v.classList.remove('on'));
   const id=kc||['matte','fysik','teknik'].includes(h)?'ova':h;$('#v-'+id).classList.add('on');
-  if(kc)openCourse(kc.id);else if(id==='ova')openSubj(h);else if(h==='kurser')renderKurser();else if(h==='idag'){renderIdag();reflRender()}else if(h==='plan')renderPlan();else if(h==='kort')renderKort();else if(h==='skriv')renderSkriv();else if(h==='prog')renderProg();else if(h==='lyssna')renderLyssna();else if(h==='aprob')renderAprob();else if(h==='kal')renderKal();else if(h==='schema')renderSchema();else if(h==='pussel')renderPussel();else if(h==='profil')renderProfil();else if(h==='gym')gyRender();else if(h==='prov')renderProv();dispatchEvent(new CustomEvent('sp:route',{detail:h}))}
+  if(kc)openCourse(kc.id);else if(id==='ova')openSubj(h);else if(h==='kurser')renderKurser();else if(h==='idag'){renderIdag();reflRender()}else if(h==='plan')renderPlan();else if(h==='kort')renderKort();else if(h==='skriv')renderSkriv();else if(h==='tempo')renderTempo();else if(h==='prog')renderProg();else if(h==='lyssna')renderLyssna();else if(h==='aprob')renderAprob();else if(h==='kal')renderKal();else if(h==='schema')renderSchema();else if(h==='pussel')renderPussel();else if(h==='profil')renderProfil();else if(h==='gym')gyRender();else if(h==='prov')renderProv();dispatchEvent(new CustomEvent('sp:route',{detail:h}))}
 addEventListener('hashchange',route);
 function pluggUI(){const on=!!S.focusMode;$('#pluggB').setAttribute('aria-pressed',String(on));document.documentElement.classList.toggle('plugg',on)}
 $('#pluggB').onclick=()=>{S.focusMode=!S.focusMode;save();pluggUI();route()};pluggUI();
@@ -4379,6 +4424,191 @@ ${txt}`,{json:true,tier:'complex'});
   catch(e){o.innerHTML=`<p class="pen">${esc(aiErr(e))}</p>`}finally{b.disabled=false;b.textContent='Bedöm texten'}};
 function renderSkrivHist(){$('#wHist').innerHTML=S.essays.filter(x=>x.l===wl).slice(-8).reverse().map(x=>`<li class="ev" style="grid-template-columns:auto minmax(0,1fr)"><span class="pen" style="font-size:28px">${esc(x.g)}</span><span>${esc(x.title)}<br><span class="mute">${esc(x.date)} · ${x.words} ord</span></span></li>`).join('')}
 
+/* ---------- Skrivtempo ---------- */
+// Skrivmotor: orden ritas som bokstavs-spans; inmatningen läses från det dolda #tpIn så att döda tangenter och IME ger ett tecken.
+// Egenskrivna ord, texter och fria uppgifter (TPF används av Fritt-läget).
+const TPW={sv:`och att det som en är på av för med till den har de inte om ett men var jag så kan han vi ska hon du från vid nu när bara efter över under mellan genom mycket också alla vilken sedan hans hennes deras dag natt morgon kväll vecka månad år tid stund minut sekund skola lärare elev lektion bok penna papper bord stol fönster dörr tavla klass rast lunch matte fysik kemi biologi historia språk svenska engelska idrott musik bild uppgift prov fråga svar resultat betyg kurs ämne tanke idé plan mål steg väg tåg buss cykel bil gata hus hem rum kök trädgård skog sjö hav berg dal stad by land värld sol måne stjärna himmel moln regn snö vind värme kyla vatten eld luft jord sten sand gräs blomma träd frukt äpple bär bröd mjölk ost fisk kött soppa kaka kaffe vän familj syster bror mamma pappa barn fest present spel film sång dans skratt glädje ro hopp mod lust vilja kraft styrka fart ljud ljus färg röd blå grön gul vit svart stor liten lång kort hög låg tung lätt snabb långsam ny gammal ung god dålig stark svag varm kall nära långt tidig sen enkel svår tydlig tyst glad trött nöjd redo klar fri rätt fel sann viktig vanlig ovanlig särskild samma annan varje ingen någon många få mer mest mindre först sist nästa förra gå springa hoppa sitta stå ligga läsa skriva räkna rita sjunga spela arbeta vila sova vakna äta dricka laga tvätta städa köpa sälja låna ge ta hålla släppa öppna stänga börja sluta fortsätta försöka lyckas tänka minnas glömma förstå lära veta tro hoppas önska behöva måste borde brukar händer hjälpa svara berätta lyssna titta höra känna hitta söka välja bestämma ändra visa pröva bygga mäta jämföra`.split(' '),
+en:`the and that have for not with you this but his from they say her she will one all would there their what out about who get which when make can like time just him know take people into year your good some could them see other than then now look only come its over think also back after use two how our work first well way even new want because any these give day most us is are was were been being has had did does done go goes went going gone said made came took saw found gave told asked used tried needed felt left kept let began seemed helped showed heard played ran moved lived believed brought wrote stood lost paid met set learned changed led watched followed stopped created spoke read allowed added spent grew opened walked won offered remembered loved considered appeared bought waited served died sent expected built stayed fell cut reached killed remained book school teacher student class lesson table chair window door board paper pencil water light sound color green blue red white black large small long short high low heavy fast slow young old strong weak warm cold near far early late easy hard clear quiet happy tired ready free true right wrong simple music story friend family morning evening night week month city village road street river forest mountain garden kitchen house room sun moon star sky cloud rain snow wind fire earth stone grass flower tree fruit apple bread milk cheese fish soup coffee picture number letter word question answer idea plan goal step result subject course exam homework science math history language sport game movie song dance laugh hope courage power speed memory dream future past`.split(' ')};
+const TPS={sv:[
+"På morgonen cyklar jag till skolan längs en lång och lugn väg. Det är ofta kallt, men solen brukar komma fram när jag har kommit halvvägs. Jag tycker om de första minuterna på dagen, eftersom allt känns nytt och ingenting har hunnit gå fel än. När jag låser fast cykeln känner jag mig redo för lektionerna.",
+"Att lära sig något nytt tar tid, och det är helt normalt att det går långsamt i början. Den som övar lite varje dag kommer ofta längre än den som pluggar många timmar en enda gång. Hjärnan behöver vila mellan passen för att komma ihåg det som har lärts. Därför är det klokt att dela upp arbetet över hela veckan.",
+"Vi har haft ett laborationspass i fysik där vi mätte hur fort en kula rullar nedför en ramp. Först tyckte jag att det verkade enkelt, men små fel i mätningen gav stora skillnader i svaret. Läraren förklarade att noggrannhet är lika viktigt som att räkna rätt. Nästa gång ska vi upprepa försöket flera gånger.",
+"En bra studiepaus behöver inte vara lång. Gå ut en stund, drick ett glas vatten och titta bort från skärmen. Efter tio minuter är det lättare att återvända till uppgiften med klart huvud. Många elever märker att de räknar snabbare och gör färre slarvfel när de ger sig själva några korta pauser under kvällen.",
+"Stockholm ligger vid vattnet och består av många öar som är sammanbundna av broar. På sommaren fylls kajerna av människor som fikar, badar och tittar på båtarna. På vintern är staden tystare, och ibland lägger sig isen på viken. Oavsett årstid finns det alltid något nytt att upptäcka på en promenad.",
+"Programmering handlar mest om att dela upp ett stort problem i många små delar. Varje del går att testa för sig, och när alla delar fungerar sätter man ihop dem till en helhet. Det är normalt att få felmeddelanden hela tiden. Den som har tålamod och läser meddelandena noga hittar oftast felet förr eller senare.",
+"Det finns få saker som är så skönt som en lång helg utan planer. Man kan sova länge, laga mat i lugn och ro och läsa en bok som man länge har tänkt börja på. På söndagskvällen känns det nästan synd att veckan ska börja igen, men det är trots allt trevligt att träffa kompisarna i skolan.",
+"När man räknar med procent är det lätt att blanda ihop förändringsfaktor och själva ökningen. Om priset stiger med tjugo procent multiplicerar man det gamla priset med en komma två. Om det i stället sjunker med tjugo procent blir faktorn noll komma åtta. Det går snabbare att räkna så än att först beräkna skillnaden.",
+"Vårt klassrum ligger högst upp i huset, och från fönstret ser man hela skolgården. Under rasterna är det full fart där nere, med bollar som flyger och folk som skrattar. Under lektionerna är det däremot nästan helt tyst. Då hör man bara pennor mot papper och någon som harklar sig i bortre hörnet.",
+"Matlagning är ett bra sätt att öva på att planera och följa instruktioner. Man måste läsa receptet först, hämta alla ingredienser och ha koll på tiden. Om man glömmer ett steg märks det direkt på smaken. Det bästa är att man får äta resultatet, och med lite tur blir det en måltid som alla gillar.",
+"Eleverna i min klass har olika sätt att plugga inför prov. Vissa skriver egna sammanfattningar, andra gör kort med frågor på ena sidan och svar på den andra. Själv brukar jag förklara stoffet högt för mig själv. Det låter kanske konstigt, men det visar snabbt vad jag egentligen inte har förstått.",
+"Ljuset från solen tar ungefär åtta minuter på sig att nå jorden, trots att avståndet är mycket stort. Det beror på att ljusets hastighet är otroligt hög. Om solen plötsligt slocknade skulle vi alltså inte märka något på de första minuterna. Det är en av de saker som gör fysik så spännande att tänka på.",
+"Att skriva snabbt på tangentbordet är en nyttig färdighet, både i skolan och på jobbet. Det handlar inte om att slå så hårt eller så fort man kan, utan om att hålla en jämn takt och titta på texten i stället för på fingrarna. Med lite daglig träning blir rörelserna automatiska, och då kan tankarna ägnas åt innehållet.",
+"Biblioteket i vår stad har byggts om och är nu ljust och rymligt. Där finns tysta rum för den som vill arbeta ensam och stora bord för grupparbeten. Man kan låna både böcker och spel, och personalen hjälper gärna till om man inte hittar det man söker. Jag går dit nästan varje onsdag efter skolan.",
+"Det är lätt att tro att man kan göra flera saker samtidigt, men forskning visar att uppmärksamheten växlar fram och tillbaka mellan uppgifterna. Varje gång man byter tappar man lite tid och koncentration. Stäng därför av notiserna när du ska plugga, och lägg telefonen i ett annat rum. Du kommer att bli färdig mycket tidigare."],
+en:[
+"Every morning I ride my bike to school along a long and quiet road. It is often cold, but the sun usually comes out when I am about halfway there. I like the first minutes of the day, because everything feels new and nothing has had time to go wrong yet. When I lock my bike, I feel ready for the lessons.",
+"Learning something new takes time, and it is completely normal for it to feel slow at the start. A person who practises a little every day often gets further than someone who studies for many hours once. The brain needs rest between sessions to remember what it has learned. That is why it is smart to spread the work over the whole week.",
+"In physics we did a lab where we measured how fast a ball rolls down a ramp. At first it seemed easy, but small mistakes in the measurements gave big differences in the answer. Our teacher explained that being careful is just as important as calculating correctly. Next time we will repeat the experiment several times.",
+"A good study break does not have to be long. Go outside for a while, drink a glass of water and look away from the screen. After ten minutes it is easier to return to the task with a clear head. Many students notice that they work faster and make fewer careless mistakes when they take a few short breaks during the evening.",
+"London sits on a wide river and is full of parks, markets and old buildings. In summer the streets fill with people walking, talking and eating outside. In winter it gets dark early, and the shops light up their windows. Whatever the season, there is always something new to discover on a walk through the city.",
+"Programming is mostly about breaking a big problem into many small parts. Each part can be tested on its own, and when everything works you put the pieces together. It is normal to see error messages all the time. Anyone with patience who reads the messages carefully will usually find the mistake sooner or later.",
+"There are few things as nice as a long weekend without any plans. You can sleep late, cook in peace and read a book that you have wanted to start for a long time. On Sunday evening it almost feels like a pity that the week must begin again, but it is still nice to meet your friends at school.",
+"When you work with percentages, it is easy to mix up the change factor and the increase itself. If a price goes up by twenty percent, you multiply the old price by one point two. If it goes down by twenty percent instead, the factor becomes zero point eight. This is quicker than first calculating the difference.",
+"Our classroom is at the top of the building, and from the window you can see the whole schoolyard. During breaks it is busy down there, with balls flying and people laughing. During lessons, however, it is almost completely quiet. Then you only hear pencils on paper and someone clearing their throat in the back corner.",
+"Cooking is a good way to practise planning and following instructions. You have to read the recipe first, fetch all the ingredients and keep track of the time. If you forget a step, you can taste it right away. The best part is that you get to eat the result, and with a bit of luck it will be a meal everyone likes.",
+"The students in my class have different ways of studying for tests. Some write their own summaries, while others make cards with a question on one side and the answer on the other. I usually explain the material out loud to myself. It may sound strange, but it quickly shows what I have not really understood.",
+"Light from the sun takes about eight minutes to reach the earth, even though the distance is very large. This is because the speed of light is incredibly high. If the sun suddenly went out, we would not notice anything for the first few minutes. It is one of the things that makes physics so exciting to think about.",
+"Typing quickly on a keyboard is a useful skill, both at school and at work. It is not about hitting the keys as hard or as fast as you can, but about keeping an even rhythm and looking at the text instead of your fingers. With a little daily practice the movements become automatic, and your thoughts can focus on the content.",
+"The library in our town has been rebuilt and is now bright and spacious. There are quiet rooms for people who want to work alone and large tables for group projects. You can borrow both books and games, and the staff are happy to help if you cannot find what you are looking for. I go there almost every Wednesday after school.",
+"It is easy to believe that you can do several things at the same time, but research shows that attention switches back and forth between the tasks. Each time you switch, you lose a little time and focus. So turn off your notifications when you study, and put your phone in another room. You will finish much earlier."],
+};
+const TPF={sv:[
+"Beskriv en plats där du känner dig lugn och förklara varför just den platsen är så viktig för dig.",
+"Vad skulle du vilja kunna om fem år som du inte kan i dag? Skriv om hur du tänker nå dit.",
+"Berätta om ett tillfälle då något gick fel men ändå slutade bra.",
+"Förklara ett ämne du tycker om för någon som aldrig har hört talas om det.",
+"Hur ser en perfekt studiedag ut för dig, från att du vaknar till att du lägger dig?",
+"Skriv ett brev till dig själv ett år fram i tiden med råd och förhoppningar.",
+"Vilken uppfinning tycker du har betytt mest för vardagen, och varför?",
+"Beskriv en person som har lärt dig något viktigt, utan att nämna personens namn."],
+en:[
+"Describe a place where you feel calm and explain why that place is so important to you.",
+"What would you like to be able to do in five years that you cannot do today? Write about how you plan to get there.",
+"Tell about a time when something went wrong but still ended well.",
+"Explain a subject you like to someone who has never heard of it.",
+"What does a perfect study day look like for you, from waking up to going to bed?",
+"Write a letter to yourself one year from now with advice and hopes.",
+"Which invention do you think has mattered most in everyday life, and why?",
+"Describe a person who taught you something important, without mentioning the person's name."]};
+let tp={};const tpIn=$('#tpIn');
+const tpRand=(l,n,p)=>{const w=TPW[l],a=[];while(a.length<n){const x=w[Math.floor(Math.random()*w.length)];if(x!==(a[a.length-1]??p))a.push(x)}return a};
+const tpTopics=COURSES.flatMap(c=>c.topics.map(t=>t[1]));
+function tpPrompt(mode,lang){const L=lang==='en'?'engelska':'svenska',t=tpTopics[Math.floor(Math.random()*tpTopics.length)];
+  return mode==='fritt'?`Skriv en kort fri skrivuppgift (en eller två meningar) på ${L} om ämnet ${t}. Bara uppgiften, inga listor. Svara {"text":"..."}.`
+  :`Skriv 3 till 5 sammanhängande meningar, 50 till 90 ord, på ${L} om ämnet ${t}. Varierad meningslängd, inga listor, bara text. Använd bara vanliga skiljetecken som finns på ett svenskt tangentbord: raka citattecken, bindestreck och tre punkter. Svara {"text":"..."}.`}
+// Typografiska tecken som saknas på ett svenskt tangentbord byts mot raka.
+const tpAi=async(mode,lang)=>String((await ai(tpPrompt(mode,lang),{json:true}))?.text||'').normalize('NFC').replace(/[“”„«»]/g,'"').replace(/[‘’‚]/g,"'").replace(/[–—]/g,'-').replace(/…/g,'...').trim();
+async function tpText(mode,lang){const k=mode+'_'+lang,c=S.typ.cache[k]=S.typ.cache[k]||[];let r,bad=0;
+  if(c.length){r={text:c.shift()};save()}
+  else try{const t=await tpAi(mode,lang);if(t)r={text:t};else bad=1}catch(e){r={note:aiErr(e)}}
+  if(!r||!r.text){const a=(mode==='fritt'?TPF:TPS)[lang];r={text:a[Math.floor(Math.random()*a.length)],note:r?.note||'AI-svaret gick inte att använda, så du får en inbyggd text.'}}
+  else if(c.length<2&&!tp.pf?.[k]){(tp.pf=tp.pf||{})[k]=1;// förhämtning i bakgrunden; fel är tysta
+    (async()=>{try{while(c.length<2){const t=await tpAi(mode,lang);if(!t)break;c.push(t);save()}}catch(e){}tp.pf[k]=0})()}
+  return r}
+const tpDay=x=>dkey(new Date(x.ts));
+function tpMinutesToday(){const d=today();return Math.round(S.typ.hist.filter(x=>tpDay(x)===d).reduce((a,x)=>a+(x.dur||0),0)/60)}
+function renderTempo(){S.typ=Object.assign(fresh().typ,S.typ);save();tpMeter();tpHist();tpBar(tp.t0&&!tp.done);tpRem();tpRemCheck()}// synk (pull) får inte nollställa ett pågående test
+const TPREM='Skrivträning 30 min';let tpBusy=false;
+function tpRem(msg){const r=S.typ.rem?.at,h=$('#tpRem');
+  h.innerHTML=`<h3>Daglig påminnelse</h3>`+(r?`<p>Påminnelse varje dag kl. ${esc(r)}. Ändra eller ta bort den i Google Kalender.</p>`
+    :`<div class="row"><label for="tpRemT">Klockslag</label><input type="time" id="tpRemT" value="${esc($('#tpRemT')?.value||'18:00')}" style="min-height:44px"><button type="button" class="pri" id="tpRemB" style="min-height:44px"${tpBusy?' disabled':''}>Påminn mig varje dag</button></div>`)+`<p class="mute" id="tpRemN" role="status">${esc(msg||'')}</p>`;
+  if(!r)$('#tpRemB').onclick=tpRemMake}
+async function tpRemMake(){if(tpBusy)return;tpBusy=true;const v=$('#tpRemT').value||'18:00';let made=false,msg='';$('#tpRemB').disabled=true;
+  try{const m=await mcpUse();
+    if(!m){msg='Påminnelsen kan bara skapas när appen är öppen i Claude.';return}
+    const [H,M]=v.split(':').map(Number),d=new Date();d.setHours(H,M,0,0);if(d<=Date.now())d.setDate(d.getDate()+1);
+    const n=$('#tpRemN');if(n)n.textContent='Skapar påminnelsen…';
+    await m.callTool(CAL,'create_event',{summary:TPREM,startTime:iso(d),endTime:iso(new Date(+d+30*6e4)),recurrenceData:['RRULE:FREQ=DAILY'],overrideReminders:[{method:'popup',minutes:0}],description:'Öppna Studiepilot, Plugga, Skrivtempo.'});
+    made=true;S.typ.rem={at:v,made:Date.now()};save()}
+  catch(e){if(!made)msg=calErr(e)}
+  finally{tpBusy=false;try{tpRem(msg)}catch(x){}}}
+// Kollar en gång per besök att påminnelsen finns kvar; fel ignoreras och rem rörs bara när anropet lyckas.
+async function tpRemCheck(){if(!S.typ.rem)return;try{const m=await mcpUse();if(!m)return;const a=new Date();a.setHours(0,0,0,0);const e=new Date(a);e.setDate(a.getDate()+2);
+  const r=await m.callTool(CAL,'list_events',{startTime:iso(a),endTime:iso(e),orderBy:'startTime',pageSize:50},{cache:{refresh:true}}),l=evList(r);
+  // Avkortat svar (nextPageToken eller full sida) kan missa händelsen: rensa då inte.
+  if(!r?.payload?.nextPageToken&&l.length<50&&!l.some(x=>x.summary===TPREM)){S.typ.rem=null;save();tpRem()}}catch(x){}}
+function tpMeter(){const n=tpMinutesToday(),g=S.typ.goal||30;
+  $('#tpMeter').innerHTML=`<h3>Dagsmål</h3><p>I dag: ${n} av ${g} min</p><div class="meter" role="meter" aria-label="Minuter i dag" aria-valuemin="0" aria-valuemax="${g}" aria-valuenow="${Math.min(n,g)}"><i style="width:${Math.min(100,100*n/g)}%"></i></div>`}
+// Diagrammens viewBox får den verkliga bredden (mätt med ett tillfälligt diagram i panelen): 1 enhet = 1 px, så linjerna fyller bredden och cirklarna förblir runda.
+const tpW=el=>{const d=el.appendChild(document.createElement('div'));d.className='prch tpch';d.innerHTML='<svg></svg>';const w=Math.round(d.firstChild.getBoundingClientRect().width);d.remove();return w||400};
+function tpHist(){const H=S.typ.hist,d=today(),w=addDays(d,-6),by={};H.forEach(x=>(by[tpDay(x)]=by[tpDay(x)]||[]).push(x.wpm));
+  const st=a=>a.length?`bäst ${Math.max(...a)}, snitt ${Math.round(a.reduce((p,c)=>p+c,0)/a.length)} WPM`:'inga pass',
+    of=f=>H.filter(x=>f(tpDay(x))).map(x=>x.wpm),days=Array.from({length:14},(_,i)=>addDays(d,i-13)),
+    pts=days.map((k,i)=>by[k]?[i,by[k].reduce((p,c)=>p+c,0)/by[k].length]:null),v=pts.filter(Boolean).map(p=>p[1]),W=tpW($('#tpHist')),Ht=120,hi=Math.max(...v,1),
+    xy=p=>`${(6+p[0]*(W-12)/13).toFixed(1)},${(Ht-8-p[1]/hi*(Ht-16)).toFixed(1)}`,runs=[];
+  pts.forEach(p=>p?(runs.at(-1)?.open?runs.at(-1).a.push(p):runs.push({open:1,a:[p]})):runs.length&&(runs.at(-1).open=0));
+  $('#tpHist').innerHTML=`<h3>Tidigare pass</h3>`+(H.length?`<p>I dag: ${st(of(k=>k===d))}</p><p>Senaste 7 dagarna: ${st(of(k=>k>=w))}</p>`
+    +(v.length?`<div class="prch tpch"><div class="ax"><span>Snitt-WPM per dag, 14 dagar</span><span>högst ${Math.round(hi)}</span></div><svg viewBox="0 0 ${W} ${Ht}" role="img" aria-label="Snitt-WPM per dag de senaste 14 dagarna, högst ${Math.round(hi)}">${runs.filter(r=>r.a.length>1).map(r=>`<polyline points="${r.a.map(xy).join(' ')}" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linejoin="round"/>`).join('')}${pts.filter(Boolean).map(p=>`<circle cx="${xy(p).split(',')[0]}" cy="${xy(p).split(',')[1]}" r="4" fill="var(--blue)" stroke="var(--paper)" stroke-width="2"/>`).join('')}</svg><div class="ax"><span>${esc(days[0])}</span><span>${esc(d)}</span></div></div>`:''):'<p class="mute">Inga pass än.</p>')}
+function tpBar(keep){const l=S.typ.last=Object.assign({mode:'ord',secs:30,lang:'sv'},S.typ.last),
+  g=(k,a)=>`<div class="seg" role="group">${a.map(([v,n])=>`<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${l[k]==v}"${l[k]==v?' class="on"':''}>${n}</button>`).join('')}</div>`;
+  $('#tpBar').innerHTML=g('mode',[['ord','Ord'],['mening','Meningar'],['fritt','Fritt']])+(l.mode==='ord'?g('secs',[15,30,60,120].map(x=>[x,x])):'')+g('lang',[['sv','Svenska'],['en','Engelska']]);
+  $$('#tpBar button').forEach(b=>b.onclick=()=>{l[b.dataset.k]=b.dataset.k==='secs'?+b.dataset.v:b.dataset.v;save();const k=b.dataset.k,v=b.dataset.v;tpBar();$(`#tpBar [data-k=${k}][data-v="${v}"]`).focus()});// bygger om fältet; behåll tangentbordsfokus
+  if(!keep)tpLoad()}
+async function tpLoad(){const l=S.typ.last,id=tp.ld=(tp.ld||0)+1,ph=$('#tpNote');ph.textContent='';
+  clearTimeout(tp.tm);clearInterval(tp.iv);tp.done=1;document.documentElement.classList.remove('tp-run');// gamla testet får inte ticka eller sparas medan nästa text hämtas
+  if(l.mode==='ord')return tpStart(tpRand(l.lang,50).join(' '),{mode:'ord',secs:l.secs,lang:l.lang});
+  const r=await tpText(l.mode,l.lang);if(id!==tp.ld)return;
+  ph.textContent=r.note||'';
+  l.mode==='fritt'?tpFree(r.text,l.lang):tpStart(r.text,{mode:l.mode,lang:l.lang})}
+function tpAdd(){const a=tpRand(tp.opt.lang,50,tp.words[tp.words.length-1]);tp.words.push(...a);$('#tpCaret').insertAdjacentHTML('beforebegin',a.map(w=>`<div class="w">${tpL(w,'')}</div>`).join(''))}
+function tpCd(){$('#tpCd').textContent=tp.opt.secs?Math.max(0,Math.ceil(tp.opt.secs-(Date.now()-tp.t0)/1e3)):`${tp.typed.length-1+(tp.done&&tp.typed.at(-1)?1:0)}/${tp.words.length}`}// Meningar: klara ord av alla
+function tpStart(text,opt={}){clearTimeout(tp.tm);clearInterval(tp.iv);tp={opt,words:text.trim().split(/\s+/),typed:[''],keys:{ok:0,bad:0},sec:[],okc:[],bad:[],t0:0,done:0,ld:tp.ld,pf:tp.pf};
+  const b=$('#tpWords'),c=$('#tpCd');c.textContent=opt.secs||'';b.innerHTML=tp.words.map(w=>`<div class="w">${tpL(w,'')}</div>`).join('')+'<i id="tpCaret"></i>';b.scrollTop=0;
+  $('#tpRes').hidden=true;$('#tpFree').hidden=true;$('#tpBox').hidden=$('#tpNew').hidden=false;document.documentElement.classList.remove('tp-run');tpOv();tpDraw()}
+// Fritt: ett riktigt textfält; tiden går från första tecknet till Klar eller 180 s. Hashchange-avbrottet ovan gäller även här (tp.t0).
+function tpFree(text,lang){clearTimeout(tp.tm);clearInterval(tp.iv);tp={opt:{mode:'fritt',secs:180,lang},free:1,t0:0,done:0,ld:tp.ld,pf:tp.pf};
+  $('#tpBox').hidden=$('#tpNew').hidden=true;$('#tpFree').hidden=false;$('#tpRes').hidden=true;document.documentElement.classList.remove('tp-run');
+  $('#tpTask').textContent=text;$('#tpFcd').textContent=180;Object.assign($('#tpTa'),{value:'',readOnly:false});$('#tpDone').disabled=true}
+function tpFEnd(){if(tp.done||!tp.t0)return;clearTimeout(tp.tm);clearInterval(tp.iv);tp.done=1;document.documentElement.classList.remove('tp-run');
+  const v=$('#tpTa').value,ms=Date.now()-tp.t0;
+  if(!v.trim()){$('#tpNote').textContent='Ingen text skrevs, så passet sparades inte.';return tpFree($('#tpTask').textContent,tp.opt.lang)}
+  $('#tpTa').readOnly=true;$('#tpDone').disabled=true;tp.txt=v;
+  tpShowResult({wpm:v.length/5/(Math.max(ms,1)/6e4)},{mode:'fritt',lang:tp.opt.lang,dur:Math.round(ms/1e3),words:v.split(/\s+/).filter(Boolean).length,fritt:1})}
+$('#tpTa').addEventListener('input',()=>{if(!tp.free||tp.done)return;const now=Date.now();$('#tpDone').disabled=!$('#tpTa').value.trim();
+  if(!tp.t0){tp.t0=now;$('#tpNote').textContent='';document.documentElement.classList.add('tp-run');tp.tm=setTimeout(tpFEnd,180e3);tp.iv=setInterval(()=>$('#tpFcd').textContent=Math.max(0,Math.ceil(180-(Date.now()-tp.t0)/1e3)),250)}
+  if(now-(tp.la||0)>=1e4){tp.la=now;act('tempo')}});
+$('#tpDone').onclick=tpFEnd;
+async function tpReview(){const b=$('#tpRevB'),o=$('#tpRev'),h=tp.he,L=tp.opt.lang==='en'?'engelska':'svenska';b.disabled=true;o.textContent='Granskar meningarna…';
+  try{const r=await ai(`Du granskar en gymnasieelevs fria text på ${L}. Granska bara meningsbyggnad: meningslängd, sambandsord, kommatering, upprepningar och ordföljd. Rätta inte stavning och bedöm inte innehållet. Ge ingen poäng och inget betyg. I "din" ska du skriva elevens exakta mening, utan ändringar. Ge högst 3 förbättringar. Skriv bra, varfor och fokus på svenska. Svara {"bra":"vad som fungerar","forb":[{"din":"elevens mening","battre":"bättre version","varfor":"kort förklaring"}],"fokus":"en sak att öva härnäst"}.\n\nElevens text:\n"""\n${tp.txt}\n"""`,{json:true}),
+      t=x=>String(x??'').trim(),rev={bra:t(r?.bra),forb:(Array.isArray(r?.forb)?r.forb:[]).map(f=>({din:t(f?.din),battre:t(f?.battre),varfor:t(f?.varfor)})).filter(f=>f.din||f.battre||f.varfor).slice(0,3),fokus:t(r?.fokus)};
+    if(!rev.bra&&!rev.forb.length&&!rev.fokus){o.textContent='Granskningen blev tom. Försök igen.';b.disabled=false;return}
+    h.rev=rev;save();o.innerHTML=`<p><b>Bra:</b> ${esc(rev.bra)}</p>`+rev.forb.map(f=>`<div class="err"><span>Din mening: <s>${esc(f.din)}</s></span><span>Bättre: <b>${esc(f.battre)}</b></span><p>Varför: ${esc(f.varfor)}</p></div>`).join('')+`<p><b>Nästa fokus:</b> ${esc(rev.fokus)}</p>`}
+  catch(e){o.textContent=aiErr(e);b.disabled=false}}
+function tpL(w,t){let h='';for(let j=0;j<Math.max(w.length,t.length);j++)h+=`<span${j<t.length?` class="${j>=w.length?'extra':t[j]===w[j]?'ok':'no'}"`:''}>${esc(w[j]??t[j])}</span>`;return h}
+function tpOv(){const o=$('#tpOver');o.hidden=document.activeElement===tpIn||!tp.words||!!tp.done;o.textContent=tp.t0?'Klicka här för att fortsätta skriva':'Klicka här eller tryck på en tangent för att börja'}
+function tpDraw(){if(!tp.opt.secs)tpCd();const b=$('#tpWords'),i=tp.typed.length-1,w=b.children[i];if(!w||w.id)return;
+  $$('#tpWords .act').forEach(x=>x.classList.remove('act'));w.classList.add('act');w.classList.remove('wrong');w.innerHTML=tpL(tp.words[i],tp.typed[i]);
+  const s=w.children[tp.typed[i].length],c=$('#tpCaret'),lh=w.offsetHeight,y=w.offsetTop;
+  c.style.left=(s?s.offsetLeft:w.offsetLeft+w.offsetWidth)+'px';c.style.top=y+'px';
+  if(y-b.scrollTop>=2*lh)b.scrollTop=y-lh;else if(y<b.scrollTop)b.scrollTop=y}
+function tpKey(ch){if(!tp.words||tp.done)return;const now=Date.now(),i=tp.typed.length-1,w=tp.words[i],t=tp.typed[i],n=tp.words.length-1;
+  if(ch===' '){if(!t)return;tp.keys[t.length>=w.length?'ok':'bad']++;tpTick(now,t.length>=w.length);$('#tpWords').children[i].classList.toggle('wrong',t!==w);tp.typed.push('');if(tp.opt.mode==='ord'&&tp.words.length-tp.typed.length<30)tpAdd();return i===n?tpEnd():tpDraw()}
+  if(t.length>=w.length+10)return;// extra bokstäver stannar vid 10 per ord
+  if(!tp.t0){tp.t0=now;document.documentElement.classList.add('tp-run');if(tp.opt.secs){tp.tm=setTimeout(tpEnd,tp.opt.secs*1e3);tp.iv=setInterval(tpCd,250)}}
+  tp.keys[ch===w[t.length]?'ok':'bad']++;tpTick(now,ch===w[t.length]);tp.typed[i]=t+ch;if(i===n&&tp.typed[i]===w)return tpEnd();tpDraw()}
+function tpTick(now,ok){const k=Math.floor((now-tp.t0)/1e3);tp.sec[k]=(tp.sec[k]||0)+1;ok?tp.okc[k]=(tp.okc[k]||0)+1:tp.bad[k]=1;if(now-(tp.la||0)>=1e4){tp.la=now;act('tempo')}}// högst var 10:e sekund
+function tpBack(all){if(!tp.words||tp.done)return;const i=tp.typed.length-1;
+  if(tp.typed[i])tp.typed[i]=all?'':tp.typed[i].slice(0,-1);
+  else if(i&&tp.typed[i-1]!==tp.words[i-1]){tp.typed.pop();if(all)tp.typed[i-1]=''}else return;tpDraw()}
+function tpEnd(){if(tp.done||!tp.t0)return;clearTimeout(tp.tm);clearInterval(tp.iv);tp.done=1;document.documentElement.classList.remove('tp-run');const ms=Date.now()-tp.t0,L=Math.floor(ms/1e3);
+  tpCd();tpShowResult(tpStats(tp.words,tp.typed,ms,tp.keys,Array.from({length:L},(_,k)=>(tp.sec[k]||0)*12)),{mode:tp.opt.mode,lang:tp.opt.lang,dur:tp.opt.secs||Math.max(1,tp.sec.filter(Boolean).length),// Meningar: bara sekunder med tangenttryck, så pauser inte räknas mot dagsmålet
+    words:tp.typed.length-1+(tp.typed.at(-1)?1:0),ser:{L,ok:tp.okc,all:tp.sec,bad:tp.bad}});tpOv()}
+addEventListener('hashchange',()=>{if(!tp.t0||tp.done)return;clearTimeout(tp.tm);clearInterval(tp.iv);tp={ld:tp.ld,pf:tp.pf};document.documentElement.classList.remove('tp-run')});// avbrott: inget sparas
+// Ren beräkning. typed[k] är det som skrevs i ord k; den sista posten är ordet markören står i (inte lämnat).
+function tpStats(words,typed,ms,keys,perSec){const n=typed.length-1,min=Math.max(ms,1)/6e4,ch={ok:0,bad:0,extra:0,miss:0};let w=0,r=n;
+  typed.forEach((t,k)=>{const o=words[k]||'';r+=t.length;if(k<n){if(t===o)w+=o.length+1}else if(o.startsWith(t))w+=t.length;
+    for(let j=0;j<o.length;j++)if(j<t.length)t[j]===o[j]?ch.ok++:ch.bad++;else if(k<n)ch.miss++;ch.extra+=Math.max(0,t.length-o.length)});
+  const L=perSec.length,m=perSec.reduce((a,x)=>a+x,0)/L,c=m?Math.sqrt(perSec.reduce((a,x)=>a+(x-m)**2,0)/L)/m:0;
+  return{wpm:w/5/min,raw:r/5/min,acc:keys.ok+keys.bad?100*keys.ok/(keys.ok+keys.bad):0,cons:L<2?100:100*(1-Math.tanh(c+c**3/3+c**5/5)),chars:ch}}
+function tpShowResult(r,m){const R=$('#tpRes'),q=Math.round,[wpm,raw,acc,cons]=[r.wpm,r.raw,r.acc,r.cons].map(q);R.hidden=false;Object.assign(R.dataset,{wpm,raw,acc,cons});// data-* läses av testerna; visas före ifyllning så att aria-live läser upp
+  const he=tp.he=m.fritt?{ts:Date.now(),mode:m.mode,lang:m.lang,dur:m.dur,wpm,words:m.words}:{ts:Date.now(),mode:m.mode,lang:m.lang,dur:m.dur,wpm,raw,acc,cons,words:m.words||0};S.typ.hist.push(he);S.typ.hist=S.typ.hist.slice(-300);save();
+  if(m.fritt){for(const k of['raw','acc','cons'])delete R.dataset[k];R.innerHTML=`<h3>Resultat</h3><div class="tpbig"><div><b>${wpm}</b><span>WPM</span></div><div><b>${m.words}</b><span>ord</span></div></div><p><button type="button" class="pri" id="tpRevB">Granska meningarna</button></p><div id="tpRev"></div>`;$('#tpRevB').onclick=tpReview;$('#tpRevB').focus();tpMeter();tpHist();return}
+  const c=r.chars,e=m.ser,L=e?.L||0,cum=a=>{let s=0;return Array.from({length:L},(_,k)=>(s+=a[k]||0)*12/(k+1))},cw=e?cum(e.ok):[],cr=e?cum(e.all):[],
+    hi=Math.max(...cw,...cr,1),W=tpW(R),H=140,xy=(k,v)=>`${(8+(L>1?k*(W-16)/(L-1):0)).toFixed(1)},${(H-8-v/hi*(H-16)).toFixed(1)}`,pl=(a,col)=>`<polyline points="${a.map((v,k)=>xy(k,v)).join(' ')}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round"/>`;
+  R.innerHTML=`<h3>Resultat</h3><div class="tpbig"><div><b>${wpm}</b><span>WPM</span></div><div><b>${acc} %</b><span>träffsäkerhet</span></div></div>
+<div class="tpsm"><div><b>${raw}</b><span>raw</span></div><div><b>${cons} %</b><span>jämnhet</span></div><div><b>${m.dur} s</b><span>tid</span></div><div><b>${c.ok}/${c.bad}/${c.extra}/${c.miss}</b><span>tecken rätt/fel/extra/missade</span></div></div>`
+  +(L>1?`<div class="prch tpch"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="WPM och raw under testet, löpande snitt per sekund. Slutvärde ${wpm} WPM, raw ${raw}.">${pl(cr,'var(--mute)')}${pl(cw,'var(--blue)')}${cr.map((v,k)=>e.bad[k]?`<circle cx="${xy(k,v).split(',')[0]}" cy="${xy(k,v).split(',')[1]}" r="4" fill="var(--red)" stroke="var(--paper)" stroke-width="2"/>`:'').join('')}</svg>
+<div class="ax"><span>0 s</span><span>${L} s</span></div><div class="lg"><span><i style="background:var(--blue)"></i>WPM</span><span><i style="background:var(--mute)"></i>raw</span><span><i style="background:var(--red)"></i>sekund med fel</span></div></div>`:'');
+  tpMeter();tpHist()}
+const tpFeed=()=>{const v=tpIn.value.normalize('NFC');tpIn.value='';for(const c of v)tpKey(/\s/.test(c)?' ':c)};
+tpIn.addEventListener('input',e=>{if(!e.isComposing)tpFeed()});tpIn.addEventListener('compositionend',tpFeed);
+tpIn.addEventListener('keydown',e=>{if(e.isComposing)return;const k=e.key;
+  if(k===' '){e.preventDefault();tpKey(' ')}else if(k==='Backspace'){e.preventDefault();tpBack(e.ctrlKey||e.altKey)}});
+$('#tpNew').onclick=async()=>{await tpLoad();if(!$('#tpBox').hidden)tpIn.focus()};// Tab från skrivfältet, Enter: ny text
+tpIn.addEventListener('focus',tpOv);tpIn.addEventListener('blur',tpOv);$('#tpBox').addEventListener('click',()=>tpIn.focus());
+// En tangent var som helst i vyn fortsätter skrivandet; stopPropagation håller snabbtangenterna M/G borta medan överlagringen visas.
+document.addEventListener('keydown',e=>{if(!$('#v-tempo').classList.contains('on')||!tp.words||tp.done||document.activeElement===tpIn||e.ctrlKey||e.metaKey||e.altKey||e.key.length!==1||(e.target!==document.body&&!$('#tpBox').contains(e.target)))return;e.stopPropagation();tpIn.focus()});
+
 /* ---------- FSRS-6: schemalägger korten efter hur troligt det är att du minns dem (open-spaced-repetition, ts-fsrs 6.0.1 standardvikter, 21 st) ---------- */
 // Ingen egen viktoptimering än: den lönar sig först efter >1000 repetitioner.
 const FW=[0.212,1.2931,2.3065,8.2956,6.4133,0.8334,3.0194,0.001,1.8722,0.1666,0.796,1.4835,0.0614,0.2629,1.6483,0.6014,1.8729,0.5425,0.0912,0.0658,0.1542],FC=-FW[20],FF=Math.pow(.9,1/FC)-1;
@@ -5428,9 +5658,9 @@ if(window.PRELOAD){const P=window.PRELOAD;(P.pods||[]).forEach(p=>{if(p&&p.id&&A
 (function(){try{
 var D={hq:'Högkvarteret',plugga:'Plugga-kvarteren',planera:'Hamnen',pussel:'Tornet',gym:'Arenan',profil:'Arkivet'};
 // view hash -> [district, location name, block no.]
-var L={idag:['hq','Idag',1],kurser:['plugga','Kurser',1],aprob:['plugga','A-problem',2],prog:['plugga','Programmering',3],skriv:['plugga','Skriva',4],lyssna:['plugga','Lyssna',5],kort:['plugga','Repetera',6],
+var L={idag:['hq','Idag',1],kurser:['plugga','Kurser',1],aprob:['plugga','A-problem',2],prog:['plugga','Programmering',3],skriv:['plugga','Skriva',4],tempo:['plugga','Skrivtempo',5],lyssna:['plugga','Lyssna',6],kort:['plugga','Repetera',7],
 schema:['planera','Schema',1],kal:['planera','Kalender',2],plan:['planera','Planering',3],prov:['planera','Prov',4],pussel:['pussel','Schackpussel',1],gym:['gym','Gym',1],profil:['profil','Profil',1]};
-var ORDER=['idag','kurser','aprob','prog','skriv','lyssna','kort','schema','kal','plan','prov','pussel','gym','profil'];
+var ORDER=['idag','kurser','aprob','prog','skriv','tempo','lyssna','kort','schema','kal','plan','prov','pussel','gym','profil'];
 var reduce=matchMedia('(prefers-reduced-motion: reduce)');
 var prev=null,prevHash=null,timer=0;
 function loc(h){h=h||'';if(L[h])return L[h];if(/^(kurs-|matte$|fysik$|teknik$)/.test(h))return L.kurser;return null}
@@ -5572,7 +5802,7 @@ gameTick(true);setInterval(gameTick,3000);addEventListener('hashchange',()=>setT
 var M=null;
 // [bredd, djup, höjd] i kartenheter; typ styr form/tillbehör
 var DIM={idag:[34,34,150],pussel:[14,14,118],gym:[66,66,14],schema:[46,18,15],kal:[40,22,22],plan:[30,26,12],profil:[36,26,54],
- kurser:[30,22,38],aprob:[20,20,56],prog:[32,20,32],skriv:[18,26,44],lyssna:[14,14,70],kort:[28,28,26]};
+ kurser:[30,22,38],aprob:[20,20,56],prog:[32,20,32],skriv:[18,26,44],tempo:[18,26,44],lyssna:[14,14,70],kort:[28,28,26]};
 var KIND={idag:'hq',pussel:'tower',gym:'arena',schema:'port',kal:'port',plan:'port',profil:'stack',lyssna:'tower'};
 var box='<i class="hp-f hp-n"></i><i class="hp-f hp-s"></i><i class="hp-f hp-e"></i><i class="hp-f hp-w"></i><i class="hp-f hp-t"></i>';
 var X={hq:'<i class="hp-x hp-beam"></i>',tower:'<i class="hp-x hp-ant"></i>',port:'<i class="hp-x hp-crane"></i>',stack:'<i class="hp-x hp-slab"></i>',campus:''};
@@ -6080,7 +6310,7 @@ setInterval(()=>{if(onMap())run()},30000);
    Läser window.SP_MAP (mapart.js), SPMap (mapengine.js) och SPIntel.summary() om de finns. */
 (function(){try{
 var D=[['hq','Högkvarteret',[['idag','Idag']]],
-  ['plugga','Plugga-kvarteren',[['kurser','Kurser'],['aprob','A-problem'],['prog','Programmering'],['skriv','Skriva'],['lyssna','Lyssna'],['kort','Repetera']]],
+  ['plugga','Plugga-kvarteren',[['kurser','Kurser'],['aprob','A-problem'],['prog','Programmering'],['skriv','Skriva'],['tempo','Skrivtempo'],['lyssna','Lyssna'],['kort','Repetera']]],
   ['planera','Hamnen',[['schema','Schema'],['kal','Kalender'],['plan','Planering']]],
   ['pussel','Tornet',[['pussel','Schackpussel']]],['gym','Arenan',[['gym','Gym']]],['profil','Arkivet',[['profil','Profil']]]];
 var SPOT={};D.forEach(function(d){d[2].forEach(function(s){SPOT[s[0]]={id:s[0],name:s[1],district:d[0],dname:d[1]}})});
@@ -6100,7 +6330,8 @@ function draw(){var M=window.SP_MAP;if(drawn||!M||!M.svg)return;drawn=true;
   // prefixa id:n så att kopian inte krockar med stora kartan
   pan.innerHTML=M.svg.replace(/\bid="([^"]+)"/g,'id="mm-$1"').replace(/(href=")#([^"]+)"/g,'$1#mm-$2"').replace(/url\(#([^)]+)\)/g,'url(#mm-$1)');
   place(true)}
-function pos(id){var M=window.SP_MAP,s=M&&M.spots&&M.spots.filter(function(x){return x.id===id})[0];return s||null}
+function pos(id){if(id==='tempo')id='skriv';// Skrivtempo har ingen egen plats på kartan
+  var M=window.SP_MAP,s=M&&M.spots&&M.spots.filter(function(x){return x.id===id})[0];return s||null}
 function place(instant){var s=pos(cur);if(!s)return;if(instant){pan.style.transition='none';pan.getBoundingClientRect()}
   pan.style.transform='translate('+(R/2-s.x)+'px,'+(R/2-s.y)+'px)';if(instant)requestAnimationFrame(function(){pan.style.transition=''})}
 function update(){var v=view(),on=v!=='karta';document.documentElement.classList.toggle('mm-off',!on);
