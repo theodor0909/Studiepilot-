@@ -1,0 +1,25 @@
+{
+ "kallor": [
+  {
+   "namn": "Z-Anatomy",
+   "visa": "Muskelmodell: Z-Anatomy, CC BY-SA 4.0, bearbetad. Bygger på BodyParts3D, © The Database Center for Life Science, CC BY-SA 2.1 JP",
+   "url": "https://www.z-anatomy.com",
+   "hamtadFran": "https://github.com/LluisV/Z-Anatomy (grenen PC-Version, MuscularSystem100.fbx och SkeletalSystem100.fbx)",
+   "licens": "CC BY-SA 4.0",
+   "licensUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.sv",
+   "filer": ["kropp_lag.glb", "kropp_hog.glb", "kropp.json"],
+   "andrat": "Ett urval av muskler och ben, förenklade, dolda ytor borttagna, skugga, fiberriktning och skelettvikter tillagda. Bara vänster halva, höger speglas.",
+   "delaLika": "De bearbetade modellfilerna får spridas vidare enligt CC BY-SA 4.0. Det gäller modellerna, inte resten av appen."
+  },
+  {
+   "namn": "BodyParts3D",
+   "visa": "BodyParts3D, © The Database Center for Life Science",
+   "url": "https://lifesciencedb.jp/bp3d/",
+   "licens": "CC BY-SA 2.1 JP när Z-Anatomy gjordes. DBCLS anger numera CC BY 4.0 (sidan ändrad 2025-02-27)",
+   "licensUrl": "https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en",
+   "filer": [],
+   "andrat": "Används bara genom Z-Anatomy."
+  }
+ ],
+ "egna": ["fiber.webp är gjord för appen (tools/kropp/fiber.py)", "Redskap, hjälm och rörelser är gjorda för appen (src/kropp3d)"]
+}

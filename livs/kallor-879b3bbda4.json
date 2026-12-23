@@ -1,0 +1,79 @@
+{
+ "kallor": [
+  {
+   "namn": "Livsmedelsverkets livsmedelsdatabas",
+   "visa": "Livsmedelsverkets livsmedelsdatabas, CC BY 4.0",
+   "url": "https://www.livsmedelsverket.se/livsmedelsdatabasen",
+   "licens": "CC BY 4.0",
+   "licensUrl": "https://creativecommons.org/licenses/by/4.0/deed.sv",
+   "senastAndrad": "2026-07-01",
+   "antal": 2606,
+   "filer": [
+    "slv.json"
+   ],
+   "andrat": "Förkortningar i namnen utskrivna, ett urval av näringsämnen, avrundat."
+  },
+  {
+   "namn": "Open Food Facts",
+   "visa": "© Open Food Facts bidragsgivare, ODbL 1.0",
+   "url": "https://world.openfoodfacts.org",
+   "licens": "Databas: ODbL 1.0. Innehåll: DbCL 1.0",
+   "licensUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "senastAndrad": "2026-12-22",
+   "export": "https://huggingface.co/datasets/openfoodfacts/product-database/tree/48f366d610f13e12a03eaa9652b49cd44e265749",
+   "antal": 44452,
+   "filer": [
+    "off-00.json … off-63.json",
+    "off-namn.json"
+   ],
+   "andrat": "Urval, tvättade namn, orimliga värden borttagna, egen kategori. Den här härledda databasen lämnas vidare under ODbL 1.0."
+  },
+  {
+   "namn": "Volymvikter, viktförändringsfaktorer och avfall, PM 2024",
+   "visa": "Livsmedelsverket, PM 2024: Volymvikter",
+   "url": "https://www.livsmedelsverket.se/globalassets/publikationsdatabas/pm/2024/pm-2024-volymvikter-viktforandringsfaktorer-och-avfall.pdf",
+   "licens": "Citeras med källa",
+   "bokstav": "L",
+   "filer": [
+    "portioner.json"
+   ]
+  },
+  {
+   "namn": "USDA FoodData Central, SR Legacy (2018)",
+   "visa": "U.S. Department of Agriculture, FoodData Central",
+   "url": "https://fdc.nal.usda.gov",
+   "licens": "Public domain (CC0 1.0)",
+   "bokstav": "U",
+   "filer": [
+    "portioner.json"
+   ]
+  },
+  {
+   "namn": "Egen uppskattning",
+   "visa": "Studiepilots tumregel (ungefärlig)",
+   "bokstav": "E",
+   "filer": [
+    "portioner.json"
+   ]
+  },
+  {
+   "namn": "zxing-wasm 3.1.9",
+   "visa": "zxing-wasm av Ze-Zheng Wu (MIT), zxing-cpp (Apache 2.0)",
+   "url": "https://github.com/Sec-ant/zxing-wasm",
+   "licens": "MIT; zxing-cpp: Apache 2.0",
+   "filer": [
+    "zxing.js",
+    "zxing_reader.wasm"
+   ]
+  }
+ ],
+ "skarvar": 64,
+ "offStat": {
+  "ut": 44452,
+  "svenska": 38640,
+  "kod73": 26757,
+  "viktvaror": 957,
+  "utan_kategori": 8271,
+  "namnindex": 30459
+ }
+}

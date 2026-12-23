@@ -1,0 +1,585 @@
+try{
+/* ===== Muskelkroppen och övningsfiguren i 3D: scen (window.SPKROPP). Kontrakt: docs/KROPP.md =====
+   K.scen(el,{niva,rm,namn}) -> scen som bara ritar när något rör sig: begar() ritar en bild, lev(true) håller den i gång, rorelse(dt,t) körs före varje bild.
+   Vridning med drag och piltangenter, zoom med två fingrar eller Ctrl+hjul. */
+(()=>{
+const K=window.SPKROPP=Object.assign(window.SPKROPP||{},{bas:'kropp/',filer:null,byte:null});
+K.farg={amber:0xffc233,cyan:0x52d6ff};
+K.scen=async(el,o={})=>{const T=window.SP3,hog=o.niva==='hog',rm=!!o.rm;
+  const renderer=new T.WebGLRenderer({antialias:!hog,powerPreference:'high-performance'}); // kastar om WebGL saknas
+  const duk=renderer.domElement,scene=new T.Scene(),camera=new T.PerspectiveCamera(26,1,.1,60),avbrott=new AbortController(),stang=[];
+  renderer.toneMapping=T.NeutralToneMapping;renderer.toneMappingExposure=1;renderer.info.autoReset=false;scene.background=new T.Color(0x04060b);
+  Object.assign(duk.style,{display:'block',width:'100%',height:'100%',touchAction:'pan-y',outlineOffset:'-3px',cursor:'grab'});
+  duk.tabIndex=0;duk.setAttribute('role','img');duk.setAttribute('aria-label',(o.namn||'3D-modell')+'. Vrid med piltangenterna.');el.appendChild(duk);
+  const s={T,el,scene,camera,renderer,hog,rm,duk,signal:avbrott.signal,u:{uTid:{value:0}},last:0,stangd:false,
+    // kamera: az/el i radianer, avst i meter, mål; önskade värden i m, visade i v
+    m:{az:0,el:.05,av:4,x:0,y:.86,z:0,zoom:1},v:{},grans:{el:[-.25,.9],zoom:[1,2.6]}};
+  s.v={...s.m};
+  /* ---- Filer ---- */
+  s.hamta=async n=>{const r=await fetch(K.bas+((K.filer||{})[n]||n),{signal:s.signal});if(!r.ok)throw Error(n+' '+r.status);const b=await r.arrayBuffer(),u=new Uint8Array(b);s.last+=u.length;
+    if(!n.endsWith('.glb')||u[0]!==123)return b; // build.py packar .glb som gzip i base64 i json
+    const t=JSON.parse(new TextDecoder().decode(u)).data,g=Uint8Array.fromBase64?.(t)||Uint8Array.from(atob(t),c=>c.charCodeAt(0));return new Response(new Blob([g]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()};
+  s.json=async n=>JSON.parse(new TextDecoder().decode(await s.hamta(n)));
+  s.glb=async n=>new T.GLTFLoader().parseAsync(await s.hamta(n),'');
+  s.textur=async n=>{const i=await createImageBitmap(new Blob([await s.hamta(n)]),{colorSpaceConversion:'none',premultiplyAlpha:'none'}),t=new T.Texture(i);t.wrapS=t.wrapT=T.RepeatWrapping;t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.anisotropy=hog?8:4;t.needsUpdate=true;return t};
+  /* ---- Miljö: reflexer från ljuspaneler, golv, sken och stadsljus i oskärpa ---- */
+  let env=null;const miljo=()=>{env?.dispose();const R=new T.Scene(),p=(w,h,x,y,z,c,k)=>{const q=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(k),side:2}));q.position.set(x,y,z);q.lookAt(0,1,0);R.add(q)};
+    R.background=new T.Color(0x070c15);p(5,1.2,0,6,1,0xdfeaff,5);p(.7,4,-6,2,2,0x6fc4e8,3.2);p(.6,4,6,2,-1,0xe8b070,2.2);p(3,.5,3,1,6,0xdfe8f5,1.6);p(.7,4,-3,2,-6,0x6fc4e8,2);
+    const g=new T.PMREMGenerator(renderer);env=g.fromScene(R,.03);g.dispose();R.traverse(q=>{q.geometry?.dispose();q.material?.dispose()});scene.environment=env.texture};miljo();
+  // lyser bara på redskapen: musklerna har eget ljus i sin skuggare
+  for(const[c,k,p]of[[0xdce9ff,2.4,[-3,5,4]],[0xffb866,1.5,[4,2,-3]],[0x59c8ff,1.6,[-4,2,-4]]]){const l=new T.DirectionalLight(c,k);l.position.set(...p);scene.add(l)}
+  const golv=new T.Mesh(new T.CircleGeometry(7,64),new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{uR:{value:o.golv||.62},uTid:s.u.uTid},vertexShader:'varying vec2 vP;void main(){vP=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader:`varying vec2 vP;uniform float uR,uTid;
+float ring(float r,float R,float w){float a=fwidth(r)*.8+w;return 1.-smoothstep(a*.4,a,abs(r-R));}
+void main(){float r=length(vP),a=atan(vP.y,vP.x)/6.2831853;vec3 c=vec3(.006,.010,.018),cy=vec3(.08,.62,1.),am=vec3(1.,.55,.08);
+ float ut=exp(-r*r*.16);vec2 g=abs(fract(vP*4.)-.5),w=fwidth(vP*4.);float nat=max(1.-smoothstep(0.,w.x*1.3,.5-g.x),1.-smoothstep(0.,w.y*1.3,.5-g.y))*(1.-smoothstep(.1,.9,max(w.x,w.y)));
+ c+=cy*nat*.05*ut+cy*.05*exp(-pow(r/uR,2.)*1.2);
+ c+=cy*ring(r,uR,.003)*.9+am*ring(r,uR*1.07,.0015)*.45+cy*ring(r,uR*1.45,.001)*.22;
+ float t=step(.5,fract(a*120.));c+=cy*t*step(uR*1.09,r)*step(r,uR*1.12)*.35;t=step(.82,fract(a*12.));c+=am*t*step(uR*1.15,r)*step(r,uR*1.165)*.8;
+ gl_FragColor=vec4(c,exp(-r*r*.10)*(1.-smoothstep(5.,7.,r)));
+ #include <tonemapping_fragment>
+ #include <colorspace_fragment>
+}`}));golv.rotation.x=-Math.PI/2;golv.renderOrder=-1;scene.add(golv);
+  { // natthimlen och husen utanför: en tub med hus i två djup och tända fönster, suddig som genom ett glasparti
+    const m=new T.Mesh(new T.CylinderGeometry(24,24,16,48,1,true),new T.ShaderMaterial({side:1,depthWrite:false,vertexShader:'varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+      fragmentShader:`varying vec3 vP;
+float h(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}
+vec3 rad(float a,float y,float n,float fro,float top,float ljus){float k=floor(a*n),x=fract(a*n),H=top*(.25+.75*pow(h(vec2(k,fro)),1.6)),mj=.12;float hus=smoothstep(.02,.10,x)*smoothstep(.98,.90,x)*(1.-smoothstep(H-mj,H+mj,y));
+ vec2 g=vec2(x*6.,y*4.6),c=floor(g),f=fract(g)-.5;float r=h(c+k*7.3+fro),pa=step(.70,r)*(1.-smoothstep(.12,.52,length(f*vec2(1.,.9))));
+ vec3 kul=mix(vec3(1.,.58,.18),vec3(.25,.70,1.),step(.45,h(vec2(k+3.,fro+1.))));return vec3(.004,.009,.017)*hus*ljus+kul*pa*hus*ljus*(.35+.65*fract(r*17.))*.16;}
+void main(){float a=atan(vP.z,vP.x)/6.2831853+.5,y=vP.y+1.2;vec3 c=vec3(.0012,.0018,.0035)+vec3(.003,.009,.016)*exp(-max(y,0.)*.42)+vec3(.012,.006,.002)*exp(-max(y,0.)*1.1);
+ c+=rad(a,y,92.,3.,5.4,.26);c+=rad(a+.004,y,58.,9.,3.4,.5);c*=smoothstep(-1.6,.6,y);gl_FragColor=vec4(c,1.);
+ #include <tonemapping_fragment>
+ #include <colorspace_fragment>
+}`}));m.renderOrder=-2;m.position.y=.4;scene.add(m)}
+  { // staden utanför fönstret: oskarpa ljus. Ligger på en egen ring som följer kameran en aning, så att rummet får djup.
+    const n=hog?420:260,p=new Float32Array(n*3),c=new Float32Array(n*3),z=new Float32Array(n),r=(a=>()=>(a=a*16807%2147483647)/2147483647)(77),C=[0xffb14a,0xffc233,0x52d6ff,0x2f86d8,0xff7a3d].map(x=>new T.Color(x));
+    for(let i=0;i<n;i++){const a=r()*6.283,R=11+r()*9,h=-.5+Math.pow(r(),3)*6.5;p.set([Math.sin(a)*R,h,Math.cos(a)*R],i*3);const k=C[r()*C.length|0],b=.02+.10*r()*r();c.set([k.r*b,k.g*b,k.b*b],i*3);z[i]=.10+r()*r()*.42}
+    const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(p,3));g.setAttribute('color',new T.BufferAttribute(c,3));g.setAttribute('aZ',new T.BufferAttribute(z,1));
+    s.bokeh=new T.Points(g,new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,uniforms:{uH:{value:600}},vertexShader:'attribute float aZ;attribute vec3 color;varying vec3 vC;uniform float uH;void main(){vC=color;vec4 p=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*p;gl_PointSize=aZ*uH*projectionMatrix[1][1]/-p.z*.5;}',
+      fragmentShader:'varying vec3 vC;void main(){float r=length(gl_PointCoord-.5)*2.;float a=(1.-smoothstep(.72,1.,r))*(.6+.4*r*r);gl_FragColor=vec4(vC*a,1.);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}'}));s.bokeh.frustumCulled=false;scene.add(s.bokeh)}
+  /* ---- Bild ---- */
+  let komp=null,bloom=null;
+  if(hog){const rt=new T.WebGLRenderTarget(4,4,{type:T.HalfFloatType,samples:4});komp=new T.EffectComposer(renderer,rt);komp.addPass(new T.RenderPass(scene,camera));bloom=new T.UnrealBloomPass(new T.Vector2(4,4),.34,.5,.55);komp.addPass(bloom);komp.addPass(new T.OutputPass())}
+  s.storlek=()=>{const w=el.clientWidth||1,h=el.clientHeight||1,pr=Math.min(devicePixelRatio||1,hog?2:1.75);renderer.setPixelRatio(pr);renderer.setSize(w,h,false);komp?.setPixelRatio(pr);komp?.setSize(w,h);bloom?.setSize(w*pr/2,h*pr/2);camera.aspect=w/h;s.bokeh.material.uniforms.uH.value=h*pr;camera.updateProjectionMatrix();s.vidStorlek?.();s.begar()};
+  s.stallKamera=()=>{const v=s.v,f=v.av/v.zoom*Math.max(1,(s.minAsp||.62)/camera.aspect),c=Math.cos(v.el);camera.position.set(v.x+Math.sin(v.az)*c*f,v.y+Math.sin(v.el)*f,v.z+Math.cos(v.az)*c*f);if(camera.position.y<.06)camera.position.y=.06;camera.lookAt(v.x,v.y,v.z);camera.updateMatrixWorld()};
+  let id=0,forra=0,syns=true,lever=false,behov=1,fart=0;
+  const kan=()=>!s.stangd&&syns&&!document.hidden&&!renderer.getContext().isContextLost();
+  const bild=t=>{id=0;if(!kan())return;let dt=Math.min(.05,(t-forra)/1000||.016);if(t-forra>400)dt=.016;forra=t;s.u.uTid.value+=dt;
+    if(fart&&!drag){s.m.az+=fart*dt;fart*=Math.exp(-dt*3.2);if(Math.abs(fart)<.02)fart=0}
+    let kvar=0;const k=rm?1:1-Math.exp(-dt*(drag?26:6.5));for(const n in s.m){const d=s.m[n]-s.v[n];if(Math.abs(d)>1e-4){s.v[n]+=d*k;kvar=1}else s.v[n]=s.m[n]}
+    s.stallKamera();const ror=s.rorelse?.(dt,s.u.uTid.value);renderer.info.reset();komp?komp.render(dt):renderer.render(scene,camera);s.matt={anrop:renderer.info.render.calls,tri:renderer.info.render.triangles};s.efter?.();
+    behov--;if(kvar||fart||ror||lever||behov>0)s.begar(0)};
+  s.begar=(n=1)=>{behov=Math.max(behov,n);if(!id&&kan())id=requestAnimationFrame(bild)};
+  s.lev=v=>{lever=v;if(v)s.begar()};s.igang=()=>!!id;
+  /* ---- Fingrar, mus, tangenter ---- */
+  const P=new Map();let drag=false,flytt=0,av0=0,ned=0;const sig={signal:s.signal};
+  const slapp=e=>{if(!P.delete(e.pointerId))return;if(!P.size){drag=false;duk.style.cursor='grab';if(rm)fart=0;if(e.type==='pointerup'&&flytt<8&&performance.now()-ned<600)s.tryck?.(e)}s.begar()};
+  duk.addEventListener('pointerdown',e=>{if(e.button)return;P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size===1){flytt=0;ned=performance.now();fart=0}else av0=0;drag=true;duk.style.cursor='grabbing';try{duk.setPointerCapture(e.pointerId)}catch{}},sig);
+  duk.addEventListener('pointermove',e=>{const q=P.get(e.pointerId);if(!q)return;const dx=e.clientX-q[0],dy=e.clientY-q[1];q[0]=e.clientX;q[1]=e.clientY;flytt+=Math.abs(dx)+Math.abs(dy);
+    if(P.size>1){const[a,b]=[...P.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(av0)s.zooma(d/av0);av0=d}else{const k=5.2/(el.clientWidth||400);s.m.az-=dx*k;fart=fart*.6-dx*k*60*.4;fart=Math.max(-5,Math.min(5,fart));if(e.pointerType==='mouse')s.luta(dy*.006);s.vriden?.()}s.begar()},sig);
+  for(const n of['pointerup','pointercancel'])duk.addEventListener(n,slapp,sig);
+  s.luta=d=>{s.m.el=Math.max(s.grans.el[0],Math.min(s.grans.el[1],s.m.el+d))};s.zooma=k=>{s.m.zoom=Math.max(s.grans.zoom[0],Math.min(s.grans.zoom[1],s.m.zoom*k));s.begar()};
+  duk.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();s.zooma(Math.exp(-e.deltaY*.01))},{passive:false,...sig});
+  duk.addEventListener('keydown',e=>{const k={ArrowLeft:[-.3,0],ArrowRight:[.3,0],ArrowUp:[0,.12],ArrowDown:[0,-.12]}[e.key];if(k){s.m.az+=k[0];s.luta(k[1]);s.vriden?.()}else if(e.key==='+')s.zooma(1.2);else if(e.key==='-')s.zooma(1/1.2);else return;e.preventDefault();s.begar()},sig);
+  // närmaste väg runt: vinklar som ligger flera varv bort räknas om
+  s.vand=a=>{s.m.az=a+Math.PI*2*Math.round((s.v.az-a)/(Math.PI*2));fart=0;s.begar(2)};
+  /* ---- Livscykel ---- */
+  duk.addEventListener('webglcontextlost',e=>{e.preventDefault();cancelAnimationFrame(id);id=0},sig);
+  duk.addEventListener('webglcontextrestored',()=>{if(s.stangd)return;miljo();s.storlek();s.begar(3)},sig);
+  const ro=new ResizeObserver(()=>{if(!s.stangd)s.storlek()});ro.observe(el);
+  const io=new IntersectionObserver(l=>{syns=l[l.length-1].isIntersecting;if(syns)s.begar()});io.observe(el);
+  document.addEventListener('visibilitychange',()=>s.begar(),sig);
+  s.stang=()=>{if(s.stangd)return;s.stangd=true;cancelAnimationFrame(id);avbrott.abort();ro.disconnect();io.disconnect();const tx=new Set([env.texture]);
+    scene.traverse(q=>{q.geometry?.dispose();q.skeleton?.dispose();for(const m of[q.material].flat())if(m){for(const v of[...Object.values(m),...Object.values(m.uniforms||{}).map(u=>u?.value)])if(v?.isTexture)tx.add(v);m.dispose()}});
+    tx.forEach(t=>{t.dispose();t.image?.close?.()});env.dispose();stang.forEach(f=>f());if(komp){komp.passes.forEach(p=>p.dispose?.());komp.dispose()}renderer.dispose();if(!renderer.getContext().isContextLost())renderer.forceContextLoss();duk.remove()};
+  s.storlek();return s};
+})();
+
+}catch(e){console.warn("kropp3d: 10-kropp.js",e)}
+try{
+/* ===== Muskelkroppen: SPKROPP.kropp(el,{niva,rm,onVal,onKlar}) -> {farga,valj,vy,ankare,stang}. Modell: tools/kropp/muskler.py =====
+   Halva kroppen ligger i filen, den andra ritas speglad. Attributet _d: grupp, skugga, sena, slump. uv: runt muskeln, längs fibern. */
+(()=>{
+const K=window.SPKROPP,DEL={'Bröst':[1],'Rygg':[2],'Axlar':[3,4,5],'Biceps':[6],'Triceps':[7],'Framsida lår':[8],'Baksida lår':[9],'Säte':[10],'Vader':[11],'Mage':[12]},AV=[];
+for(const g in DEL)for(const i of DEL[g])AV[i]=g;K.grupper=Object.keys(DEL);
+// ska synas i appen (licensen kräver det), hela listan: src/assets/kropp/kallor.json
+K.kalla='Muskelmodell: Z-Anatomy, CC BY-SA 4.0, bearbetad. Bygger på BodyParts3D, © The Database Center for Life Science, CC BY-SA 2.1 JP';
+const BAK=new Set(['Rygg','Triceps','Baksida lår','Säte','Vader']);
+// skalor: [läge 0..1, färg, styrka]. Mörk -> cyan -> isvitt -> bärnsten så att det aldrig blir grönt
+const SKALA={volym:[[0,0x0e4a78,.10],[.3,0x0f9ae0,.58],[.56,0x32c8ff,1.15],[.66,0xb4ecff,1.35],[.72,0xffe8c4,1.35],[.80,0xffc04a,1.25],[1,0xffb01c,1.35]],vila:[[0,0xffb91c,1.3],[.45,0xffcc70,1.1],[.68,0xb8e6f5,.8],[1,0x3cc8f5,.9]],styrka:[[0,0x35506e,.18],[.5,0x86a9d6,.6],[1,0xe6f0ff,1.15]]};
+K.ton=(v,skala='volym')=>{const S=SKALA[skala]||SKALA.volym,T=window.SP3;v=Math.max(0,Math.min(1,v));let i=1;while(i<S.length-1&&S[i][0]<v)i++;const a=S[i-1],b=S[i],k=(v-a[0])/(b[0]-a[0]);return{farg:new T.Color(a[1]).lerp(new T.Color(b[1]),k),styrka:a[2]+(b[2]-a[2])*k}};
+/* Hologrammuskler: mörk yta med fiberfåror, ljus från sidorna (cyan/bärnsten), gruppens färg som sken inifrån. Används även av övningsfiguren. */
+K.muskelstoff=(s,tex,extra={})=>{const T=s.T;return new T.ShaderMaterial({uniforms:{uTex:{value:tex},uTid:s.u.uTid,uF:{value:Array.from({length:14},()=>new T.Vector4())},uV:{value:new Array(14).fill(0)},uNed:{value:0},uPuls:{value:0},...extra},
+vertexShader:`attribute vec4 _d;varying vec4 vD;varying vec2 vU;varying vec3 vP,vN,vW;
+#include <common>
+#include <skinning_pars_vertex>
+void main(){vD=vec4(floor(_d.x*255.+.5),_d.yzw);vU=uv*64.;
+#include <beginnormal_vertex>
+#include <begin_vertex>
+#include <skinbase_vertex>
+#include <skinnormal_vertex>
+#include <skinning_vertex>
+ vec4 w=modelMatrix*vec4(transformed,1.),p=viewMatrix*w;vW=w.xyz;vP=p.xyz;vN=normalMatrix*objectNormal;gl_Position=projectionMatrix*p;}`,
+fragmentShader:`uniform sampler2D uTex;uniform float uTid,uV[14],uNed,uPuls;uniform vec4 uF[14];varying vec4 vD;varying vec2 vU;varying vec3 vP,vN,vW;
+void main(){int g=int(vD.x+.5);float sena=vD.z,ao=vD.y,ben=step(12.5,vD.x),val=uV[g];vec4 F=uF[g];
+ vec3 N=normalize(vN),V=normalize(-vP),x=dFdx(vP),y=dFdy(vP);if(!gl_FrontFacing)N=-N;
+ vec2 ux=dFdx(vU),uy=dFdy(vU);vec3 t=texture2D(uTex,vU).rgb,t2=texture2D(uTex,vU*vec2(.31,.4)+.37).rgb;
+ vec3 Tv=x*uy.y-y*ux.y;Tv*=sign(ux.x*uy.y-ux.y*uy.x);float l=length(Tv);Tv=l>1e-12?Tv/l:vec3(0.);
+ float kraft=(1.-ben)*(1.-.45*sena);N=normalize(N-Tv*((t.r-.5)*1.15+(t2.r-.5)*.7)*kraft);
+ float h=mix(.5,t.g*.6+t2.g*.4,kraft),nv=max(dot(N,V),0.),kant=pow(1.-nv,3.2);
+ vec3 bas=mix(vec3(.016,.024,.037)*(.75+.6*vD.w),vec3(.058,.066,.076),sena);bas=mix(bas,vec3(.026,.036,.050),ben);bas*=.45+1.1*h;
+ vec3 L1=normalize(vec3(-.55,.80,.42)),L2=normalize(vec3(.75,.1,.35)),H=normalize(L1+V);
+ float d1=max(dot(N,L1)*.85+.15,0.),d2=max(dot(N,L2),0.),sk=ao*ao;
+ float gl=pow(max(dot(N,H),0.),34.),gl2=pow(max(dot(N,normalize(L2+V)),0.),22.);
+ vec3 c=bas*(vec3(.92,.97,1.05)*d1*2.5+vec3(.30,.55,.75)*d2*1.2+vec3(.10,.15,.22))*mix(.18,1.,ao);
+ c+=(vec3(.85,.95,1.)*gl*.20+vec3(.3,.7,1.)*gl2*.08)*(.25+.9*h)*(1.-.6*ben)*ao;
+ float va=smoothstep(-.15,.75,-N.x),ho=smoothstep(-.15,.75,N.x);
+ c+=kant*sk*(1.-.9*min(F.a,1.))*(vec3(.10,.62,1.)*va*1.5+vec3(1.,.52,.12)*ho*1.15+vec3(.12,.22,.34)*.5);
+ // gruppens sken: fårorna djupa och mättade, fibrernas ryggar ljusa. Formen bärs av skugga, ljusriktning och kant.
+ float djup=smoothstep(.10,.98,ao),fib=smoothstep(.22,.86,h),form=(.20+.95*d1)*(.40+.60*pow(nv,1.4))*(.80+.32*vD.w);
+ float e=F.a*(1.-.82*sena)*mix(.12,1.,djup)*form*mix(1.,.45+1.05*fib,val);
+ c+=pow(F.rgb,vec3(1.22-.22*fib))*e*(.30+1.0*fib)+F.rgb*e*e*pow(fib,3.)*.22;
+ c+=F.rgb*F.a*kant*sk*.75;
+ // vald: signal som går längs fibrerna
+ float v=fract(vU.y*.55-uTid*.55+vD.w*.3+t2.b*.12);c+=mix(F.rgb,vec3(1.,.9,.7),.35)*val*uPuls*djup*(1.-sena)*smoothstep(.72,.97,v)*(1.-smoothstep(.97,1.,v))*(.35+1.2*h)*.9;
+ c+=vec3(1.,.72,.3)*val*kant*1.1;
+ c*=mix(1.,.34,uNed*(1.-val));
+ // utan data (-1): bara hologramlinjer. Benen har dem svagt.
+ float rad=mix(.5+.5*sin(vW.y*1900.),.5,smoothstep(.0012,.0028,fwidth(vW.y))),tom=step(F.a,.001)*step(.5,vD.x)*(1.-ben);c+=vec3(.05,.16,.26)*(tom*.62+ben*.20)*rad*rad*ao*(.4+.6*nv);
+ c*=.55+.45*smoothstep(-.05,.5,vW.y);
+ // mjukt tak som behåller färgen: annars blir ljusa muskler vita
+ float mx=max(c.r,max(c.g,c.b));c*=mx>.7?(.7+(mx-.7)/(1.+(mx-.7)*1.5))/mx:1.;gl_FragColor=vec4(c,1.);
+ #include <tonemapping_fragment>
+ #include <colorspace_fragment>
+}`})};
+K.kropp=async(el,o={})=>{const s=await K.scen(el,{niva:o.niva,rm:o.rm,namn:'Kroppens muskler',golv:.5});try{
+  const T=s.T,[G,tex,inf]=await Promise.all([s.glb(`kropp_${s.hog?'hog':'lag'}.glb`),s.textur('fiber.webp'),s.json('kropp.json')]);if(s.stangd)throw Error('stängd');
+  const m=K.muskelstoff(s,tex),geo=G.scene.getObjectByName('kropp'),tr=G.scene.getObjectByName('traff'),kropp=new T.Group(),traff=[];
+  { // skallen ryms i hjälmen: hörnen krymps efter hur mycket de följer huvudets ben, så att halsens muskler sitter kvar
+    const{position:P,skinIndex:I,skinWeight:W}=geo.geometry.attributes,i0=inf.ben.indexOf('huvud'),{k,y,z}=K.SKALLE,o=v=>v.sub(geo.position).divide(geo.scale),c=o(new T.Vector3(0,y,z));for(let i=0;i<P.count;i++){let w=0;for(let j=0;j<4;j++)if(I.getComponent(i,j)===i0)w+=W.getComponent(i,j);if(w){const q=1-w*(1-k);P.setXYZ(i,c.x+(P.getX(i)-c.x)*q,c.y+(P.getY(i)-c.y)*q,c.z+(P.getZ(i)-c.z)*q)}}
+    kropp.add(K.hjalm(s))}
+  for(const sp of[1,-1]){const h=new T.Group();h.scale.x=sp;for(const q of[geo,tr]){const n=new T.Mesh(q.geometry,q===geo?m:new T.MeshBasicMaterial({side:2}));n.position.copy(q.position);n.scale.copy(q.scale);if(q===tr){n.visible=false;traff.push(n)}h.add(n)}kropp.add(h)}
+  kropp.position.z=.0;s.scene.add(kropp);kropp.updateMatrixWorld(true);
+  s.minAsp=.5;Object.assign(s.m,{av:4.15,y:.875,el:.03});Object.assign(s.v,s.m);s.v.az=s.rm?0:-.7;
+  // nu -> mot: färg (rgb), styrka och valt per grupp glider mjukt
+  const F=m.uniforms.uF.value,V=m.uniforms.uV.value,mot=F.map(()=>new T.Vector4()),puls=new Set();let vald=null,skala='volym';
+  F[0].set(0,0,0,.001);F[13].set(0,0,0,.001);
+  const farga=(d={},{skala:sk='volym'}={})=>{skala=sk;puls.clear();for(const g in DEL){const v=d[g],t=v==null||!Number.isFinite(+v)?null:K.ton(+v,sk);for(const i of DEL[g]){if(t){mot[i].set(t.farg.r,t.farg.g,t.farg.b,t.styrka*(i===5?.86:i===3?1:.94));if(sk==='vila'&&v<.5)puls.add(i)}else mot[i].set(mot[i].x,mot[i].y,mot[i].z,0)}}liv();s.begar(3)};
+  const liv=()=>s.lev(!s.rm&&(puls.size>0||!!vald));
+  const valj=(g,flytta=true)=>{vald=DEL[g]?g:null;liv();const a=vald&&inf.ank[vald];if(a&&flytta){const y=a.reduce((q,b)=>q+b[1],0)/a.length;s.m.y=.875+(y-.875)*.72;s.m.zoom=1.5;const vill=a.map(b=>Math.atan2(b[3],b[5]));const nu=s.m.az,sk=(q,w)=>Math.abs(Math.atan2(Math.sin(q-w),Math.cos(q-w)));
+      if(!vill.some(w=>sk(nu,w)<.85||sk(nu,-w)<.85))s.vand(BAK.has(vald)?Math.PI-.35:-.3)}
+    else if(!vald){s.m.y=.875;s.m.zoom=1}s.begar(3)};
+  const vy=n=>{s.m.y=.875;s.m.zoom=1;s.m.el=.03;s.vand(n==='bak'?Math.PI:0)};
+  const st=new T.Raycaster(),p=new T.Vector3(),n=new T.Vector3();
+  s.tryck=e=>{const r=s.duk.getBoundingClientRect();let g=null,d=1e9;
+    // Mitten gäller. En liten ring runt om hjälper breda fingrar och strålar som smiter in mellan två muskler och träffar baksidan.
+    for(const[dx,dy]of[[0,0],[0,-9],[9,0],[0,9],[-9,0]]){st.setFromCamera(new T.Vector2((e.clientX+dx-r.left)/r.width*2-1,1-(e.clientY+dy-r.top)/r.height*2),s.camera);const h=st.intersectObjects(traff.map(q=>(q.visible=true,q)),false)[0];traff.forEach(q=>q.visible=false);if(h){const a=h.object.geometry.attributes._d,n=AV[Math.round(a.getX(h.face.a)*(a.normalized?1:1/255)*255)];if(n&&(!g||h.distance<d-.05)){g=n;d=h.distance}}}
+    if(g===vald)g=null;valj(g||null);o.onVal?.(g||null)};
+  // läget på skärmen för gruppens namnskylt: den bäst synliga av gruppens punkter, x,y i CSS-pixlar inom el
+  const ankare=g=>{const a=inf.ank[g];if(!a)return null;let b=null;for(const q of a)for(const sp of[1,-1]){n.set(q[3]*sp,q[4],q[5]);p.set(q[0]*sp,q[1],q[2]);const f=n.dot(_c.copy(s.camera.position).sub(p).normalize());if(!b||f>b.f+.02)b={f,p:p.clone()}}
+    b.p.project(s.camera);const x=(b.p.x+1)/2*el.clientWidth,y=(1-b.p.y)/2*el.clientHeight;return{x,y,syns:b.f>.2&&x>0&&y>0&&x<el.clientWidth&&y<el.clientHeight}},_c=new T.Vector3();
+  s.rorelse=(dt,t)=>{const k=s.rm?1:1-Math.exp(-dt*5);let kvar=false;for(let i=1;i<13;i++){const v=vald&&DEL[vald].includes(i)?1:0;const M=mot[i],d=M.w-F[i].w+(puls.has(i)&&!s.rm?M.w*.34*Math.sin(t*2.6+i*.4):0);if(Math.abs(d)>.002||Math.abs(v-V[i])>.002||Math.abs(M.x-F[i].x)+Math.abs(M.y-F[i].y)>.004)kvar=true;
+      if(F[i].w<.02&&M.w>0){F[i].x=M.x;F[i].y=M.y;F[i].z=M.z}F[i].x+=(M.x-F[i].x)*k;F[i].y+=(M.y-F[i].y)*k;F[i].z+=(M.z-F[i].z)*k;F[i].w+=d*k;V[i]+=(v-V[i])*k}
+    m.uniforms.uNed.value+=((vald?1:0)-m.uniforms.uNed.value)*k;m.uniforms.uPuls.value=s.rm?0:1;return kvar};
+  s.efter=()=>o.onRita?.();
+  s.begar(4);await new Promise(r=>{const f=s.efter;s.efter=()=>{s.efter=f;f?.();r()};setTimeout(r,1500)});o.onKlar?.();
+  return{farga,valj,vy,ankare,stang:s.stang,scen:s}}catch(e){s.stang();throw e}};
+})();
+
+}catch(e){console.warn("kropp3d: 20-muskler.js",e)}
+try{
+/* ===== Övningsfiguren: muskelkroppen med skelett. K.figur(s,G,tex,inf) -> {grupp, stall(pose), F,V, fel()} =====
+   Skelettet räknas i en halva i taget (vänster, x>0). Högra halvan ligger i samma fil och ritas speglad, därför löses den i speglade koordinater
+   med speglad bål. Alla vridningar är relativa viloställningen i filen. Leder och vikter: tools/kropp/rigg.py. */
+(()=>{
+const K=window.SPKROPP,R=Math.PI/180;
+K.FINGRAR={ // böjning i grader per led: pek..lill [knoge, mellan, ytter], tumme [in mot handflatan, tvärs, böj]
+  stang:[[62,82,38],[64,84,40],[66,84,42],[70,82,42],[38,30,34]],hantel:[[62,82,38],[64,84,40],[66,84,42],[70,82,42],[38,30,34]],platt:[[-6,6,4],[-4,6,4],[-4,6,4],[-2,8,4],[-6,0,4]],kupa:[[14,22,12],[14,22,12],[14,22,12],[16,24,14],[4,-30,10]],los:[[18,26,14],[22,28,16],[26,30,16],[30,32,18],[14,6,12]]};
+// Hjälm med visir i stället för ansikte, i kroppens viloläge. Samma på muskelkroppen och övningsfiguren, skallen krymps (K.SKALLE) så att den ryms.
+K.SKALLE={k:.84,y:1.6,z:-.004};
+K.hjalm=s=>{const T=s.T,hjalm=new T.Group();
+  const yta=(geo,k)=>{const P=geo.attributes.position;for(let i=0;i<P.count;i++){let x=P.getX(i),y=P.getY(i),z=P.getZ(i);const l=(Math.abs(x)**2.35+Math.abs(y)**2.35+Math.abs(z)**2.35)**(1/2.35);x/=l;y/=l;z/=l;const t=Math.max(0,-y);x*=1-.34*t*t;z*=z<0?1-.72*t**1.6:1-.10*t*t;P.setXYZ(i,x*.0865*k,1.604+y*(y<0?.126:.109)*k,-.004+z*.108*k)}geo.computeVertexNormals();return geo},
+    lager=(geo,m)=>{const q=new T.Mesh(geo,m);q.frustumCulled=false;hjalm.add(q)},fram=Math.PI/2; // SphereGeometry: phi 90 grader = +z
+    lager(yta(new T.SphereGeometry(1,s.hog?56:36,s.hog?40:26),1),new T.MeshStandardMaterial({color:0x2b3644,metalness:.5,roughness:.36,envMapIntensity:1.6}));
+    lager(yta(new T.SphereGeometry(1,40,8,fram-1.12,2.24,1.20,.52),1.018),new T.MeshStandardMaterial({color:0x05080d,metalness:.3,roughness:.12,envMapIntensity:1.6,emissive:0x06364f,emissiveIntensity:.5}));
+    for(const[a,b]of[[1.185,.016],[1.715,.016]])lager(yta(new T.SphereGeometry(1,40,1,fram-1.12,2.24,a,b),1.02),new T.MeshBasicMaterial({color:new T.Color(0x3fc8ff).multiplyScalar(1.1),side:2}));
+  return hjalm};
+K.figur=(s,G,tex,inf)=>{const T=s.T,V3=T.Vector3,v=(a,b,c)=>new V3(a,b,c),n=inf.ben.length,IX=Object.fromEntries(inf.ben.map((b,i)=>[b,i])),L={};for(const k in inf.led)L[k]=v(...inf.led[k]);
+  const m=K.muskelstoff(s,tex),geo=G.scene.getObjectByName('kropp'),grupp=new T.Group(),D=new T.Matrix4().compose(geo.position,new T.Quaternion(),geo.scale),sidor=[];
+  for(const sp of[1,-1]){const h=new T.Group(),q=new T.SkinnedMesh(geo.geometry,m),ben=inf.ben.map(()=>{const b=new T.Bone();b.matrixAutoUpdate=false;return b});h.scale.x=sp;q.position.copy(geo.position);q.scale.copy(geo.scale);q.bindMode='detached';q.frustumCulled=false;
+    q.bind(new T.Skeleton(ben,ben.map(()=>new T.Matrix4())),D);h.add(q);grupp.add(h);sidor.push({sp,ben,led:{},fel:{}})}
+  const hjalm=K.hjalm(s);hjalm.matrixAutoUpdate=false;grupp.add(hjalm);
+  s.scene.add(grupp);
+  const X=v(1,0,0),Y=v(0,1,0),Z=v(0,0,1),qx=a=>new T.Quaternion().setFromAxisAngle(X,a*R),qa=(ax,a)=>new T.Quaternion().setFromAxisAngle(ax,a*R),mat=new T.Matrix4();
+  // ram: y längs benet, z = böjsidan (fram på arm och lår i vila)
+  const ram=(dir,fram)=>{const y=dir.clone().normalize(),z=fram.clone().addScaledVector(y,-fram.dot(y)).normalize(),x=y.clone().cross(z);return new T.Quaternion().setFromRotationMatrix(mat.makeBasis(x,y,z))};
+  const vila={over:ram(L.armbage.clone().sub(L.axel),Z),under:ram(L.handled.clone().sub(L.armbage),Z),hand:null,lar:ram(L.kna.clone().sub(L.hoft),Z),smal:ram(L.vrist.clone().sub(L.kna),Z)};
+  const knogar=L.f31.clone().add(L.f41).multiplyScalar(.5);vila.hand=ram(knogar.clone().sub(L.handled),Z);for(const k in vila)vila[k]=vila[k].clone().invert();
+  const LH=knogar.distanceTo(L.handled),L1=L.axel.distanceTo(L.armbage),L2=L.armbage.distanceTo(L.handled),B1=L.hoft.distanceTo(L.kna),B2=L.kna.distanceTo(L.vrist);
+  // greppets mitt i handens ram: strax innanför knogarna, en stångradie ut från handflatan
+  const GREPP={stang:[-.012,.034],hantel:[-.012,.034],platt:[-.03,.012],kupa:[-.02,.02],los:[-.02,.03]};
+  // två ben mot ett mål. pol = åt vilket håll leden pekar
+  const ik=(a,mal,l1,l2,pol)=>{const d=mal.clone().sub(a),q=Math.min(d.length(),(l1+l2)*.9995),r=d.normalize(),c=Math.max(-1,Math.min(1,(l1*l1+q*q-l2*l2)/(2*l1*q))),p=pol.clone().addScaledVector(r,-pol.dot(r)).normalize();return{led:a.clone().addScaledVector(r,l1*c).addScaledVector(p,l1*Math.sqrt(1-c*c)),slut:a.clone().addScaledVector(r,q),pol:p}};
+  const vrid=(fran,till)=>new T.Quaternion().setFromUnitVectors(fran.clone().normalize(),till.clone().normalize());
+  const satt=(S,ben,Q,led,pos)=>{const M=S.ben[IX[ben]].matrixWorld;M.makeRotationFromQuaternion(Q);const p=led.clone().applyMatrix4(M);M.setPosition(pos.x-p.x,pos.y-p.y,pos.z-p.z)};
+  const halv=(S,ben,Qa,Qb,led,pos)=>satt(S,ben,Qa.clone().slerp(Qb,.5),led,pos);
+  const spegla=(a,sp)=>v(a[0]*sp,a[1],a[2]);
+  /* Allt om händer och fötter anges för vänster sida, x>0 = utåt. HR/FR = egen höger hand/fot, också med x>0 utåt.
+     Pose (vinklar i grader, meter): h höftens mitt [x,y,z], p bålens lutning framåt, gir, roll, b ryggens böjning, br böjning i bröstryggen, vr bröstkorgens vridning (+ åt vänster), n nackens böjning, sk [upp,fram] skulderblad,
+     H/HR vänster/höger hand {m mål, ax greppets axel, ar armbågens riktning, u handledens vinkel, g grepp, fri: handens riktning, vand: 1/-1 åt vilket håll handflatan vetter runt axeln}, F/FR fötter {m punkt, a 'hal'|'ta'|'vrist', v fotspets nedåt, gir utåt, k knäets riktning, sm:1 foten följer smalbenet (kräver a:'vrist')} */
+  const sida=(S,P)=>{const sp=S.sp,J=S.led;let Q=qa(Y,(P.gir||0)*sp).multiply(qa(Z,(P.roll||0)*sp)).multiply(qx(P.p||0)),pos=spegla(P.h,sp);
+    const hm=v(0,L.hoft.y,L.hoft.z);satt(S,'backen',Q,hm,pos);J.hoft=L.hoft.clone().applyMatrix4(S.ben[0].matrixWorld);let fore=0;
+    const kedja=[['rygg1',(P.b||0)*.34,.15],['rygg2',(P.b||0)*.36,.40],['rygg3',(P.b||0)*.30+(P.br||0),.45],['hals',(P.n||0)*.55],['huvud',(P.n||0)*.45]];
+    for(const[b,a,vr]of kedja){const o=L[b].clone().applyMatrix4(S.ben[fore].matrixWorld);Q=Q.clone();if(vr&&P.vr)Q.multiply(qa(Y,P.vr*vr*sp));Q.multiply(qx(a));satt(S,b,Q,L[b],o);fore=IX[b];J[b]=o}
+    const B3=S.ben[IX.rygg3].matrixWorld,Q3=new T.Quaternion().setFromRotationMatrix(B3),so=L.skuldra.clone().applyMatrix4(B3);
+    // ---- arm: skulderbladet följer överarmen uppåt (ungefär en tredjedel), handleden räknas ur greppet
+    const H=sp>0?P.H:P.HR||P.H;{const mal=v(...H.m),g=H.g||'stang',ax=H.ax?v(...H.ax).normalize():X.clone();const ar=v(...H.ar).normalize(),ge=GREPP[g];let upp=0,fr=0,A,axel,Qs,langs,flat,hl;
+      hl=mal.clone();for(let i=0;i<7;i++){Qs=Q3.clone().multiply(qa(Z,upp+(P.sk?.[0]||0))).multiply(qa(Y,-(fr+(P.sk?.[1]||0))));satt(S,'skuldra',Qs,L.skuldra,so);axel=L.axel.clone().applyMatrix4(S.ben[IX.skuldra].matrixWorld);
+        A=ik(axel,hl,L1,L2,ar);const o=A.led.clone().sub(axel).normalize().applyQuaternion(Q3.clone().invert()),hojd=Math.acos(Math.max(-1,Math.min(1,-o.y)))/R;upp+=(Math.max(0,hojd-35)*.27-upp)*.6;fr+=(Math.max(-14,Math.min(20,o.z*22))-fr)*.6;
+        const f=A.slut.clone().sub(A.led).normalize();langs=H.fri?v(...H.fri).normalize():f.clone();langs.addScaledVector(ax,-langs.dot(ax)).normalize();flat=ax.clone().cross(langs).multiplyScalar((H.vand||1)).normalize();
+        if(H.u){langs.applyAxisAngle(ax,H.u*R*(H.vand||1)*-1);flat.applyAxisAngle(ax,H.u*R*(H.vand||1)*-1)}
+        hl=mal.clone().addScaledVector(langs,-(LH+ge[0])).addScaledVector(flat,-ge[1])}
+      J.axel=axel;J.armbage=A.led;J.handled=A.slut;S.fel.hand=A.slut.distanceTo(hl);
+      const od=A.led.clone().sub(axel),ud=A.slut.clone().sub(A.led),fram=A.pol.clone().negate(),Fo=ram(od,fram),Qo=Fo.clone().multiply(vila.over),hx=X.clone().applyQuaternion(Fo),Qu=ram(ud,hx.clone().cross(ud)).multiply(vila.under);
+      const sving=vrid(L.armbage.clone().sub(L.axel).applyQuaternion(Qs),od).multiply(Qs);const Q1=sving.slerp(Qo,.45);satt(S,'over1',Q1,L.axel,axel);halv(S,'axh',Qs,Q1,L.axel,axel);satt(S,'over2',Qo,L.axel,axel);
+      const Fh=ram(langs,flat),Qh=Fh.clone().multiply(vila.hand),z0=Z.clone().applyQuaternion(ram(ud,hx.clone().cross(ud))),ux=ud.clone().normalize(),z1=flat.clone().addScaledVector(ux,-flat.dot(ux)).normalize();let tw=Math.atan2(z0.clone().cross(z1).dot(ux),z0.dot(z1))/R;
+      // underarmen vrids inåt (pronation): välj det hållet när vinkeln är nära ett halvt varv. Vänster arm: tumsidan går framåt och in.
+      if(tw<-100)tw+=360;S.fel.tw=tw;const U1=qa(ux,tw*.12).multiply(Qu);satt(S,'under1',U1,L.armbage,A.led);halv(S,'armh',Qo,U1,L.armbage,A.led);satt(S,'under2',qa(ux,tw*.72).multiply(Qu),L.armbage,A.led);
+      satt(S,'hand',Qh,L.handled,A.slut);const Hm=S.ben[IX.hand].matrixWorld,hy=langs,hxx=hy.clone().cross(flat),b=K.FINGRAR[g];
+      for(let a=1;a<=5;a++){let Qf=Qh.clone(),o=L[`f${a}1`].clone().applyMatrix4(Hm);const w=b[a===1?4:a-2];for(let k=1;k<4;k++){if(a>1)Qf=qa(hxx,w[k-1]).multiply(Qf);else Qf=(k===1?qa(hy,-w[0]).multiply(qa(flat,-w[1]*.4)):qa(flat.clone().applyAxisAngle(hy,-w[0]*R*1.2),-w[2]*(k===2?.9:.8))).multiply(Qf);const nn=`f${a}${k}`;satt(S,nn,Qf,L[nn],o);o=L[`f${a}${k+1}`].clone().applyMatrix4(S.ben[IX[nn]].matrixWorld)}}
+      J.grepp=A.slut.clone().addScaledVector(langs,LH+ge[0]).addScaledVector(flat,ge[1]);J.langs=langs;J.flat=flat;J.ax=ax;S.fel.hand=J.grepp.distanceTo(mal)}
+    // ---- ben
+    const F=sp>0?P.F:P.FR||P.F;{const an=F.a||'hal',Qg=qa(Y,F.gir||0).multiply(F.bas?qx(F.bas):new T.Quaternion()),Qf=Qg.clone().multiply(qx(F.v||0)),mal=v(...F.m),ankel=mal.clone().add(L.vrist.clone().sub(L[an]).applyQuaternion(Qf));
+      const k=F.k?v(...F.k):v(0,0,1).applyQuaternion(qa(Y,F.gir||0)),A=ik(J.hoft,ankel,B1,B2,k),ld=A.led.clone().sub(J.hoft),sd=A.slut.clone().sub(A.led),Fl=ram(ld,A.pol),Ql=Fl.clone().multiply(vila.lar),hx=X.clone().applyQuaternion(Fl),Qs=ram(sd,hx.clone().cross(sd)).multiply(vila.smal);
+      J.kna=A.led;J.vrist=A.slut;const Qb=new T.Quaternion().setFromRotationMatrix(S.ben[0].matrixWorld),sv=vrid(L.kna.clone().sub(L.hoft).applyQuaternion(Qb),ld).multiply(Qb);const Q1=sv.slerp(Ql,.5);satt(S,'lar1',Q1,L.hoft,J.hoft);halv(S,'hofth',Qb,Q1,L.hoft,J.hoft);halv(S,'knah',Ql,Qs,L.kna,A.led);satt(S,'lar2',Ql,L.hoft,J.hoft);satt(S,'smal',Qs,L.kna,A.led);
+      if(F.sm)Qf.copy(Qs).multiply(qx(F.v||0));satt(S,'fot',Qf,L.vrist,A.slut);const Mf=S.ben[IX.fot].matrixWorld,to=L.ta.clone().applyMatrix4(Mf);satt(S,'ta',an==='ta'?Qg:Qf.clone().multiply(qx(F.t||0)),L.ta,to);J.fot=L[an].clone().applyMatrix4(Mf);J.ta=to;J.hal=L.hal.clone().applyMatrix4(Mf);S.fel.fot=J.fot.distanceTo(mal)}
+    J.huvudtopp=L.hjassa.clone().applyMatrix4(S.ben[IX.huvud].matrixWorld);J.rygg=S.ben[IX.rygg3].matrixWorld};
+  const _=v(),{k:kr,y:ky,z:kz}=K.SKALLE,krymp=new T.Matrix4().makeTranslation(0,ky*(1-kr),kz*(1-kr)).scale(v(kr,kr,kr));
+  return{grupp,m,L,sidor,stall:P=>{for(const S of sidor)sida(S,P);hjalm.matrix.copy(sidor[0].ben[IX.huvud].matrixWorld);hjalm.matrixWorldNeedsUpdate=true;for(const S of sidor){const M=S.ben[IX.huvud].matrixWorld;M.multiply(krymp)}return sidor},
+    // led i världen: namn, sida 1 vänster / -1 höger
+    led:(n,sp=1)=>{const p=sidor[sp>0?0:1].led[n];return v(p.x*sp,p.y,p.z)},
+    // punkt fast i ett ben (vilokoordinater) -> världen
+    punkt:(ben,a,sp=1)=>{const p=_.set(...a).applyMatrix4(sidor[sp>0?0:1].ben[IX[ben]].matrixWorld);return v(p.x*sp,p.y,p.z)},
+    fel:()=>({hand:Math.max(...sidor.map(q=>q.fel.hand)),fot:Math.max(...sidor.map(q=>q.fel.fot))})}};
+})();
+
+}catch(e){console.warn("kropp3d: 30-figur.js",e)}
+try{
+/* ===== Redskapen i träningslabbet: byggs i koden, inga filer. K.redskap(s,lista) -> {grupp, ror:{stang,hantlar,...}, stall(figur,P)} ===== */
+(()=>{
+const K=window.SPKROPP;
+K.redskap=(s,lista,o={})=>{const T=s.T,grupp=new T.Group(),v=(a)=>new T.Vector3(...a),M=s.redMat=s.redMat||{
+    stal:new T.MeshStandardMaterial({color:0x5a6676,metalness:.9,roughness:.38,envMapIntensity:1.5}),krom:new T.MeshStandardMaterial({color:0xc6d0dc,metalness:1,roughness:.22,envMapIntensity:2.1}),
+    dyna:new T.MeshStandardMaterial({color:0x10151d,metalness:.05,roughness:.55,envMapIntensity:1.3}),gummi:new T.MeshStandardMaterial({color:0x151a22,metalness:.25,roughness:.45,envMapIntensity:1.4}),
+    holo:new T.MeshStandardMaterial({color:0x1b2836,metalness:.3,roughness:.45,transparent:true,opacity:.42,envMapIntensity:.8,depthWrite:false}),
+    amber:new T.MeshBasicMaterial({color:new T.Color(0xffa51e).multiplyScalar(1.15)}),cyan:new T.MeshBasicMaterial({color:new T.Color(0x3fc8ff).multiplyScalar(1.05)})};
+  const bygg=()=>{const D={},former=[],sist=new T.Matrix4(),lagg=(g,m,p=[0,0,0],r=[0,0,0])=>{g=g.index?g.toNonIndexed():g;for(const k in g.attributes)if(k!=='position'&&k!=='normal')g.deleteAttribute(k);g.applyMatrix4(sist.compose(v(p),new T.Quaternion().setFromEuler(new T.Euler(...r.map(x=>x*Math.PI/180))),v([1,1,1])));(D[m]=D[m]||[]).push(g);return B};
+    const B={former,lada:(w,h,d,p,m='stal',r,f=.012)=>{f=Math.min(f,w/2.2,h/2.2,d/2.2);const S=new T.Shape(),a=w/2-f,b=h/2-f,R=Math.min(f*1.6,a,b);S.moveTo(-a+R,-b);S.lineTo(a-R,-b);S.absarc(a-R,-b+R,R,-Math.PI/2,0);S.lineTo(a,b-R);S.absarc(a-R,b-R,R,0,Math.PI/2);S.lineTo(-a+R,b);S.absarc(-a+R,b-R,R,Math.PI/2,Math.PI);S.lineTo(-a,-b+R);S.absarc(-a+R,-b+R,R,Math.PI,Math.PI*1.5);
+        const g=new T.ExtrudeGeometry(S,{depth:d-2*f,bevelEnabled:true,bevelThickness:f,bevelSize:f,bevelSegments:2,curveSegments:3});g.translate(0,0,-d/2+f);lagg(g,m,p,r);former.push({s:[w,h,d],p,m,M:sist.clone()});return B},
+      ror:(a,b,r,m='stal',n=14)=>{former.push({a,b,r});const A=v(a),C=v(b),d=C.clone().sub(A),g=new T.CylinderGeometry(r,r,d.length(),n);g.applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),d.clone().normalize()));g.translate(...A.add(C).multiplyScalar(.5).toArray());return lagg(g,m)},
+      svarv:(pts,m,p,r=[0,0,90],n=40)=>{const R=Math.max(...pts.map(q=>q[0]));lagg(new T.LatheGeometry(pts.map(q=>new T.Vector2(...q)),n),m,p,r);if(R<.1)former.push({a:v([0,pts[0][1],0]).applyMatrix4(sist).toArray(),b:v([0,pts.at(-1)[1],0]).applyMatrix4(sist).toArray(),r:R});return B},ring:(R,r,m,p,rot=[0,90,0])=>lagg(new T.TorusGeometry(R,r,8,48),m,p,rot),klot:(r,m,p)=>lagg(new T.SphereGeometry(r,16,12),m,p),
+      klar:()=>{const G=new T.Group();G.userData.former=former; // mått för krocktestet
+        for(const m in D){const g=T.mergeGeometries(D[m]);D[m].forEach(q=>q.dispose());const q=new T.Mesh(g,M[m]);q.frustumCulled=false;G.add(q)}return G}};return B};
+  // skivorna är genomskinliga så att de inte skymmer kroppen från sidan
+  // skiva sedd längs x: tjock kant, sänkt mitt, lysande ring
+  const skiva=(B,x,R,t,m)=>{const k=R*.86;B.svarv([[.026,-t/2],[R*.34,-t/2],[R*.38,-t*.28],[R*.74,-t*.28],[k,-t/2],[R-.006,-t/2],[R,-t*.3],[R,t*.3],[R-.006,t/2],[k,t/2],[R*.74,t*.28],[R*.38,t*.28],[R*.34,t/2],[.026,t/2]],'holo',[x,0,0]);for(const q of[-1,1])B.ring(R*.80,.0032,m,[x+q*t*.40,0,0]);B.former.push({s:[t,R*1.6,R*1.6],p:[x,0,0],m:'holo',M:new T.Matrix4().setPosition(x,0,0)})};
+  const ror={},stat=bygg();let harStat=false;const S=new Proxy(stat,{get:(q,n)=>{if(n!=='klar')harStat=true;return q[n]}});
+  const bank=(vinkel,h=.43,z0=0,lyft=0)=>{ // sits/bänk längs z, huvudändan mot -z. vinkel = ryggstödets lutning
+    if(!vinkel){S.lada(.29,.075,1.24,[0,h-.0375,z0-.42],'dyna',undefined,.02).lada(.12,.05,1.1,[0,h-.10,z0-.42]).lada(.42,.045,.06,[0,.03,z0-.95]).lada(.42,.045,.06,[0,.03,z0+.08]).lada(.06,h-.10,.06,[0,h/2-.03,z0-.95]).lada(.06,h-.10,.06,[0,h/2-.03,z0+.08]).lada(.05,.004,1.0,[0,h-.128,z0-.42],'amber')}
+    else{const a=vinkel*Math.PI/180,L=.86;S.lada(.30,.07,.36,[0,h-.035,z0+.04],'dyna',undefined,.02).lada(.29,.07,L,[0,h+.0+Math.sin(a)*L/2+.0-Math.cos(a)*.035,z0-.17-Math.cos(a)*L/2-Math.sin(a)*.035],'dyna',[vinkel,0,0],.02)
+      .lada(.10,.05,.9,[0,h-.11,z0-.22]).lada(.44,.045,.06,[0,.03,z0+.14]).lada(.44,.045,.06,[0,.03,z0-.62]).lada(.06,h-.1,.06,[0,h/2-.03,z0+.14]).lada(.06,h-.1,.06,[0,h/2-.03,z0-.62]).ror([0,h-.1,z0-.6],[0,h+Math.sin(a)*L*.55,z0-.2-Math.cos(a)*L*.55-Math.sin(a)*.07],.02).lada(.05,.004,.6,[0,h-.137,z0-.2],'amber')}};
+  const stall=(z,h=1.5,krok=0,bred=.56)=>{for(const x of[-bred,bred]){S.lada(.065,h,.065,[x,h/2,z]).lada(.075,.05,.62,[x,.025,z]).lada(.012,h*.86,.004,[x,h*.5,z+.034],'cyan');if(krok)S.lada(.075,.10,.025,[x,krok-.03,z+.045]).lada(.075,.022,.075,[x,krok-.024,z+.07]).lada(.075,.05,.015,[x,krok-.002,z+.105])}S.lada(bred*2,.05,.05,[0,h-.05,z])};
+  const torn=(z,h=2.2,x=0,w=.34)=>{ // kabeltorn med viktmagasin
+    for(const q of[-1,1])S.lada(.06,h,.07,[x+q*w/2,h/2,z]).lada(.008,h*.9,.004,[x+q*w/2,h/2,z+.037],'cyan');S.lada(w+.10,.07,.12,[x,h-.02,z]).lada(w+.10,.06,.5,[x,.03,z]);for(let i=0;i<14;i++)S.lada(w-.09,.036,.11,[x,.12+i*.042,z],i===8?'amber':'gummi',undefined,.004);for(const q of[-1,1])S.ror([x+q*.07,.06,z],[x+q*.07,h-.05,z],.008,'krom')};
+  const axelok=B=>{for(const x of[-1,1])B.lada(.11,.055,.20,[x*.155,.612,-.03],'dyna',undefined,.018).lada(.05,.05,.12,[x*.20,.59,-.16]).ror([x*.21,.60,.05],[x*.27,.44,.155],.013).ror([x*.27,.36,.155],[x*.27,.50,.155],.015,'gummi',16)};
+  const BYGG={
+    bank:(a,h,z)=>bank(+a||0,h?+h:.43,z?+z:0),stall:(z,h,k)=>stall(+z,+h||1.5,+k||0),torn:(z,h,x)=>torn(+z,+h||2.2,+x||0),
+    trissa:(z,y)=>{S.lada(.05,.05,Math.abs(+z-(o.tornZ??+z))+.12,[0,+y+.075,(+z+(o.tornZ??+z))/2]).lada(.03,.12,.05,[0,+y+.03,+z]).ring(.045,.012,'krom',[0,+y,+z],[0,90,0])},
+    stang:(kg,R)=>{const B=bygg();B.ror([-.655,0,0],[.655,0,0],.014,'krom',18).ror([-1.02,0,0],[-.665,0,0],.025,'krom',20).ror([.665,0,0],[1.02,0,0],.025,'krom',20);if(kg!=='0')for(const q of[-1,1]){B.ror([q*.655,0,0],[q*.672,0,0],.038,'stal',20);skiva(B,q*.70,.225,.05,'amber');if(kg!=='1')skiva(B,q*.752,.225,.05,'amber');B.ror([q*(kg!=='1'?.785:.73),0,0],[q*(kg!=='1'?.815:.76),0,0],.034,'stal',20)}ror.stang=B.klar();grupp.add(ror.stang)},
+    ezstang:()=>{const B=bygg();B.ror([-.42,0,0],[.42,0,0],.014,'krom',18).ror([-.62,0,0],[-.42,0,0],.025,'krom',20).ror([.42,0,0],[.62,0,0],.025,'krom',20);for(const q of[-1,1]){B.ror([q*.42,0,0],[q*.435,0,0],.036,'stal',20);skiva(B,q*.462,.135,.045,'amber');B.ror([q*.49,0,0],[q*.515,0,0],.032,'stal',20)}ror.stang=B.klar();grupp.add(ror.stang)},
+    hantlar:(n)=>{ror.hantlar=[];for(let i=0;i<(+n||2);i++){const B=bygg();B.ror([-.085,0,0],[.085,0,0],.015,'krom',16);for(const q of[-1,1]){B.svarv([[0,-.045],[.045,-.045],[.058,-.034],[.060,-.02],[.060,.02],[.058,.034],[.045,.045],[0,.045]],'gummi',[q*.125,0,0],[0,0,90],6).ring(.040,.003,'amber',[q*.1725,0,0])}const g=B.klar();ror.hantlar.push(g);grupp.add(g)}},
+    dipsracke:(y)=>{for(const x of[-.27,.27])S.ror([x,+y,-.42],[x,+y,.42],.017,'krom',18).ror([x*1.5,0,-.32],[x*1.5,+y-.12,-.32],.028).ror([x*1.5,+y-.12,-.32],[x,+y-.012,-.32],.022).ror([x*1.5,0,.32],[x*1.5,+y-.12,.32],.028).ror([x*1.5,+y-.12,.32],[x,+y-.012,.32],.022).lada(.07,.05,1.0,[x*1.5,.025,0]).lada(.03,.004,.9,[x*1.5,.052,0],'cyan');S.lada(.85,.05,.07,[0,.025,-.5])},
+    racke:(y)=>{const h=+y;for(const x of[-.72,.72])S.lada(.075,h+.12,.075,[x,h/2+.06,-.10]).lada(.09,.05,1.0,[x,.025,-.10]).lada(.012,h*.9,.004,[x,h/2,-.061],'cyan').lada(.06,.06,.16,[x,h,-.03]);S.lada(1.5,.06,.06,[0,h+.10,-.10]).ror([-.72,h,0],[.72,h,0],.016,'krom',18)},
+    kloss:(h,z,d=.30)=>{S.lada(.62,+h,+d,[0,h/2,+z],'stal',undefined,.012).lada(.6,.008,d-.18,[0,+h+.001,z-.07*d/.3],'gummi').lada(.6,.004,.006,[0,h*.6,z-d/2-.002],'amber')},
+    golvdyna:(z,L,B=.75)=>{S.lada(+B,.02,+L,[0,.004,+z],'dyna',undefined,.006)},
+    benpress:()=>{ // släde i 45 grader
+      const a=Math.SQRT1_2;S.lada(.42,.08,.86,[0,.60,-.385],'dyna',[-(-50+90),0,0].map((x,i)=>i?0:40),.02).lada(.42,.08,.36,[0,.265,.07],'dyna',[-14,0,0],.02);
+      for(const x of[-.34,.34])S.ror([x,.12,-.02],[x,.12+1.05,1.03],.024,'krom',18).lada(.07,.06,1.7,[x,.03,.42]).lada(.06,1.12,.06,[x,.58,1.05]).ror([x,.05,-.42],[x,.62,-.62],.024).ror([x*.95,.325,-.10],[x*.95,.325,.10],.015,'krom').ror([x*.95,.05,0],[x*.95,.325,0],.018);S.lada(.72,.06,.06,[0,1.12,1.05]).lada(.72,.05,.06,[0,.03,-.42]).lada(.5,.004,.05,[0,.062,1.0],'cyan');
+      const B=bygg();B.lada(.62,.05,.52,[0,.025,0],'stal',undefined,.012).lada(.58,.006,.48,[0,-.002,0],'gummi').lada(.72,.07,.09,[0,.08,-.10]);for(const q of[-1,1]){B.ror([q*.33,.08,-.10],[q*.62,.08,-.10],.022,'krom');for(let i=0;i<3;i++)B.svarv([[.02,-.022],[.20,-.022],[.207,-.012],[.207,.012],[.20,.022],[.02,.022]],'holo',[q*(.42+i*.05),.08,-.10]);B.ring(.165,.0035,'amber',[q*.545,.08,-.10])}ror.slade=B.klar();grupp.add(ror.slade)},
+    benspark:()=>{S.lada(.42,.08,.46,[0,.455,.13],'dyna',undefined,.02).lada(.40,.62,.08,[0,.83,-.17],'dyna',[-10,0,0],.02).lada(.10,.40,.10,[0,.22,0]).lada(.6,.05,.08,[0,.025,-.32]).lada(.6,.05,.08,[0,.025,.30]).lada(.08,.05,.7,[0,.03,0]).lada(.05,.004,.6,[0,.057,0],'cyan').ror([0,.45,-.2],[0,.95,-.26],.022);for(const x of[-.27,.27])S.ror([x,.54,-.02],[x,.54,.12],.015,'krom').ror([x,.40,.05],[x,.54,.05],.014);
+      for(const x of[-.29,.29])S.lada(.03,.10,.10,[x,.56,.40]).ror([x,.43,.12],[x,.55,.38],.018);
+      const B=bygg();for(const x of[-.27,.27])B.lada(.028,.36,.05,[x,-.17,0]);B.ror([-.27,-.315,.075],[.27,-.315,.075],.012,'krom').ror([-.235,-.315,.075],[.235,-.315,.075],.045,'dyna',22).ring(.045,.003,'amber',[.237,-.315,.075]).ring(.045,.003,'amber',[-.237,-.315,.075]);ror.arm=B.klar();ror.arm.position.set(0,.60,.41);grupp.add(ror.arm)},
+    larcurl:()=>{S.lada(.40,.08,.72,[0,.51,.42],'dyna',undefined,.02).lada(.40,.08,.46,[0,.505,-.17],'dyna',[-4,0,0],.02).lada(.10,.42,.10,[0,.23,.5]).lada(.10,.42,.10,[0,.23,-.12]).lada(.10,.06,1.2,[0,.44,.2]).lada(.6,.05,.08,[0,.025,.62]).lada(.6,.05,.08,[0,.025,-.3]).lada(.08,.05,.95,[0,.03,.16]).lada(.05,.004,.8,[0,.057,.16],'cyan');for(const x of[-.22,.22])S.ror([x,.38,.66],[x,.38,.82],.015,'krom').ror([0,.41,.70],[x,.38,.70],.014);
+      for(const x of[-.29,.29])S.lada(.03,.10,.10,[x,.655,-.41]).ror([x*.6,.45,-.30],[x,.62,-.40],.018);const B=bygg();for(const x of[-.27,.27])B.lada(.028,.36,.05,[x,-.17,0]);B.ror([-.27,-.30,-.082],[.27,-.30,-.082],.012,'krom').ror([-.235,-.30,-.082],[.235,-.30,-.082],.045,'dyna',22).ring(.045,.003,'amber',[.237,-.30,-.082]).ring(.045,.003,'amber',[-.237,-.30,-.082]);ror.arm=B.klar();ror.arm.position.set(0,.655,-.41);grupp.add(ror.arm)},
+    // ---- redskap som följer figuren: fästpunkt och riktning räknas i 50-ovningar.js (vingar, spak, vagn, tbar, hjul, handtag, rem)
+    handtag:n=>{ror.handtag=[];for(let i=0;i<(+n||2);i++){const B=bygg();B.ror([-.07,0,0],[.07,0,0],.014,'gummi',16).ror([-.07,0,0],[-.05,.125,0],.005,'krom').ror([.07,0,0],[.05,.125,0],.005,'krom').ror([-.05,.125,0],[.05,.125,0],.005,'krom').klot(.012,'amber',[0,.13,0]);const g=B.klar();ror.handtag.push(g);grupp.add(g)}},
+    staende:()=>{const B=bygg();B.ror([0,-.10,0],[0,.10,0],.014,'gummi',16).klot(.018,'krom',[0,.10,0]).klot(.018,'krom',[0,-.10,0]);ror.staende=B.klar();grupp.add(ror.staende)},
+    rem:()=>{const B=bygg();B.svarv([[.040,-.03],[.050,-.03],[.050,.03],[.040,.03]],'gummi',[0,0,0],[0,0,0],24).ring(.050,.003,'amber',[0,.02,0],[90,0,0]).ring(.050,.003,'amber',[0,-.02,0],[90,0,0]);ror.rem=B.klar();ror.rem.userData.former=[];grupp.add(ror.rem)},
+    hjul:()=>{const B=bygg();B.ror([-.16,0,0],[.16,0,0],.014,'gummi',18).svarv([[.02,-.03],[.075,-.03],[.09,-.018],[.09,.018],[.075,.03],[.02,.03]],'gummi',[0,0,0]).ring(.062,.004,'amber',[.031,0,0]).ring(.062,.004,'amber',[-.031,0,0]);for(let i=0;i<3;i++)B.lada(.064,.11,.012,[0,0,0],'stal',[i*60,0,0],.004);ror.hjul=B.klar();ror.hjul.userData.former=[];grupp.add(ror.hjul)},
+    tbar:()=>{const B=bygg(),L=1.44;B.ror([0,0,0],[L+.12,0,0],.014,'krom',18).ror([L+.12,0,0],[L+.46,0,0],.025,'krom',20).ror([L+.10,0,0],[L+.12,0,0],.038,'stal',20).klot(.04,'stal',[0,0,0]);skiva(B,L+.20,.16,.045,'amber');skiva(B,L+.25,.16,.045,'amber');skiva(B,L+.30,.16,.045,'amber');for(const q of[-1,1])B.ror([L-.09,.0,q*.06],[L+.06,.0,q*.06],.014,'gummi',16);B.ror([L-.08,0,-.06],[L-.08,0,.06],.01).ror([L+.05,0,-.06],[L+.05,0,.06],.01);ror.tbar=B.klar();grupp.add(ror.tbar);S.lada(.22,.04,.22,[0,.02,-1.15]).lada(.10,.004,.10,[0,.042,-1.15],'amber')},
+    // rygglyftsbänk: höftdyna i 45 grader, fotplatta och rullar bakom vristerna
+    ryggbank:()=>{S.lada(.34,.28,.08,[0,.722,.035],'dyna',[45,0,0],.02).ror([-.19,.500,-.560],[.19,.500,-.560],.036,'dyna',20).lada(.40,.03,.30,[0,.268,-.592],'stal',[45,0,0]).lada(.07,.07,.86,[0,.40,-.235],'stal',[-45,0,0]).lada(.07,.62,.07,[0,.33,.10]).lada(.07,.20,.07,[0,.14,-.56]).lada(.07,.05,.95,[0,.03,-.22]).lada(.56,.05,.07,[0,.025,.20]).lada(.56,.05,.07,[0,.025,-.66]).lada(.05,.004,.8,[0,.057,-.22],'cyan').ror([-.21,.27,-.59],[-.19,.500,-.560],.012).ror([.21,.27,-.59],[.19,.500,-.560],.012)},
+    // hacklift: ryggen på en vagn som glider på skenor i 35 graders lutning
+    hack:()=>{const c=Math.cos(35*Math.PI/180),q=Math.sin(35*Math.PI/180),mitt=[.70,-.27],ut=(d,n)=>[mitt[0]+d*c+n*q,mitt[1]-d*q+n*c];for(const x of[-.27,.27]){const a=ut(-.62,-.24),b=ut(1.12,-.24);S.ror([x,...a],[x,...b],.024,'krom',18).lada(.06,b[0],.06,[x,b[0]/2,b[1]]).lada(.07,.05,1.55,[x,.025,-.32]).lada(.012,b[0]*.85,.004,[x,b[0]/2,b[1]+.032],'cyan')}S.lada(.6,.05,.06,[0,ut(1.10,0)[0]-.12,ut(1.12,-.24)[1]]).lada(.62,.05,.44,[0,.262,.215],'stal',[-20,0,0],.012).lada(.58,.006,.40,[0,.289,.205],'gummi',[-20,0,0]).lada(.5,.25,.06,[0,.125,.30]).lada(.62,.05,.06,[0,.025,.44]).lada(.62,.05,.06,[0,.025,-1.08]);
+      const B=bygg();B.lada(.34,.72,.07,[0,.27,-.155],'dyna',undefined,.02).lada(.24,.16,.06,[0,.72,-.12],'dyna',undefined,.02).lada(.50,.06,.05,[0,.10,-.215]).lada(.50,.06,.05,[0,.50,-.215]);axelok(B);ror.vagn=B.klar();grupp.add(ror.vagn)},
+    // stående vadpress: oket på axlarna glider på två stolpar
+    vadstall:()=>{for(const x of[-.40,.40])S.ror([x,.05,-.24],[x,1.86,-.24],.022,'krom',18).lada(.08,.05,.86,[x,.025,-.02]).lada(.09,.06,.09,[x,1.88,-.24]).lada(.03,.004,.7,[x,.052,-.02],'cyan');S.lada(.86,.06,.07,[0,1.88,-.24]).lada(.86,.05,.07,[0,.025,-.42]);const B=bygg();axelok(B);B.ror([-.44,.60,-.236],[.44,.60,-.236],.024).lada(.09,.12,.09,[-.40,.60,-.236]).lada(.09,.12,.09,[.40,.60,-.236]);for(const x of[-.2,.2])B.lada(.05,.05,.10,[x,.59,-.20]);ror.vagn=B.klar();grupp.add(ror.vagn)},
+    // sits med ryggstöd för maskinerna: sitshöjd, ryggstödets lutning
+    maskinsits:(h,l,bak)=>{const y=+h,a=(+l||0)*Math.PI/180;S.lada(.36,.08,.38,[0,y-.04,.05],'dyna',undefined,.02).lada(.32,.70,.07,[0,y+.02+.35*Math.cos(a),-.152-.35*Math.sin(a)],'dyna',[-(+l||0),0,0],.02).lada(.09,y-.08,.09,[0,(y-.08)/2,.03]).lada(.09,.05,.72,[0,.03,-.10]).lada(.6,.05,.07,[0,.025,.20]).lada(.6,.05,.07,[0,.025,-.46]).lada(.06,+bak||y+.55,.06,[0,(+bak||y+.55)/2,-.33]).lada(.05,.004,.6,[0,.057,-.12],'cyan').ror([0,y+.42,-.20-.42*Math.sin(a)],[0,y+.42,-.33],.018)},
+    // höftabduktion: en arm per ben, svänger runt höften med dyna mot knäets utsida
+    abduktor:()=>{for(const x of[-.27,.27])S.ror([x,.50,-.04],[x,.50,.10],.015,'gummi',16).ror([x,.36,.03],[x,.50,.03],.012);S.lada(.56,.03,.05,[0,.36,.03]).lada(.05,.05,.30,[0,.20,.08]);ror.vingar=[1,-1].map(q=>{const B=bygg();B.lada(.05,.15,.20,[q*.085,-.01,.35],'dyna',undefined,.018).lada(.012,.10,.004,[q*.114,-.01,.35],'amber').ror([q*.12,-.02,.35],[q*.12,-.34,.35],.018).ror([q*.12,-.34,.35],[q*-.04,-.34,-.0],.018).ror([q*.12,-.30,.35],[q*.02,-.46,.42],.014).lada(.12,.016,.24,[q*.0,-.471,.43],'gummi');const g=B.klar();grupp.add(g);return g})},
+    // pec deck: armarna hänger i en ram ovanför axlarna
+    pecdeck:()=>{S.lada(.46,.07,.12,[0,1.62,-.12]).lada(.07,.07,.26,[0,1.62,-.24]);ror.vingar=[1,-1].map(q=>{const B=bygg();B.ror([0,.50,0],[0,.57,0],.035,'stal',20).lada(.05,.045,.60,[0,.485,.285]).ror([0,.48,.57],[0,.12,.57],.016).ror([0,-.10,.57],[0,.12,.57],.016,'gummi',16).lada(.006,.004,.42,[0,.509,.26],'amber');const g=B.klar();grupp.add(g);return g})},
+    // bröstpress: spaken hänger i en axel ovanför, handtagen i brösthöjd
+    pressarm:()=>{S.ror([-.36,1.72,.10],[.36,1.72,.10],.024,'krom',18).lada(.07,.07,.46,[0,1.72,-.12]);const B=bygg();for(const x of[-1,1])B.lada(.045,.045,.60,[x*.42,0,.32]).ror([x*.42,0,.60],[x*.42,0,.655],.014).ror([x*.42,0,.655],[x*.24,0,.655],.016,'gummi',16).ror([x*.36,0,.01],[x*.42,0,.05],.02).klot(.017,'amber',[x*.24,0,.655]);ror.spak=B.klar();grupp.add(ror.spak)},
+    vadmaskin:()=>{S.lada(.36,.08,.40,[0,.405,-.06],'dyna',undefined,.02).lada(.09,.34,.09,[0,.18,-.06]).lada(.09,.05,.98,[0,.03,.28]).lada(.55,.05,.07,[0,.025,-.20]).lada(.46,.115,.16,[0,.0575,.50]).lada(.46,.006,.12,[0,.118,.49],'gummi').lada(.46,.004,.004,[0,.08,.418],'amber').lada(.06,.62,.06,[0,.31,.80]).lada(.05,.004,.7,[0,.057,.25],'cyan').lada(.5,.05,.07,[0,.025,.80]);
+      const B=bygg();B.ror([-.05,0,0],[.05,0,0],.035,'stal',20).lada(.05,.05,.52,[0,.045,.26]).lada(.42,.07,.12,[0,0,.50],'dyna',undefined,.02).ror([0,.05,.40],[0,.23,.40],.012);for(const x of[-1,1])B.ror([0,.23,.40],[x*.13,.23,.44],.012).ror([x*.13,.17,.44],[x*.13,.29,.44],.015,'gummi',16);B.svarv([[.02,-.022],[.13,-.022],[.137,0],[.13,.022],[.02,.022]],'holo',[.075,.06,.22]).svarv([[.02,-.022],[.13,-.022],[.137,0],[.13,.022],[.02,.022]],'holo',[-.075,.06,.22]).ring(.11,.0032,'amber',[.10,.06,.22]).ring(.11,.0032,'amber',[-.10,.06,.22]);ror.spak=B.klar();grupp.add(ror.spak)},
+    scottbank:()=>{S.lada(.34,.075,.32,[0,.3625,-.26],'dyna',undefined,.02).lada(.09,.32,.09,[0,.17,-.26]).lada(.46,.07,.40,[0,.768,.062],'dyna',[48,0,0],.02).lada(.08,.70,.07,[0,.37,.06]).lada(.09,.05,.85,[0,.03,-.05]).lada(.55,.05,.07,[0,.025,-.42]).lada(.55,.05,.07,[0,.025,.36]).lada(.05,.004,.7,[0,.057,-.05],'cyan')},
+    stod:(y,z)=>{S.ror([-.24,+y,+z],[.24,+y,+z],.015,'krom',18);for(const q of[-1,1])S.ror([q*.17,+y,+z],[q*.17,+y,(o.tornZ??+z)],.012)},
+    latsits:()=>{S.lada(.36,.08,.38,[0,.44,.02],'dyna',undefined,.02).lada(.10,.40,.10,[0,.2,.02]).lada(.10,.05,.9,[0,.03,.32]).lada(.5,.05,.08,[0,.025,-.14]).ror([-.24,.665,.30],[.24,.665,.30],.05,'dyna',22).lada(.05,.62,.05,[0,.33,.40]).ror([0,.64,.40],[0,.665,.30],.018)},
+    roddsits:()=>{S.lada(.34,.08,.62,[0,.28,-.02],'dyna',undefined,.02).lada(.10,.06,1.35,[0,.20,.42]).lada(.08,.22,.08,[0,.11,-.22]).lada(.5,.05,.08,[0,.025,-.22]).lada(.05,.004,1.1,[0,.168,.4],'cyan');for(const x of[-.15,.15])S.lada(.16,.32,.03,[x,.34,.779],'gummi',[12,0,0]);S.lada(.4,.05,.05,[0,.24,.80])},
+    latstang:()=>{const B=bygg();B.ror([-.36,0,0],[.36,0,0],.014,'krom',18);for(const q of[-1,1])B.ror([q*.36,0,0],[q*.52,-.07,0],.014,'krom',18).klot(.017,'amber',[q*.52,-.07,0]);B.ror([0,0,0],[0,.06,0],.012,'krom');ror.stang=B.klar();grupp.add(ror.stang)},
+    kortstang:()=>{const B=bygg();B.ror([-.25,0,0],[.25,0,0],.014,'krom',18).ror([0,0,0],[0,.06,0],.012,'krom').klot(.018,'amber',[.25,0,0]).klot(.018,'amber',[-.25,0,0]);ror.stang=B.klar();grupp.add(ror.stang)},
+    lina:()=>{const g=new T.CylinderGeometry(.005,.005,1,8);g.translate(0,.5,0);ror.linor=(o.linor||[]).map(l=>{const q=new T.Mesh(g,M[l.m||'krom']);q.frustumCulled=false;grupp.add(q);return[q,l]})}};
+  for(const r of lista){const[n,...a]=r.split(':');BYGG[n](...a)}
+  if(harStat){const g=stat.klar();g.traverse(q=>{q.updateMatrix();q.matrixAutoUpdate=false});grupp.add(g)}s.scene.add(grupp);
+  const ett=new T.Vector3(1,0,0),upp=new T.Vector3(0,1,0),q=new T.Quaternion();
+  return{grupp,ror,
+    lina:(i,a,b)=>{const m=ror.linor[i][0],d=b.clone().sub(a);m.position.copy(a);m.scale.set(1,d.length(),1);m.quaternion.setFromUnitVectors(upp,d.normalize())},
+    langs:(g,p,ax)=>{g.position.copy(p);g.quaternion.setFromUnitVectors(ett,q&&ax.clone().normalize())},
+    stang:()=>{s.scene.remove(grupp);grupp.traverse(q=>q.geometry?.dispose())}}};
+})();
+
+}catch(e){console.warn("kropp3d: 40-redskap.js",e)}
+try{
+/* ===== Övningarna: SPKROPP.ovning(el,{niva,rm,id}) -> {visa(namn),takt(0..1.5),paus(bool),vy(grader),stang()}, SPKROPP.ovningar = [namn,...] =====
+   En övning = redskap, muskler och två eller tre poser (start, genom, slut). Poserna förklaras i 30-figur.js. Meter och grader, figuren tittar mot +z, vänster är +x.
+   Pose-genvägar: st [y,z,g] stångens läge och halva greppbredden, 'rygg'/'hoft' = stången vilar på kroppen, F.vi = smalbenets vinkel runt knäet (0 = rakt ner), H.pa = handen följer en punkt på ett ben. */
+(()=>{
+const K=window.SPKROPP,b=(...t)=>t; // t: sekunder ner, vila, upp, vila
+const fot=(x,z,gir=10,o={})=>({m:[x,0.0181,z],gir,...o}),hall=(x,y,z,ar,o={})=>({m:[x,y,z],ar,...o}),N=[0,0,1];
+const FAST={rygg:['rygg3',[0,1.418,-.128]],fram:['rygg3',[0,1.405,.088]],hoft:['backen',[0,.885,.142]]}; // här vilar stången
+const OV={
+'Bänkpress':{r:['bank:0:.43','stall:-.86:1.12:.98','stang:2'],m:{Bröst:1,Triceps:.5,Axlar:.5},t:b(1.7,.25,1.1,.35),k:52,
+  A:{h:[0,.565,0],p:-90,b:-10,n:4,sk:[-6,-6],st:[1.105,-.505,.40],H:{ar:[.9,-.6,.25],u:14},F:fot(.25,.36,14)},B:{st:[.722,-.345,.40],H:{ar:[.62,-.75,.45],u:14}}},
+'Hantelpress lutande':{r:['bank:30:.45','hantlar'],m:{Bröst:1,Axlar:.5,Triceps:.5},t:b(1.8,.25,1.2,.3),k:48,
+  A:{h:[0,.557,-.115],p:-60,b:-6,n:12,sk:[-4,-4],H:hall(.19,1.448,-.615,[.9,-.6,.25],{g:'hantel',u:8}),F:fot(.24,.31,14)},M:{H:{m:[.32,1.182,-.535]}},B:{H:{m:[.375,.957,-.46],ar:[.62,-.65,.42]}}},
+'Armhävningar':{rak:2,r:['golvdyna:-.1:2.1'],m:{Bröst:1,Triceps:.5,Axlar:.5},t:b(1.5,.15,1,.3),k:62,
+  A:{h:[0,.402,-.050],p:72,b:0,n:-8,H:hall(.27,.012,.455,[.55,.25,-.8],{g:'platt',fri:N}),F:{m:[.09,.0145,-.81],a:'ta',v:64,k:[.05,-1,.3]}},B:{h:[0,.215,-.022],p:85.5,H:{ar:[.62,.55,-.6]},F:{v:76}}},
+'Dips':{r:['dipsracke:1.12'],m:{Triceps:1,Bröst:.5,Axlar:.5},t:b(1.6,.2,1.1,.3),k:50,
+  A:{h:[0,1.262,-.05],p:11,b:4,n:6,sk:[-8,0],H:hall(.27,1.137,.02,[.25,0,-1],{ax:N,vand:-1,fri:[.62,-.78,0]}),F:{m:[.07,.62,-.36],a:'vrist',v:55,k:[.1,-.4,1]}},B:{h:[0,1.02,-.11],p:33,H:{ar:[.3,.1,-1]},F:{m:[.07,.44,-.50]}}},
+'Knäböj':{r:['stall:-.62:1.75:1.33','stang:2'],m:{'Framsida lår':1,Säte:1,Rygg:.5},t:b(1.9,.2,1.3,.4),k:52,zb:.02,
+  A:{h:[0,.845,-.01],p:5,b:0,n:-3,st:'rygg',H:hall(.36,0,0,[.35,-1,-.45],{u:-8}),F:fot(.17,-.07,20,{k:[.30,0,1]})},M:{h:[0,.66,-.13],p:30,n:-14},B:{h:[0,.425,-.2],p:41,n:-20,b:-3}},
+'Benpress':{r:['benpress'],hog:.42,m:{'Framsida lår':1,Säte:.5},t:b(1.9,.2,1.3,.3),k:62,
+  A:{h:[0,.40,-.0],p:-50,b:4,n:18,H:hall(.325,.325,0,[.55,.1,-1],{ax:N,vand:-1}),F:{m:[.15,.40+.588,.588],v:-135,k:[.25,.75,-.3]}},B:{F:{m:[.15,.40+.345,.345],k:[.35,.75,-.4]}}},
+'Utfall':{hang:1,r:['hantlar'],m:{'Framsida lår':1,Säte:1,'Baksida lår':.5},t:b(1.7,.2,1.5,.4),k:60,
+  A:{h:[0,.855,.0],p:3,b:0,H:hall(.235,.735,-.01,[.1,0,-1],{ax:N,vand:-1,g:'hantel'}),F:fot(.09,-.063,5),FR:{m:[.09,.0145,.079],a:'ta',v:0,gir:5}},
+  M:{h:[0,.79,.24],p:4,H:{m:[.235,.67,.23]},F:{m:[.09,.115,.36],v:-6},FR:{v:22}},B:{h:[0,.475,.47],p:4,H:{m:[.235,.355,.465]},F:{m:[.09,.0181,.80]},FR:{v:62,k:[.02,-.35,1]}}},
+'Bulgarian split squat':{hang:1,r:['bank:0:.43','hantlar'],m:{'Framsida lår':1,Säte:1,'Baksida lår':.5},t:b(1.8,.2,1.3,.35),k:60,tvar:-.655,
+  A:{h:[0,.818,.04],p:8,b:0,H:hall(.235,.69,.10,[.1,0,-1],{ax:N,vand:-1,g:'hantel'}),F:fot(.10,.25,5),FR:{m:[.10,.462,-.60],a:'ta',v:158,k:[0,-1,.5]}},B:{h:[0,.475,.0],p:15,H:{m:[.235,.365,.10]},FR:{v:166,k:[.05,-1,.35]}}},
+'Benspark':{r:['benspark'],m:{'Framsida lår':1},t:b(1.8,.15,1.1,.5),k:60,
+  A:{h:[0,.615,0],p:-10,b:3,n:6,H:hall(.27,.54,.05,[.3,.1,-1],{ax:N,vand:-1}),F:{vi:4,x:.10,v:-6}},B:{F:{vi:82,v:-14}}},
+'Marklyft':{hang:1,r:['stang:2'],m:{'Baksida lår':1,Säte:1,Rygg:.5,'Framsida lår':.5},t:b(1.6,.35,1.4,.35),k:58,
+  A:{h:[0,.80,-.215],p:34,b:0,n:-6,H:{ar:[.35,0,-1]},st:[.53,.115,.235],F:fot(.12,-.063,8,{k:[.14,0,1]})},
+  S:{h:[0,.857,.01],p:0,n:0,st:[.755,.125,.235]},B:{h:[0,.575,-.355],p:56,b:0,n:-22,st:[.228,.065,.235]}},
+'Rumänska marklyft':{hang:1,r:['stang:2'],m:{'Baksida lår':1,Säte:.5,Rygg:.5},t:b(2.1,.2,1.4,.3),k:118,
+  A:{h:[0,.857,.01],p:0,b:0,n:0,H:{ar:[.35,0,-1]},st:[.755,.125,.225],F:fot(.10,-.063,6)},M:{h:[0,.845,-.15],p:36,n:-10,st:[.57,.105,.225]},B:{h:[0,.80,-.285],p:72,b:0,n:-20,st:[.33,.075,.225]}},
+'Lårcurl':{r:['larcurl'],m:{'Baksida lår':1},t:b(1.9,.15,1.1,.35),k:62,
+  A:{h:[0,.665,0],p:90,b:-6,n:-14,H:hall(.22,.38,.74,[.8,-.2,.2],{ax:N,vand:-1}),F:{vi:-82,x:.10,v:20,bak:1}},B:{F:{vi:-196,v:6}}},
+'Höftlyft':{r:['bank:0:.40','stang:2'],m:{Säte:1,'Baksida lår':.5},t:b(1.5,.15,1.1,.7),k:108,tvar:-.585,
+  A:{h:[0,.232,-.03],p:-63,b:6,n:26,st:'hoft',H:hall(.36,0,0,[.8,-.3,-.4],{u:10}),F:fot(.17,.385,12,{k:[.18,1,.35]})},B:{h:[0,.452,.035],p:-91,b:-2,n:34}},
+'Vadpress':{rak:1,r:['kloss:.12:.20','vadstall'],m:{Vader:1},t:b(1.5,.6,.9,.6),k:62,
+  A:{h:[0,.931,.0],p:3,b:0,n:0,H:{pa:['rygg3',[.27,1.29,.15],[0,-1,0]],ar:[.6,-1,-.4]},F:{m:[.09,.1345,.112],a:'ta',v:-24,gir:4}},B:{h:[0,1.045,.075],F:{v:46}}},
+'Chins':{r:['racke:2.2'],m:{Rygg:1,Biceps:.5},t:b(1.8,.35,1.2,.2),k:142,
+  A:{h:[0,.975,.0],p:-2,b:0,n:-4,sk:[9,0],H:hall(.19,2.2,0,[.35,-.2,1],{vand:-1}),F:{m:[.06,.235,-.17],a:'vrist',v:45,k:[.05,-.2,1]}},M:{h:[0,1.27,-.09],p:-12,F:{m:[.06,.53,-.23]}},B:{h:[0,1.555,-.15],p:-15,b:-8,n:-8,sk:[-6,-5],H:{ar:[.35,-.75,.35]},F:{m:[.06,.815,-.29]}}},
+'Latsdrag':{r:['torn:.62:2.35','trissa:.12:2.22','latsits','latstang','lina'],o:{tornZ:.62,linor:[{}]},m:{Rygg:1,Biceps:.5},t:b(1.8,.3,1.2,.3),k:125,lina:[2.2,.12],
+  A:{h:[0,.585,-.0],p:-8,b:0,n:-6,sk:[8,0],st:[1.727,.09,.40],H:{ar:[.6,-.5,.35]},F:fot(.14,.22,8)},M:{p:-14,st:[1.42,.12,.40]},B:{p:-20,b:-6,n:-4,sk:[-8,-6],st:[1.155,.095,.40],H:{ar:[.55,-1,-.25]}}},
+'Skivstångsrodd':{r:['stang:2'],m:{Rygg:1,Biceps:.5,Axlar:.5},t:b(1.5,.25,1,.25),k:56,
+  A:{h:[0,.775,-.235],p:47,b:0,n:-14,sk:[2,6],st:[.512,.13,.27],H:{ar:[.3,.2,-1]},F:fot(.13,-.063,10,{k:[.12,0,1]})},B:{st:[.735,.02,.27],sk:[-3,-10],H:{ar:[.4,.35,-1]}}},
+'Sittande rodd':{r:['torn:1.25:2.1','trissa:1.0:.66','roddsits','lina'],o:{tornZ:1.25,linor:[{}]},m:{Rygg:1,Biceps:.5,Axlar:.5},t:b(1.7,.3,1.1,.25),k:-62,lina:[.66,1.0],vand:1,grepp:1,
+  A:{h:[0,.435,-.02],p:14,b:4,n:-4,sk:[0,12],H:hall(.055,.75,.745,[.35,-.7,-.4],{ax:[0,1,0],vand:-1}),F:{m:[.13,.268,.742],v:-78,k:[.12,1,.1]}},B:{p:-6,b:-3,n:0,sk:[-4,-12],H:{m:[.055,.665,.155],ar:[.35,-.3,-1]}}},
+'Hantelrodd':{r:['bank:0:.38:.30','hantlar:1'],m:{Rygg:1,Biceps:.5,Axlar:.5},t:b(1.5,.25,1,.25),k:52,bx:-.10,
+  A:{h:[.02,.80,-.02],p:78,b:0,n:-12,sk:[2,6],H:hall(.17,.275,.44,[.2,.4,-1],{ax:N,vand:-1,g:'hantel'}),HR:hall(.15,.392,.52,[.4,0,-1],{g:'platt',fri:N}),F:fot(.20,-.10,6),FR:{m:[.09,.457,-.19],a:'vrist',v:88,k:[0,-.55,1]}},
+  B:{gir:-4,sk:[-3,-10],H:{m:[.245,.745,.17],ar:[.22,.55,-1]}}},
+'Militärpress':{r:['stang:2'],m:{Axlar:1,Triceps:.5},t:b(1.1,.35,1.6,.25),k:50,el:.3,
+  A:{h:[0,.858,.0],p:0,b:-3,n:-6,st:[1.395,.145,.26],H:{ar:[.4,-1,.4],u:10},F:fot(.12,-.063,10)},M:{p:-3,n:-10,st:[1.66,.125,.26],H:{ar:[.7,-.6,.55]}},B:{p:0,b:0,n:4,st:[2.077,-.03,.26],H:{ar:[.65,-.2,.75]}}},
+'Hantelpress axlar':{r:['bank:78:.45','hantlar'],m:{Axlar:1,Triceps:.5},t:b(1.2,.3,1.6,.25),k:42,
+  A:{h:[0,.575,-.085],p:-12,b:-3,n:4,H:hall(.385,1.235,-.06,[.75,-.75,.35],{g:'hantel',ax:[1,0,-.12]}),F:fot(.20,.38,14)},M:{H:{m:[.33,1.45,-.10]}},B:{H:{m:[.20,1.782,-.185],ar:[.7,-.2,.7]}}},
+'Sidolyft':{r:['hantlar'],m:{Axlar:1},t:b(1.8,.25,1.2,.25),k:24,el:.42,
+  A:{h:[0,.858,.0],p:4,b:0,n:0,H:{vi:8,ar:[.15,0,-1],ax:N,vand:-1,g:'hantel'},F:fot(.12,-.063,10)},B:{H:{vi:86}}},
+'Face pulls':{r:['torn:1.35:2.2','trissa:1.10:1.56','lina'],o:{tornZ:1.35,linor:[{},{m:'amber'},{m:'amber'}]},m:{Axlar:1,Rygg:.5},t:b(1.5,.35,1.1,.25),k:128,lina:[1.56,1.10],rep:.36,
+  A:{h:[0,.857,-.02],p:-1,b:0,n:0,sk:[2,10],H:hall(.075,1.50,.615,[.6,-.4,-.3],{ax:[0,-1,0]}),F:fot(.12,-.063,8),FR:fot(.12,-.13,8)},M:{H:{m:[.20,1.56,.32],ax:[.45,-.9,0],ar:[1,-.05,-.3]}},B:{p:-3,sk:[-4,-14],H:{m:[.285,1.635,.115],ax:[1,-.45,0],ar:[1,-.3,-.5]}}},
+'Bicepscurl':{r:['ezstang'],m:{Biceps:1},t:b(1.8,.2,1.1,.3),k:48,
+  A:{h:[0,.858,.0],p:1,b:0,n:2,H:{ar:[.12,-.1,-1],vand:-1},st:[.79,.125,.20],F:fot(.12,-.063,10)},M:{st:[1.055,.33,.20],H:{ar:[.12,-.5,-1]}},B:{st:[1.345,.235,.20],H:{ar:[.12,-1,-.6]}}},
+'Hammercurl':{r:['hantlar'],m:{Biceps:1},t:b(1.8,.2,1.1,.3),k:52,
+  A:{h:[0,.858,.0],p:1,b:0,n:2,H:hall(.245,.785,.03,[.12,-.1,-1],{ax:N,vand:-1,g:'hantel'}),F:fot(.12,-.063,10)},M:{H:{m:[.245,1.055,.325],ax:[0,1,.1],ar:[.12,-.5,-1]}},B:{H:{m:[.245,1.345,.215],ax:[0,.55,-.83],ar:[.12,-1,-.6]}}},
+'Triceps pushdown':{r:['torn:.95:2.35','trissa:.42:2.2','kortstang','lina'],o:{tornZ:.95,linor:[{}]},m:{Triceps:1},t:b(1.6,.35,1,.3),k:62,lina:[2.17,.42],
+  A:{h:[0,.852,-.05],p:12,b:0,n:4,st:[1.20,.345,.16],H:{ar:[.15,-.7,-1]},F:fot(.12,-.063,8)},M:{st:[.98,.365,.16]},B:{st:[.76,.175,.16],H:{ar:[.15,-.2,-1]}}},
+'Skullcrushers':{r:['bank:0:.43','ezstang'],m:{Triceps:1},t:b(1.8,.2,1.1,.3),k:56,
+  A:{h:[0,.565,0],p:-90,b:-8,n:6,sk:[-4,2],H:{ar:[.12,.5,1]},st:[1.172,-.58,.15],F:fot(.25,.36,14)},M:{st:[1.02,-.80,.15],H:{ar:[.12,1,.8]}},B:{st:[.835,-.845,.15],H:{ar:[.12,1,.15]}}},
+'Hängande benlyft':{r:['racke:2.2'],m:{Mage:1},t:b(2,.2,1.3,.25),k:62,
+  A:{h:[0,.968,.0],p:0,b:0,n:0,sk:[9,0],H:hall(.24,2.2,0,[.6,-.2,1]),F:{hv:3,x:.06,v:35}},B:{h:[0,1.045,-.07],p:-34,b:38,n:4,F:{hv:97,v:20}}},
+'Cable crunch':{r:['torn:.95:2.35','trissa:.62:2.2','golvdyna:-.2:1.0','lina'],o:{tornZ:.95,linor:[{},{m:'amber'},{m:'amber'}]},m:{Mage:1},t:b(1.7,.3,1.2,.25),k:60,lina:[2.17,.62],rep:.56,
+  A:{h:[0,.485,-.14],p:14,b:-4,n:6,H:{pa:['huvud',[.112,1.60,.150]],ar:[.5,-1,.3],ax:[0,-1,0],g:'stang'},F:{m:[.11,.085,-.52],a:'vrist',v:152,k:[0,-1,.35]}},B:{h:[0,.475,-.16],p:22,b:88,n:28}},
+'Plankan':{rak:2,r:['golvdyna:-.1:2.1'],m:{Mage:1},t:b(2,.1,2,.1),k:62,
+  A:{h:[0,.255,-.035],p:81.5,b:0,n:-6,H:hall(.17,.075,.80,[0,-1,-.12],{ax:[0,-1,0],fri:N}),F:{m:[.09,.0145,-.81],a:'ta',v:68,k:[.05,-1,.3]}},B:{h:[0,.261,-.035],br:1}},
+// ---- ben och säte
+'Frontböj':{r:['stall:-.52:1.75:1.27','stang:2'],m:{'Framsida lår':1,Säte:1,Rygg:.5},t:b(1.9,.2,1.3,.4),k:48,zb:.10,
+  A:{h:[0,.845,-.01],p:3,b:0,n:-2,st:'fram',H:hall(.285,0,0,[.1,.15,1],{u:-38,g:'kupa'}),F:fot(.17,-.07,20,{k:[.34,0,1]})},M:{h:[0,.66,-.12],p:16,n:-8},B:{h:[0,.415,-.18],p:23,n:-12,b:-2}},
+'Goblet squat':{r:['hantlar:1'],m:{'Framsida lår':1,Säte:1},t:b(1.9,.25,1.3,.35),k:46,mitt:[0,-.075,0],
+  A:{h:[0,.845,-.005],p:4,b:0,n:0,H:hall(.05,1.28,.24,[.35,-1,0],{ax:[-1,0,.2],vand:-1,g:'kupa',fri:[-.5,.1,1]}),F:fot(.18,-.07,22,{k:[.38,0,1]})},M:{h:[0,.65,-.11],p:15,n:-6,H:{m:[.05,1.06,.27]}},B:{h:[0,.40,-.17],p:20,n:-10,b:-2,H:{m:[.05,.80,.255],ar:[.2,-1,.05]}}},
+'Hack squat':{r:['hack'],m:{'Framsida lår':1,Säte:.5},t:b(1.9,.2,1.3,.3),k:62,
+  A:{h:[0,.885,-.385],p:-35,b:0,n:4,H:{pa:['rygg3',[.27,1.29,.15],[0,-1,0]],ar:[.8,-.6,-.4]},F:{m:[.14,.355,.16],a:'vrist',v:-20,gir:10,k:[.22,.5,1]}},B:{h:[0,.555,-.155]}},
+'Step-ups':{hang:1,r:['kloss:.36:.33:.42','hantlar'],m:{'Framsida lår':1,Säte:1},t:b(1.5,.35,1.6,.35),k:58,
+  A:{h:[0,.842,.0],p:16,b:0,n:-6,H:hall(.245,.70,.13,[.1,0,-1],{ax:N,vand:-1,g:'hantel'}),F:{m:[.09,.3795,.20],a:'hal',gir:5},FR:fot(.09,-.10,5,{v:0,k:[0,0,1]})},
+  M:{h:[0,1.0,.15],p:20,H:{m:[.245,.86,.31]},FR:{m:[.09,.49,-.19],v:30,k:[0,-.2,1]}},B:{h:[0,1.218,.262],p:3,n:0,H:{m:[.245,1.08,.26]},FR:{m:[.09,.3795,.20],v:0}}},
+'Sumomarklyft':{hang:1,r:['stang:2'],m:{Säte:1,'Framsida lår':1,'Baksida lår':.5,Rygg:.5},t:b(1.7,.35,1.5,.35),k:28,
+  A:{h:[0,.792,-.012],p:3,b:0,n:0,H:{ar:[.3,.2,-1]},st:[.70,.145,.135],F:fot(.37,-.06,38,{k:[.8,0,.9]})},M:{h:[0,.655,-.125],p:28,n:-10,st:[.47,.135,.135]},B:{h:[0,.475,-.18],p:45,n:-20,st:[.226,.15,.135]}},
+'Good morning':{r:['stall:-.62:1.75:1.33','stang:1'],m:{'Baksida lår':1,Säte:.5,Rygg:.5},t:b(2,.2,1.4,.35),k:96,
+  A:{h:[0,.85,-.0],p:4,b:0,n:-2,st:'rygg',H:hall(.36,0,0,[.35,-1,-.45],{u:-8}),F:fot(.13,-.063,10,{k:[.12,0,1]})},M:{h:[0,.835,-.14],p:38,n:-8},B:{h:[0,.80,-.27],p:72,n:-14}},
+'Rygglyft':{r:['ryggbank'],m:{Rygg:1,Säte:1,'Baksida lår':.5},t:b(1.9,.2,1.4,.4),k:64,
+  A:{h:[0,.92,.0],p:45,b:0,n:-2,H:{pa:['rygg3',[-.07,1.31,.135],[.5,-1,.1]],ar:[.7,-.8,.3],g:'platt'},HR:{pa:['rygg3',[-.07,1.245,.18],[.5,-1,.1]],ar:[.7,-.8,.3],g:'platt'},F:{m:[.10,.365,-.555],a:'vrist',sm:1,v:0,k:[0,-.7,.7]}},B:{p:122,b:6,n:-6}},
+'Glute bridge':{r:['golvdyna:-.25:1.9'],m:{Säte:1,'Baksida lår':.5},t:b(1.5,.15,1.1,.8),k:68,
+  A:{h:[0,.112,0],p:-91,b:2,n:3,H:hall(.27,.032,.06,[.8,.1,-.3],{g:'platt',fri:N}),F:fot(.13,.315,8,{k:[.05,1,.2]})},B:{h:[0,.325,-.035],p:-117,b:14,n:12,H:{m:[.27,.032,.06]}}},
+'Kabelkickback':{r:['torn:.80:2.2','trissa:.66:.16','stod:1.16:.56','rem','lina'],o:{tornZ:.80},lin:[{fr:[0,.16,.66],till:'rem'}],m:{Säte:1},t:b(1.4,.35,1.4,.25),k:112,
+  A:{h:[0,.847,-.02],p:16,b:0,n:-6,H:hall(.17,1.16,.56,[.6,-.8,-.2]),F:{hv:20,x:.09,v:-2,l:.76},FR:fot(.09,-.075,6)},B:{p:18,F:{hv:-30,v:10}}},
+'Höftabduktion maskin':{r:['maskinsits:.425:9:1.0','abduktor'],m:{Säte:1},t:b(1.3,.35,1.7,.25),k:20,el:.34,ving:{f:'kna',p:[.084,.55,0]},
+  A:{h:[0,.53,0],p:-12,b:2,n:6,H:hall(.27,.50,.05,[.4,.1,-1],{ax:N,vand:-1}),F:{ab:3,y:.172,v:0}},B:{F:{ab:42}}},
+'Sittande vadpress':{r:['vadmaskin'],m:{Vader:1},t:b(1.5,.6,1,.6),k:66,spak:{f:'kna',p:[.655,.80],d:[.095,-.06]},
+  A:{h:[0,.55,-.05],p:2,b:2,n:6,H:hall(.13,.86,.33,[.5,-1,-.2],{ax:[0,1,0],vand:-1}),F:{m:[.10,.137,.485],a:'ta',v:-20,gir:3,k:[0,1,.3]}},B:{H:{m:[.13,.985,.345]},F:{v:36}}},
+// ---- rygg
+'Pullups':{r:['racke:2.2'],m:{Rygg:1,Biceps:.5},t:b(1.8,.35,1.2,.2),k:142,
+  A:{h:[0,.995,.0],p:-2,b:0,n:-4,sk:[9,0],H:hall(.33,2.2,0,[.7,-.2,.45]),F:{m:[.06,.255,-.17],a:'vrist',v:45,k:[.05,-.2,1]}},M:{h:[0,1.28,-.09],p:-12,H:{ar:[.9,-.5,.2]},F:{m:[.06,.54,-.23]}},B:{h:[0,1.54,-.15],p:-16,b:-8,n:-8,sk:[-6,-5],H:{ar:[.75,-1,-.05]},F:{m:[.06,.80,-.29]}}},
+'Rak-arms pulldown':{r:['torn:.95:2.35','trissa:.62:2.2','kortstang','lina'],o:{tornZ:.95,linor:[{}]},m:{Rygg:1},t:b(1.7,.35,1.1,.3),k:112,lina:[2.16,.62],vinkla:1,bag:[.61,.61],
+  A:{h:[0,.842,-.07],p:22,b:0,n:-2,sk:[6,6],st:[1.62,.56,.17],H:{ar:[.5,-.4,-.6]},F:fot(.12,-.063,8)},M:{p:18,st:[1.18,.60,.17]},B:{p:14,sk:[-4,-4],st:[.80,.205,.17],H:{ar:[.5,.1,-1]}}},
+'T-bar rodd':{hang:1,r:['tbar'],m:{Rygg:1,Biceps:.5,Axlar:.5},t:b(1.5,.25,1.1,.25),k:52,
+  A:{h:[0,.77,-.25],p:52,b:0,n:-16,sk:[2,6],st:[.45,.19,.06],H:{ar:[.3,.2,-1],ax:[0,.31,.95],vand:-1},F:fot(.17,-.063,14,{k:[.2,0,1]})},B:{st:[.745,.115,.06],sk:[-3,-10],H:{ar:[.45,.35,-1],ax:[0,.48,.88]}}},
+'Inverterad rodd':{rak:1,r:['stall:-.075:1.75:.90','stang:0'],m:{Rygg:1,Biceps:.5,Axlar:.5},t:b(1.6,.3,1.1,.25),k:58,
+  A:{h:[0,.240,.124],p:-77.7,b:0,n:4,sk:[4,6],st:[.90,0,.27],H:{ar:[.6,-1,.2]},F:{m:[.10,.03,.931],a:'hal',v:-77,k:[0,1,.3]}},B:{h:[0,.496,.231],p:-57,n:0,sk:[-4,-10],H:{ar:[.8,-1,-.3]},F:{v:-57}}},
+'Shrugs':{hang:1,r:['hantlar'],m:{Rygg:1},t:b(1.1,.5,1.2,.4),k:148,
+  A:{h:[0,.858,0],p:2,b:0,n:0,sk:[-5,0],H:hall(.25,.735,.0,[.2,0,-1],{ax:N,vand:-1,g:'hantel'}),F:fot(.12,-.063,10)},B:{sk:[22,0],H:{m:[.25,.80,0]}}},
+// ---- bröst
+'Bänkpress smal':{r:['bank:0:.43','stall:-.86:1.12:.98','stang:2'],m:{Triceps:1,Bröst:.5,Axlar:.5},t:b(1.7,.25,1.1,.35),k:46,
+  A:{h:[0,.565,0],p:-90,b:-10,n:4,sk:[-6,-4],st:[1.158,-.51,.19],H:{ar:[.5,-.6,.6],u:12},F:fot(.25,.36,14)},B:{st:[.722,-.33,.19],H:{ar:[.28,-.75,.7]}}},
+'Lutande bänkpress':{r:['bank:30:.45','stall:-1.02:1.42:1.32','stang:2'],m:{Bröst:1,Axlar:.5,Triceps:.5},t:b(1.7,.25,1.1,.35),k:46,
+  A:{h:[0,.557,-.115],p:-60,b:-6,n:12,sk:[-4,-4],st:[1.402,-.62,.39],H:{ar:[.9,-.6,.25],u:10},F:fot(.24,.31,14)},B:{st:[.935,-.468,.39],H:{ar:[.62,-.65,.42]}}},
+'Hantelpress plan':{r:['bank:0:.43','hantlar'],m:{Bröst:1,Triceps:.5,Axlar:.5},t:b(1.8,.25,1.2,.3),k:48,
+  A:{h:[0,.565,0],p:-90,b:-8,n:4,sk:[-6,-4],H:hall(.19,1.172,-.50,[.9,-.6,.25],{g:'hantel',u:10}),F:fot(.25,.36,14)},M:{H:{m:[.33,.90,-.44]}},B:{H:{m:[.405,.665,-.37],ar:[.62,-.75,.45]}}},
+'Bröstpress maskin':{r:['maskinsits:.535:6:1.72','pressarm'],m:{Bröst:1,Triceps:.5,Axlar:.5},t:b(1.2,.3,1.7,.25),k:42,spak:{f:'st',p:[1.70,.335]},
+  A:{h:[0,.656,-.02],p:-5,b:-3,n:3,sk:[-4,-6],st:[1.065,.125,.33],H:{ar:[.8,-.35,-.7]},F:fot(.19,.34,12)},M:{st:[1.047,.335,.33]},B:{sk:[-2,4],st:[1.08,.54,.33],H:{ar:[.9,-.6,-.2]}}},
+'Kabelflyes':{r:['torn:.15:2.1:1.12','torn:.15:2.1:-1.12','handtag','lina'],lin:[{fr:[.95,1.92,.15],till:'v'},{fr:[-.95,1.92,.15],till:'h'}],m:{Bröst:1},t:b(1.5,.35,1.7,.25),k:26,el:.2,bag:[.58,.58],syns:[[1,1.9,0],[-1,1.9,0]],
+  A:{h:[0,.845,.03],p:10,b:0,n:-4,sk:[0,-8],H:hall(.70,1.33,.09,[.3,-1,-.5],{ax:[-.1,1,0],vand:-1}),F:fot(.10,.10,6),FR:{m:[.10,.0145,-.16],a:'ta',v:24,gir:8}},M:{H:{m:[.48,1.20,.46]}},B:{sk:[0,8],H:{m:[.095,1.10,.60],ax:[0,1,.35],ar:[.8,-.7,-.2]}}},
+'Pec deck':{r:['maskinsits:.455:4:1.62','pecdeck'],m:{Bröst:1},t:b(1.5,.35,1.7,.25),k:32,el:.24,bag:[.575,.575],ving:{f:'grepp',p:[.168,1.055,-.095]},
+  A:{h:[0,.56,-.03],p:-4,b:-3,n:3,sk:[-2,-8],H:hall(.685,1.055,-.03,[.2,-1,-.35],{ax:[0,1,0],vand:-1}),F:fot(.18,.33,12)},M:{H:{m:[.55,1.055,.29]}},B:{sk:[0,8],H:{m:[.07,1.055,.42],ar:[.8,-.7,-.2]}}},
+// ---- axlar
+'Arnoldpress':{r:['bank:78:.45','hantlar'],m:{Axlar:1,Triceps:.5},t:b(1.5,.3,1.6,.3),k:36,
+  A:{h:[0,.575,-.085],p:-12,b:-3,n:4,H:hall(.188,1.20,.13,[.35,-1,.1],{g:'hantel',ax:[-1,0,.12]}),F:fot(.20,.38,14)},M:{H:{m:[.36,1.36,-.02],ax:[.15,0,1],ar:[.7,-.7,.35]}},B:{H:{m:[.20,1.782,-.185],ax:[1,0,-.1],ar:[.7,-.2,.7]}}},
+'Omvända flyes':{r:['hantlar'],m:{Axlar:1,Rygg:.5},t:b(1.5,.35,1.7,.25),k:34,el:.3,bag:[.595,.595],
+  A:{h:[0,.79,-.27],p:72,b:0,n:-16,sk:[0,6],H:hall(.12,.40,.25,[1,.2,-.4],{ax:N,vand:-1,g:'hantel'}),F:fot(.13,-.063,10,{k:[.12,0,1]})},M:{H:{m:[.55,.52,.25]}},B:{sk:[0,-14],H:{m:[.74,1.0,.24],ar:[.3,.3,-1]}}},
+// ---- armar
+'Preacher curl':{r:['scottbank','ezstang'],m:{Biceps:1},t:b(1.8,.2,1.2,.3),k:62,
+  A:{h:[0,.505,-.26],p:14,b:6,n:6,sk:[0,12],st:[.575,.39,.15],H:{ar:[.12,-1,.1],vand:-1},F:fot(.22,.02,12)},M:{st:[.86,.47,.15]},B:{st:[1.10,.23,.15],H:{ar:[.12,-1,.5]}}},
+'Hantelcurl lutande':{r:['bank:55:.45','hantlar'],m:{Biceps:1},t:b(1.8,.2,1.2,.3),k:62,
+  A:{h:[0,.567,-.10],p:-35,b:0,n:12,sk:[-2,-6],H:hall(.27,.36,-.42,[.12,-.1,-1],{ax:N,g:'hantel',vand:-1}),F:fot(.20,.34,12)},M:{H:{m:[.33,.72,-.09],ax:[.8,0,.6],ar:[.12,-.5,-1]}},B:{H:{m:[.27,.98,-.17],ax:[1,0,.05],ar:[.12,-1,-.6]}}},
+'Kabelcurl':{r:['torn:.95:2.2','trissa:.68:.16','kortstang','lina'],o:{tornZ:.95,linor:[{}]},m:{Biceps:1},t:b(1.8,.25,1.1,.3),k:60,lina:[.16,.63],vinkla:1,
+  A:{h:[0,.858,-.02],p:-1,b:0,n:4,H:{ar:[.12,-.1,-1],vand:-1},st:[.805,.125,.18],F:fot(.12,-.083,10)},M:{st:[1.055,.32,.18],H:{ar:[.12,-.5,-1]}},B:{st:[1.345,.225,.18],H:{ar:[.12,-1,-.6]}}},
+'Triceps overhead':{r:['torn:-.95:2.35','trissa:-.62:2.05','lina'],o:{tornZ:-.95,linor:[{},{m:'amber'},{m:'amber'}]},m:{Triceps:1},t:b(1.7,.3,1.2,.3),k:62,lina:[2.02,-.62],rep:.36,
+  A:{h:[0,.83,.06],p:22,b:0,n:-2,H:hall(.085,1.52,.02,[.35,.6,1],{ax:[0,-1,.25],vand:1}),F:fot(.10,.14,6),FR:{m:[.10,.0145,-.20],a:'ta',v:26,gir:6}},M:{H:{m:[.09,1.78,.24],ax:[0,-.1,-1]}},B:{H:{m:[.12,1.83,.70],ax:[0,.7,-.7],ar:[.6,.3,.6]}}},
+'Bänkdips':{r:['bank:0:.43'],m:{Triceps:1,Bröst:.5,Axlar:.5},t:b(1.6,.2,1.1,.3),k:58,tvar:-.33,
+  A:{h:[0,.467,-.02],p:-6,b:0,n:2,sk:[-5,-4],H:hall(.20,.445,-.225,[.15,.1,-1],{g:'platt',fri:N}),F:fot(.10,.62,6,{v:-12,k:[.05,1,.2]})},B:{h:[0,.285,-.015],p:-4,sk:[2,-8],H:{ar:[.2,.3,-1]}}},
+// ---- mage
+'Ab wheel':{r:['golvdyna:.25:1.9','hjul'],m:{Mage:1,Rygg:.5},t:b(1.9,.25,1.5,.35),k:62,mitt:[0,0,0],bag:[.585,.60],bagz:1,
+  A:{h:[0,.480,-.10],p:72,b:12,n:-4,H:hall(.10,.105,.38,[.6,.4,-.6]),F:{m:[.11,.085,-.52],a:'vrist',v:152,k:[0,-1,.35]}},M:{h:[0,.44,.05],p:82,b:6,n:-8,H:{m:[.10,.105,.95]}},B:{h:[0,.33,.185],p:94,b:0,n:-12,H:{m:[.10,.105,1.265],ar:[.7,.5,-.2]}}},
+'Russian twist':{r:['golvdyna:.1:1.9'],m:{Mage:1},t:b(1.7,.2,1.7,.2),k:30,el:.25,
+  A:{h:[0,.115,-.08],p:-40,b:0,n:8,vr:42,H:{pa:['rygg3',[.03,1.10,.37]],ar:[.8,-.8,0],g:'los'},HR:{pa:['rygg3',[.03,1.10,.37]],ar:[.8,-.8,0],g:'los'},F:fot(.09,.44,6,{k:[.04,1,.1]})},B:{vr:-42}},
+'Sidoplanka':{r:['golvdyna:.08:.75:1.9'],m:{Mage:1},t:b(2,.1,2,.1),k:16,el:.2,
+  A:{h:[0,.343,0],roll:73.5,p:0,b:0,n:0,H:hall(-.47,1.24,.0,[-1,0,-.4],{fri:[0,1,0],ax:[1,0,0],g:'los'}),HR:hall(.549,.075,.30,[0,-1,-.12],{ax:[0,-1,0],fri:N}),F:{m:[.755,.158,-.005],a:'vrist',sm:1,v:0,k:N},FR:{m:[-.728,.080,-.035],a:'vrist',sm:1,v:0,k:N}},B:{h:[0,.352,0],br:1}},
+'Dead bug':{r:['golvdyna:-.05:2.2'],m:{Mage:1},t:b(2,.4,1.6,.3),k:62,bag:[.605,.605],
+  A:{h:[0,.112,0],p:-91,b:2,n:3,H:hall(.17,.68,-.51,[1,-.1,.3],{ax:N,fri:[0,1,0],g:'los'}),HR:hall(.17,.735,-.51,[1,-.1,.3],{ax:N,fri:[0,1,0],g:'los'}),F:{m:[.09,.53,.385],a:'vrist',sm:1,v:0,k:[0,1,-.3]},FR:{m:[.09,.53,.385],a:'vrist',sm:1,v:0,k:[0,1,-.3]}},
+  B:{H:{m:[.21,.15,-1.10],ax:[0,1,.05],fri:[0,.05,-1]},FR:{m:[.09,.155,.775],v:30}}},
+'Pallof press':{r:['torn:.18:2.0:1.15','staende','lina'],lin:[{fr:[.98,1.32,.18],till:'mitt'}],m:{Mage:1},t:b(1.5,.7,1.4,.4),k:-30,el:.2,mitt:[0,0,0],syns:[[1.35,1.9,.2],[1.35,.1,.2]],
+  A:{h:[0,.845,0],p:4,b:0,n:0,H:hall(.0,1.31,.235,[.3,-1,-.2],{ax:[0,1,0],vand:-1}),HR:hall(.0,1.225,.235,[.3,-1,-.2],{ax:[0,1,0],vand:-1}),F:fot(.16,-.063,12,{k:[.2,0,1]})},B:{H:{m:[0,1.31,.625]},HR:{m:[0,1.225,.625]}}}
+};
+// Marklyft: start uppe, genom bakre läget med stången vid knät, ner till golvet
+{const o=OV['Marklyft'];o.M=o.A;o.A={...o.A,...o.S,F:o.A.F,H:o.A.H,b:0};delete o.S;delete o.lyft}
+// fyll i poserna så att M och B bara behöver säga det som ändras
+const full=(a,b)=>{const r={...a};for(const k in b)r[k]=b[k]&&typeof b[k]==='object'&&!Array.isArray(b[k])?full(a[k]||{},b[k]):b[k];return r};
+for(const n in OV){const o=OV[n];if(o.M)o.M=full(o.A,o.M);o.B=full(o.A,o.B)}
+const lerp=(a,b,t)=>{if(typeof a==='number')return typeof b==='number'?a+(b-a)*t:a;if(typeof a==='string'||a==null||b==null)return a;if(Array.isArray(a))return a.map((x,i)=>lerp(x,b[i],t));const r={};for(const k in a)r[k]=lerp(a[k],b[k],t);for(const k in b)if(!(k in a))r[k]=b[k];return r};
+K.ovningar=Object.keys(OV);K.ovningsdata=OV;
+// Läget i ett varv: tid -> 0 (start) .. 1 (slut), mjukt i ändarna
+const fas=(o,t)=>{const[a,v,u,w]=o.t,T=a+v+u+w,m=x=>x*x*x*(x*(x*6-15)+10);t=((t%T)+T)%T;return t<a?m(t/a):t<a+v?1:t<a+v+u?1-m((t-a-v)/u):0};
+K.pose=(o,f)=>{if(!o.M)return lerp(o.A,o.B,f);// genom M vid halva vägen, som en mjuk båge
+  const q=(a,m,b)=>lerp(lerp(a,m,Math.min(1,f*2)),lerp(m,b,Math.max(0,f*2-1)),f),r=lerp(q(o.A,o.M,o.B),f<.5?lerp(o.A,o.M,f*2):lerp(o.M,o.B,f*2-1),.35);return r};
+K.ovning=async(el,o={})=>{const s=await K.scen(el,{niva:o.niva,rm:o.rm,namn:'Övningen i 3D',golv:.72});try{
+  const T=s.T,[G,tex,inf]=await Promise.all([s.glb(`kropp_${s.hog?'hog':'lag'}.glb`),s.textur('fiber.webp'),s.json('kropp.json')]);if(s.stangd)throw Error('stängd');
+  const fig=K.figur(s,G,tex,inf),m=fig.m,F=m.uniforms.uF.value,v=(...a)=>new T.Vector3(...a),X=v(1,0,0),DEL={};K.grupper.forEach(g=>DEL[g]=[]);[[1,'Bröst'],[2,'Rygg'],[3,'Axlar'],[4,'Axlar'],[5,'Axlar'],[6,'Biceps'],[7,'Triceps'],[8,'Framsida lår'],[9,'Baksida lår'],[10,'Säte'],[11,'Vader'],[12,'Mage']].forEach(([i,g])=>DEL[g].push(i));
+  const AXEL={'Bänkpress':[1,.3,0],'Hantelpress lutande':[1,.4,0],'Armhävningar':[1,.3,0],'Dips':[1,.2,0],'Militärpress':[1,.8,.2],'Hantelpress axlar':[1,.8,.2],Arnoldpress:[1,.8,.2],Bänkdips:[1,.2,0],'Bänkpress smal':[1,.3,0],'Lutande bänkpress':[1,.4,0],'Hantelpress plan':[1,.3,0],'Bröstpress maskin':[1,.3,0],'Sidolyft':[.35,1,.35],'Face pulls':[.15,.4,1]};
+  let nu=null,red=null,tid=0,takt=1,paus=!!o.rm,namn=null,sist=0;
+  // Löser en pose. Stången, repet och bålen kan bero på varandra, därför några varv.
+  // bag [start, slut]: handen går i en båge runt axeln, avstånd axel till grepp i meter (.61 = nästan rak arm). bagz: höjden är given, avståndet framåt räknas ut
+  const axel=P=>{fig.stall(P);return fig.led('axel')},handen=P=>v(...(P.st?[P.st[2],P.st[0],P.st[1]]:P.H.m)),medM=P=>P.st?{...P,H:{...P.H,m:handen(P).toArray()}}:P;
+  const raka=(P,f)=>{const R=nu.bag[0]+(nu.bag[1]-nu.bag[0])*f;for(let i=0;i<2;i++){const c=axel(medM(P)),m=handen(P),d=m.clone().sub(c);
+      if(nu.bagz)m.z=c.z+Math.sqrt(Math.max(0,R*R-d.x*d.x-d.y*d.y));else if(P.st){const k=Math.sqrt(R*R-d.x*d.x)/Math.hypot(d.y,d.z);m.y=c.y+d.y*k;m.z=c.z+d.z*k}else m.copy(c).addScaledVector(d,R/d.length());
+      if(P.st)P.st=[m.y,m.z,m.x];else P.H.m=m.toArray()}};
+  const los=f=>{const P=K.pose(nu,f);P.H={...P.H};if(P.FR)P.FR={...P.FR};if(P.HR)P.HR={...P.HR};
+    if(P.F.ab!=null){const w=P.F.ab*Math.PI/180;P.F={...P.F,a:'vrist',m:[.084+Math.sin(w)*.42,P.F.y,P.h[2]+Math.cos(w)*.42],gir:P.F.ab,k:[Math.sin(w)*.3,1,Math.cos(w)*.3]}} // sittande: hela benet svänger ut i höften
+    if(nu.bag&&!P.H.pa)raka(P,f);if(P.F.vi!=null){const w=P.F.vi*Math.PI/180;P.F={...P.F,a:'vrist',m:null}}
+    if(P.F.hv!=null){const w=P.F.hv*Math.PI/180;fig.stall({...P,F:{m:[.06,.3,.1],a:'vrist'}});const q=fig.led('hoft');P.F={...P.F,a:'vrist',m:[P.F.x,q.y-Math.cos(w)*(P.F.l||.778),q.z+Math.sin(w)*(P.F.l||.778)],k:[0,Math.sin(w),Math.cos(w)],v:P.F.v-P.F.hv}} // raka ben som svänger i höften
+    if(P.H.vi!=null){const w=P.H.vi*Math.PI/180;P.H.m=[.175+Math.sin(w)*.60,1.39-Math.cos(w)*.60,.05+Math.sin(w)*.06]} // nästan raka armar som svänger i axeln
+    // rak: höften flyttas i höjd (1) eller längs golvet (2) tills benen är sträckta
+    if(nu.rak)for(let i=0;i<4;i++){fig.stall({...P,H:P.H.m?P.H:{...P.H,m:[.36,1.4,0]}});const a=fig.led('hoft'),b=fig.led('vrist'),d=a.clone().sub(b),l=d.length()+fig.fel().fot;P.h=[...P.h];P.h[nu.rak]+=(.786-l)*l/d.getComponent(nu.rak)}
+    let varv=0;for(;varv<5;varv++){
+      if(P.F.m==null){ // smalbenet snurrar runt knäet
+        const w=P.F.vi*Math.PI/180,hy=P.h[1]+0,l=.4135,L=nu.knaL=nu.knaL||fig.L.kna.distanceTo(fig.L.vrist),bak=P.F.bak,ky=hy-.012,kz=P.h[2]+(bak?-l:l);P.F.m=[P.F.x,ky-Math.cos(w)*L,kz+Math.sin(w)*L];P.F.k=bak?[0,Math.sin(w)>-.2?-.1:-1,-.2].map((x,i)=>i===1?-1:x):[0,1,.25];P.F.v=(P.F.v||0)-P.F.vi;s.kn=v(0,ky,kz)}
+      if(typeof P.st==='string'){fig.stall({...P,H:P.H.m?P.H:{...P.H,m:[.36,1.4,0]}});const p=fig.punkt(...FAST[P.st]);P.H.m=[P.H.m[0],p.y,p.z];s.st=p;if(nu.zb!=null&&varv<4){P.h=[P.h[0],P.h[1],P.h[2]+(nu.zb-p.z)]}else if(varv>1)break}
+      else if(P.H.pa){ // händerna följer kroppen: punkt och greppaxel i benets viloläge
+        fig.stall({...P,H:{...P.H,m:P.H.m||[.1,1.5,.2]},HR:P.HR&&{...P.HR,m:P.HR.m||[.1,1.5,.2]}});for(const[H,sp]of[[P.H,1],[P.HR,-1]])if(H?.pa){const[b,a,x=[0,-1,0]]=H.pa,p=fig.punkt(b,a,sp),q=fig.punkt(b,a.map((c,i)=>c+x[i]*.1),sp).sub(p);H.m=[p.x*sp,p.y,p.z];H.ax=[q.x*sp,q.y,q.z]}if(varv)break}
+      else{if(P.st){P.H.m=[P.st[2],P.st[0],P.st[1]];s.st=v(0,P.st[0],P.st[1])}if(!nu.hang)break;
+        // raka armar: vikten hänger där armarna tar slut
+        fig.stall(P);const e=fig.fel().hand;if(e<.0015)break;if(P.st)P.st=[P.st[0]+e*1.03,P.st[1],P.st[2]];else P.H.m=[P.H.m[0],P.H.m[1]+e*1.03,P.H.m[2]]}}
+    fig.stall(P);return P};
+  const mittH=()=>fig.led('grepp',1).add(fig.led('grepp',-1)).multiplyScalar(.5);
+  const redskap=P=>{const r=red.ror,S=fig.sidor;
+    if(r.stang&&s.st)r.stang.position.copy(s.st);
+    if(r.hantlar&&!nu.mitt)r.hantlar.forEach((h,i)=>{const q=S[i],sp=q.sp;red.langs(h,v(q.led.grepp.x*sp,q.led.grepp.y,q.led.grepp.z),v(q.led.ax.x*sp,q.led.ax.y,q.led.ax.z))});
+    if(r.stang&&nu.lina&&nu.vinkla)r.stang.rotation.x=Math.atan2(nu.lina[1]-s.st.z,nu.lina[0]-s.st.y); // öglan pekar längs linan
+    if(nu.mitt){const h=(r.hantlar||[r.staende||r.hjul])[0],a=mittH();h.position.copy(a).add(v(...nu.mitt));if(r.hantlar)h.rotation.z=Math.PI/2;if(r.hjul)h.rotation.x=a.z/.09} // en sak mellan båda händerna
+    if(r.vagn){r.vagn.position.set(...P.h);r.vagn.rotation.x=P.p*Math.PI/180}
+    if(r.vingar)r.vingar.forEach((g,i)=>{const sp=S[i].sp,q=fig.led(nu.ving.f,sp),c=nu.ving.p;g.position.set(c[0]*sp,c[1],c[2]);g.rotation.y=Math.atan2(q.x-c[0]*sp,q.z-c[2])});
+    if(r.spak){const c=nu.spak.p,q=nu.spak.f==='kna'?fig.led('kna').add(v(0,nu.spak.d[0],nu.spak.d[1])):s.st;r.spak.position.set(0,...c);r.spak.rotation.set(-Math.atan2(q.y-c[0],q.z-c[1]),0,0);if(nu.spak.f==='kna'&&q.z<c[1]){r.spak.rotation.set(-Math.atan2(q.y-c[0],c[1]-q.z),Math.PI,0,'YXZ')}}
+    if(r.tbar){const c=v(0,.06,-1.15);r.tbar.position.copy(c);r.tbar.rotation.set(0,-Math.PI/2,Math.atan2(s.st.y-c.y,s.st.z-c.z),'YXZ')}
+    if(r.rem){const a=fig.punkt('smal',[.0724,.115,-.036]),b=fig.punkt('smal',[.0745,.25,-.036]);r.rem.position.copy(a);r.rem.quaternion.setFromUnitVectors(v(0,1,0),b.sub(a).normalize())}
+    if(nu.lin)nu.lin.forEach((l,i)=>{const fr=v(...l.fr);let q;if(l.till==='rem')q=r.rem.position.clone().addScaledVector(fr.clone().sub(r.rem.position).normalize(),.05);else if(l.till==='mitt')q=mittH().addScaledVector(fr.clone().sub(mittH()).normalize(),.016);
+      else{const sp=l.till==='h'?-1:1,g=r.handtag[sp>0?0:1],p=fig.led('grepp',sp),x=S[sp>0?0:1].led.ax.clone();x.x*=sp;const y=fr.clone().sub(p);y.addScaledVector(x,-y.dot(x)).normalize();g.position.copy(p);g.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(x,y,x.clone().cross(y)));q=p.addScaledVector(y,.13)}red.lina(i,fr,q)});
+    if(r.slade){const a=Math.SQRT1_2,p=v(...P.F.m);r.slade.position.set(0,p.y+.013,p.z+.013);r.slade.rotation.x=Math.PI/4}
+    if(r.arm&&P.F.vi!=null){r.arm.rotation.x=-P.F.vi*Math.PI/180}
+    if(nu.lina){const topp=v(0,...nu.lina);if(nu.rep){const a=fig.led('grepp',1),b=fig.led('grepp',-1),mi=a.clone().add(b).multiplyScalar(.5),d=topp.clone().sub(mi).normalize(),kn=mi.clone().addScaledVector(d,Math.max(.10,nu.rep-a.distanceTo(b)*.45));red.lina(0,topp,kn);const ut=(q,i)=>{red.lina(i,kn,q.clone().addScaledVector(q.clone().sub(kn).normalize(),.05));red.ror.linor[i][0].scale.x=red.ror.linor[i][0].scale.z=2.6};ut(a,1);ut(b,2)}
+      else red.lina(0,topp,nu.grepp?fig.led('grepp',1).add(fig.led('grepp',-1)).multiplyScalar(.5).add(v(0,0,.05)):nu.vinkla?s.st.clone().addScaledVector(topp.clone().sub(s.st).normalize(),.06):s.st.clone().add(v(0,.06,0)))}};
+  const rita=()=>{const f=fas(nu,tid),P=los(f);s.f=f;redskap(P);
+    // musklerna glöder mest när de arbetar mot vikten
+    const q=nu.t,Tt=q[0]+q[1]+q[2]+q[3],ti=tid%Tt,arb=paus?.8:ti>q[0]&&ti<q[0]+q[1]+q[2]?1:.62;sist+=(arb-sist)*(s.rm?1:.12);
+    for(let i=1;i<13;i++)F[i].w=(F[i].bas||0)*(.45+.75*sist)};
+  const visa=n=>{const d=OV[n];if(!d)return false;if(n===namn)return true;red?.stang();nu=d;namn=n;tid=0;s.st=null;red=K.redskap(s,d.r,d.lin?{...d.o,linor:d.lin}:d.o);if(d.tvar)tvarbank(red,d.tvar);if(d.bx)red.grupp.children.at(-1).position.x=d.bx,red.grupp.children.at(-1).updateMatrix();
+    for(let i=0;i<14;i++){F[i].set(0,0,0,.001);F[i].bas=0}for(const g in d.m)DEL[g].forEach((i,j)=>{let k=d.m[g];if(g==='Axlar'){const a=AXEL[n]||[.3,.3,1];k*=a[j]}const t=k>.72?K.ton(1):K.ton(.36+k*.2),w=k>.72?1.25:.45+k*1.1;F[i].set(t.farg.r,t.farg.g,t.farg.b,0);F[i].bas=k<.12?0:w});
+    s.m.el=d.el||.12;s.m.zoom=1;s.vand(d.k*Math.PI/180);ram();if(s.forst!==false){s.v={...s.m};s.forst=false}s.duk.setAttribute('aria-label',`Så gör du ${n}. Vrid med piltangenterna.`);rita();s.lev(!paus);s.begar(4);return true};
+  // Inramning: hela rörelsen, händernas redskap och huvudet ska få plats. Räknas om när rutan ändrar form.
+  const ram=()=>{if(!nu)return;const p=[],lagg=(q,r)=>p.push([q,r]);for(const f of[0,.5,1]){const P=los(f);for(const sp of[1,-1]){for(const[n,r]of[['huvudtopp',.02],['grepp',.10],['armbage',.07],['kna',.08],['hal',nu.hog||.05],['ta',.09],['hoft',.12],['axel',.1]])lagg(fig.led(n,sp),r);if(red.ror.stang&&s.st)lagg(s.st.clone().add(v(sp*(nu.r.some(x=>x.startsWith('stang'))?.78:.5),0,0)),nu.r.some(x=>x.startsWith('stang'))?.2:.1)}if(nu.syns)for(const q of nu.syns)lagg(v(...q),.05);if(nu.lina)lagg(v(0,Math.min(nu.lina[0]+.05,2.25),nu.lina[1]),.05)}
+    const az=s.m.az,e=s.m.el,c=Math.cos(e),fr=v(Math.sin(az)*c,Math.sin(e),Math.cos(az)*c),hx=v(Math.cos(az),0,-Math.sin(az)),up=fr.clone().cross(hx),t=Math.tan(s.camera.fov*Math.PI/360),asp=s.camera.aspect,B=[hx,up,fr].map(a=>{let lo=1e9,hi=-1e9;for(const[q,r]of p){const d=q.dot(a);lo=Math.min(lo,d-r);hi=Math.max(hi,d+r)}return[lo,hi]}),M=hx.multiplyScalar((B[0][0]+B[0][1])/2).addScaledVector(up,(B[1][0]+B[1][1])/2).addScaledVector(fr,(B[2][0]+B[2][1])/2);
+    let av=1.5;const H=v(Math.cos(az),0,-Math.sin(az));for(const[q,r]of p){const d=q.clone().sub(M);av=Math.max(av,(Math.abs(d.dot(H))+r)/(t*asp)+d.dot(fr),(Math.abs(d.dot(up))+r)/t+d.dot(fr))}
+    s.minAsp=0;Object.assign(s.m,{x:M.x,y:M.y,z:M.z,av:av*1.04})};
+  s.vidStorlek=ram;
+  // höftlyftets bänk står på tvären
+  const tvarbank=(r,z)=>{const g=r.grupp.children.at(-1);g.rotation.y=Math.PI/2;g.position.set(.42,0,z);g.traverse(q=>{q.matrixAutoUpdate=true});g.scale.z=1};
+  s.rorelse=dt=>{if(!nu)return false;if(!paus)tid+=dt*takt;rita();return false};
+  s.efter=()=>o.onRita?.();
+  if(!visa(o.id)&&o.id)console.warn('kropp3d: okänd övning',o.id);if(!nu)visa(K.ovningar[0]);
+  await new Promise(r=>{const f=s.efter;s.efter=()=>{s.efter=f;f?.();r()};setTimeout(r,1500)});
+  return{visa,takt:x=>{takt=Math.max(0,Math.min(1.5,+x||0))},paus:p=>{paus=!!p;s.lev(!paus);s.begar(2)},vy:g=>s.vand((+g||0)*Math.PI/180),stang:s.stang,
+    // för test och bilder: ställ in ett läge 0..1 i rörelsen
+    lage:f=>{paus=true;s.lev(false);const o=nu,[a]=o.t;let lo=0,hi=a;for(let i=0;i<30;i++){const m=(lo+hi)/2;fas(o,m)<f?lo=m:hi=m}tid=(lo+hi)/2;s.begar(3)},fel:()=>fig.fel(),fig,scen:s,redskap:()=>red.grupp}}catch(e){s.stang();throw e}};
+})();
+
+}catch(e){console.warn("kropp3d: 50-ovningar.js",e)}
+SPKROPP.filer={"fiber.webp": "fiber-1ff75374ab.webp", "kallor.json": "kallor-63398f4aff.json", "kropp.json": "kropp-ffa710bfb2.json", "kropp_hog.glb": "kropp_hog-glb-36abb3b4fa.json", "kropp_lag.glb": "kropp_lag-glb-3e84ae0c8b.json"};SPKROPP.byte={"fiber.webp": 61870, "kallor.json": 1361, "kropp.json": 2401, "kropp_hog.glb": 7117803, "kropp_lag.glb": 1552447};

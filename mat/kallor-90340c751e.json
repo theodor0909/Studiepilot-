@@ -1,0 +1,637 @@
+{
+ "om": "Källa och licens för allt i den här mappen. Varje modell finns i två storlekar: <id>.glb (hög) och <id>_l.glb (låg).",
+ "modeller": {
+  "agg": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "ananas": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "apelsin": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "apple": {
+   "ursprung": "skannad",
+   "kallor": [
+    {
+     "namn": "3DApple001",
+     "fran": "ambientCG",
+     "url": "https://ambientcg.com/view?id=3DApple001",
+     "licens": "CC0 1.0"
+    }
+   ]
+  },
+  "artor": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "ask": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "avokado": {
+   "ursprung": "skannad och egen",
+   "kallor": [
+    {
+     "namn": "food_avocado_01",
+     "fran": "Poly Haven",
+     "url": "https://polyhaven.com/a/food_avocado_01",
+     "licens": "CC0 1.0"
+    }
+   ]
+  },
+  "bacon": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "bagel": {
+   "ursprung": "skannad",
+   "kallor": [
+    {
+     "namn": "3DBread005",
+     "fran": "ambientCG",
+     "url": "https://ambientcg.com/view?id=3DBread005",
+     "licens": "CC0 1.0"
+    }
+   ]
+  },
+  "baguette": {
+   "ursprung": "skannad",
+   "kallor": [
+    {
+     "namn": "3DBread011",
+     "fran": "ambientCG",
+     "url": "https://ambientcg.com/view?id=3DBread011",
+     "licens": "CC0 1.0"
+    }
+   ]
+  },
+  "balja": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "banan": {
+   "ursprung": "skannad",
+   "kallor": [
+    {
+     "namn": "bananas",
+     "fran": "Poly Haven",
+     "url": "https://polyhaven.com/a/bananas",
+     "licens": "CC0 1.0"
+    }
+   ]
+  },
+  "bar": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "biff": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "blabar": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "blomkal": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "bonor": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "broccoli": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "brod": {
+   "ursprung": "skannad och egen",
+   "kallor": [
+    {
+     "namn": "3DBread003",
+     "fran": "ambientCG",
+     "url": "https://ambientcg.com/view?id=3DBread003",
+     "licens": "CC0 1.0"
+    }
+   ]
+  },
+  "bulgur": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "burk": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "chips": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "choklad": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "citron": {
+   "ursprung": "skannad",
+   "kallor": [
+    {
+     "namn": "3DLemon001",
+     "fran": "ambientCG",
+     "url": "https://ambientcg.com/view?id=3DLemon001",
+     "licens": "CC0 1.0"
+    }
+   ]
+  },
+  "croissant": {
+   "ursprung": "skannad",
+   "kallor": [
+    {
+     "namn": "croissant",
+     "fran": "Poly Haven",
+     "url": "https://polyhaven.com/a/croissant",
+     "licens": "CC0 1.0"
+    }
+   ]
+  },
+  "druvor": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "falukorv": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "fisk": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "fiskpinnar": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "flaska": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "flingor": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "fralla": {
+   "ursprung": "skannad",
+   "kallor": [
+    {
+     "namn": "3DBread007",
+     "fran": "ambientCG",
+     "url": "https://ambientcg.com/view?id=3DBread007",
+     "licens": "CC0 1.0"
+    }
+   ]
+  },
+  "froralla": {
+   "ursprung": "skannad",
+   "kallor": [
+    {
+     "namn": "3DBread001",
+     "fran": "ambientCG",
+     "url": "https://ambientcg.com/view?id=3DBread001",
+     "licens": "CC0 1.0"
+    }
+   ]
+  },
+  "fruktsallad": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "gaffel": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "glas": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "glasburk": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "glass": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "godis": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "granatapple": {
+   "ursprung": "skannad",
+   "kallor": [
+    {
+     "namn": "food_pomegranate_01",
+     "fran": "Poly Haven",
+     "url": "https://polyhaven.com/a/food_pomegranate_01",
+     "licens": "CC0 1.0"
+    }
+   ]
+  },
+  "gryta": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "gurka": {
+   "ursprung": "skannad och egen",
+   "kallor": [
+    {
+     "namn": "3DCucumber001",
+     "fran": "ambientCG",
+     "url": "https://ambientcg.com/view?id=3DCucumber001",
+     "licens": "CC0 1.0"
+    }
+   ]
+  },
+  "hallon": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "hamburgare": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "haricots": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "havregrot": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "jordgubbar": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "kaffe": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "kaka": {
+   "ursprung": "skannad",
+   "kallor": [
+    {
+     "namn": "3DCookie002",
+     "fran": "ambientCG",
+     "url": "https://ambientcg.com/view?id=3DCookie002",
+     "licens": "CC0 1.0"
+    }
+   ]
+  },
+  "kanelbulle": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "kartong": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "kebab": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "kiwi": {
+   "ursprung": "skannad och egen",
+   "kallor": [
+    {
+     "namn": "food_kiwi_01",
+     "fran": "Poly Haven",
+     "url": "https://polyhaven.com/a/food_kiwi_01",
+     "licens": "CC0 1.0"
+    }
+   ]
+  },
+  "klyftpotatis": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "knackebrod": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "kniv": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "korv": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "kottbullar": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "kottfars": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "kottfarssas": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "kyckling": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "lasagne": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "lax": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "lime": {
+   "ursprung": "skannad",
+   "kallor": [
+    {
+     "namn": "food_lime_01",
+     "fran": "Poly Haven",
+     "url": "https://polyhaven.com/a/food_lime_01",
+     "licens": "CC0 1.0"
+    }
+   ]
+  },
+  "linsgryta": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "lok": {
+   "ursprung": "skannad",
+   "kallor": [
+    {
+     "namn": "yellow_onion",
+     "fran": "Poly Haven",
+     "url": "https://polyhaven.com/a/yellow_onion",
+     "licens": "CC0 1.0"
+    }
+   ]
+  },
+  "macka": {
+   "ursprung": "skannad och egen",
+   "kallor": [
+    {
+     "namn": "3DBread003",
+     "fran": "ambientCG",
+     "url": "https://ambientcg.com/view?id=3DBread003",
+     "licens": "CC0 1.0"
+    }
+   ]
+  },
+  "majs": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "majskolv": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "mango": {
+   "ursprung": "skannad",
+   "kallor": [
+    {
+     "namn": "3DMango001",
+     "fran": "ambientCG",
+     "url": "https://ambientcg.com/view?id=3DMango001",
+     "licens": "CC0 1.0"
+    }
+   ]
+  },
+  "melon": {
+   "ursprung": "skannad och egen",
+   "kallor": [
+    {
+     "namn": "3DMelon001",
+     "fran": "ambientCG",
+     "url": "https://ambientcg.com/view?id=3DMelon001",
+     "licens": "CC0 1.0"
+    }
+   ]
+  },
+  "morot": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "muffin": {
+   "ursprung": "skannad",
+   "kallor": [
+    {
+     "namn": "3DCake001",
+     "fran": "ambientCG",
+     "url": "https://ambientcg.com/view?id=3DCake001",
+     "licens": "CC0 1.0"
+    }
+   ]
+  },
+  "natmelon": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "notter": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "omelett": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "ost": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "pannkakor": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "paprika": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "paron": {
+   "ursprung": "skannad",
+   "kallor": [
+    {
+     "namn": "3DPear004",
+     "fran": "ambientCG",
+     "url": "https://ambientcg.com/view?id=3DPear004",
+     "licens": "CC0 1.0"
+    }
+   ]
+  },
+  "pase": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "pasta": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "pizza": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "pizzabit": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "pommes": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "potatis": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "potatismos": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "pytt": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "rakor": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "ris": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "sallad": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "salladskal": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "sas": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "shake": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "skinka": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "smor": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "soppa": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "sotpotatis": {
+   "ursprung": "skannad",
+   "kallor": [
+    {
+     "namn": "sweet_potato",
+     "fran": "Poly Haven",
+     "url": "https://polyhaven.com/a/sweet_potato",
+     "licens": "CC0 1.0"
+    }
+   ]
+  },
+  "spaghetti": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "spenat": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "stektagg": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "sushi": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "svamp": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "taco": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "tallrik": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "tarta": {
+   "ursprung": "skannad och egen",
+   "kallor": [
+    {
+     "namn": "strawberry_chocolate_cake",
+     "fran": "Poly Haven",
+     "url": "https://polyhaven.com/a/strawberry_chocolate_cake",
+     "licens": "CC0 1.0"
+    }
+   ]
+  },
+  "tofu": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "tomat": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "tonfisk": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "tub": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "tunnbrod": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "wrap": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  },
+  "yoghurt": {
+   "ursprung": "egen",
+   "licens": "gjord för projektet i Blender (tools/mat/modeller), inga lånade delar"
+  }
+ },
+ "ovrigt": {
+  "bank_c.webp, bank_nr.webp": {
+   "ursprung": "skannad",
+   "kallor": [
+    {
+     "namn": "black_walnut_veneer_02",
+     "fran": "Poly Haven",
+     "url": "https://polyhaven.com/a/black_walnut_veneer_02",
+     "licens": "CC0 1.0"
+    }
+   ]
+  },
+  "bak.webp": {
+   "ursprung": "egen (tools/mat/bank.py)"
+  },
+  "ark*.webp": {
+   "ursprung": "småbilder av modellerna ovan (tools/mat/foto.js --ark)"
+  }
+ }
+}
