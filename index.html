@@ -1628,6 +1628,98 @@ html.lt #cityMap .hp-f{border:1.5px solid var(--hc);box-shadow:none}
 #v-idag .cols3 .bar{height:6px}
 #reflP h2,#reflP h3{color:var(--ink)}
 
+/* ===== 3D-uppgifter: scenen är alltid mörk (samma rum som Kroppen), resten följer temat ===== */
+#v-labb [hidden]{display:none!important}
+#v-labb h1{outline:0}
+#v-labb h2{margin:26px 0 12px;font-size:24px}
+.lbrut{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.lbrut li{display:flex}
+.lbk{position:relative;width:100%;padding:0;display:flex;flex-direction:column;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:4px;overflow:hidden;color:var(--ink);letter-spacing:0;text-transform:none;white-space:normal;transition:border-color .15s}
+.lbk:hover{border-color:var(--blue)}
+.lbb{display:block;background-color:#05080d;background-size:400% 400%;background-repeat:no-repeat}
+.lbk .lbb{width:100%;aspect-ratio:16/10}
+.lbt{display:grid;gap:3px;padding:12px 14px 14px;font:400 16px/1.4 Barlow,sans-serif;color:var(--mute)}
+.lbt b{font:700 21px/1.15 var(--hud);color:var(--ink);letter-spacing:.01em}
+.lbn{position:absolute;right:8px;top:8px;display:flex;gap:3px}
+.lbn i,.lbniva{display:grid;place-items:center;width:26px;height:26px;border-radius:3px;font:800 16px/1 var(--hud);font-style:normal}
+.lbn i{background:rgba(5,8,13,.78);color:#a9b6c6;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.lbn i.on{background:#ffc233;color:#0b0d12;box-shadow:none}
+
+.lbtop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 10px}
+.lbbak{border:0;background:none;padding:0 10px 0 0;display:inline-flex;align-items:center;gap:4px;color:var(--ink);min-height:44px}
+.lbbak svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}
+.lbscen{position:relative;height:clamp(290px,46dvh,440px);margin:0 calc(-1*max(4vw,16px));background:#04070b;overflow:hidden;touch-action:pan-y;scroll-margin-top:calc(var(--app-n,0px) + 4px)}
+.lbscen>:is(.lb2d,.lb3d){position:absolute;inset:0}
+.lb2d{background-color:#05080d;background-size:400% 400%;opacity:.45;transition:opacity .4s}
+.lbscen.klar .lb2d{opacity:0}
+.lbvis{position:absolute;left:0;right:0;top:0;z-index:3;margin:0;padding:10px 14px 18px;text-align:center;font:700 17px/1.2 var(--hud);color:#fff;text-shadow:0 1px 3px #000;background:linear-gradient(rgba(3,6,10,.78),transparent);pointer-events:none}
+.lbl3{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lbl3 span{position:absolute;left:0;top:0;white-space:nowrap;font:600 14px/1.1 Barlow,sans-serif;color:#fff;background:rgba(5,9,14,.82);padding:3px 7px 4px;border-radius:3px;box-shadow:inset 0 0 0 1px var(--f,#6f8196)}
+.lbl3 [hidden]{display:none}
+.lbreg{display:flex;align-items:center;gap:10px;padding:8px 0 4px}
+.lbik{width:48px;height:48px;min-height:48px;padding:0;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0b0d12)}
+.lbik:disabled{opacity:.4}
+.lbik svg{width:26px;height:26px;fill:currentColor}
+.lbik svg.lin{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#v-labb #lbTid{flex:1;min-width:0;height:44px;min-height:44px;margin:0;padding:0;background:none;border:0;accent-color:var(--blue);touch-action:pan-y}
+.lbkr{min-height:44px;padding:0 14px}
+.lbkr[aria-pressed=true]{border-color:var(--blue);color:var(--blue)}
+.lbtal{display:grid;grid-template-columns:repeat(3,1fr);margin:0;border:1px solid var(--line);border-radius:4px;background:var(--paper)}
+.lbtal:empty{display:none}
+.lbtal div{padding:8px 10px;min-width:0}
+.lbtal div+div{border-left:1px solid var(--line)}
+.lbtal dt{font:500 14px/1.2 Barlow,sans-serif;color:var(--mute)}
+.lbtal dd{margin:2px 0 0;font:700 19px/1.15 var(--hud);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#v-labb .xfb{border-radius:4px;border:1px solid var(--line);padding:12px 14px;margin:10px 0 0}
+#v-labb .xfb.ok{border-color:var(--green);background:color-mix(in srgb,var(--green) 9%,var(--paper))}
+#v-labb .xfb.half{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 8%,var(--paper))}
+#v-labb .xfb.no{border-color:var(--red);background:color-mix(in srgb,var(--red) 8%,var(--paper))}
+.lbut p{margin:0 0 10px;font-size:18px;line-height:1.4}
+.lbkurs{margin:18px 0 2px;font:600 15px/1.3 Barlow,sans-serif;color:var(--mute)}
+#v-labb #lbNamn{margin:0 0 8px;font-size:clamp(30px,7.6vw,42px);line-height:1.02}
+.lbtxt{font-size:18px;line-height:1.55;margin:0 0 16px;max-width:66ch}
+.lbd{padding:16px 0;border-top:1px solid var(--line)}
+.lbf{display:flex;gap:10px;margin:0 0 12px;font-size:18px;line-height:1.45;max-width:66ch}
+.lbniva{flex:none;background:var(--soft);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.lbd.klar .lbniva{background:#ffc233;color:#0b0d12;box-shadow:none}
+.lbsv{display:flex;gap:8px;max-width:460px}
+.lbin{flex:1;min-width:0;display:flex;align-items:center;margin:0;background:var(--paper);border:1px solid var(--line);border-radius:4px;color:var(--mute);font-size:16px;text-transform:none;letter-spacing:0}
+.lbin:focus-within{outline:2px solid var(--blue);outline-offset:1px}
+#v-labb .lbin input{flex:1;min-width:0;width:100%;min-height:50px;border:0;background:none;outline:0;padding:0 12px;font:700 22px/1 var(--hud);color:var(--ink)}
+.lbin span{padding:0 12px 0 4px;white-space:nowrap}
+.lbsv button{min-height:52px;flex:none}
+.lbm p{margin:10px 0 0;font-weight:600;font-size:17px;line-height:1.4}
+.lbm .ok{color:var(--green)}
+.lbm .no{color:var(--red)}
+.lbh>*{max-width:66ch}
+#v-labb :is(.hint,.sol){border:1px solid var(--line);border-radius:4px;padding:10px 14px;margin:10px 0 0;font-size:17px;line-height:1.5;color:var(--ink)}
+#v-labb .hint{border-color:color-mix(in srgb,var(--blue) 40%,var(--line));background:color-mix(in srgb,var(--blue) 7%,var(--paper))}
+#v-labb .sol{border-color:color-mix(in srgb,var(--green) 40%,var(--line));background:color-mix(in srgb,var(--green) 7%,var(--paper));overflow-x:auto}
+.lbhj{margin-top:4px;gap:14px}
+.lbl{border:0;background:none;padding:0;min-height:44px;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.lbres{border-top:1px solid var(--line);padding:4px 0 0}
+.lbres p{font-size:18px;line-height:1.5;max-width:66ch}
+.lbres textarea{width:100%;margin:0 0 10px}
+.lbjf{border:1px solid var(--line);border-radius:4px;padding:14px;margin-top:12px;background:var(--paper)}
+#v-labb .lbjf h3{margin:0 0 6px;font-size:20px}
+.lbck{display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:8px 0;margin:0;font-size:17px;line-height:1.4;color:var(--ink);text-transform:none;letter-spacing:0}
+#v-labb .lbck input{width:22px;height:22px;min-height:0;flex:none;margin:1px 0 0}
+.lbjf summary{min-height:44px;display:flex;align-items:center;color:var(--blue);cursor:pointer}
+.lblank{display:flex;align-items:center;gap:12px;width:100%;max-width:420px;margin-top:14px;padding:0 14px 0 0;min-height:64px;text-align:left;overflow:hidden;background:var(--paper2);letter-spacing:0;text-transform:none;white-space:normal;font:400 16px/1.3 Barlow,sans-serif;color:var(--mute)}
+.lblank .lbb{width:104px;height:65px;flex:none}
+.lblank b{display:block;font:700 18px/1.15 "Saira Condensed",sans-serif;color:var(--ink)}
+@media(min-width:900px){
+ .lbrum{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(380px,1fr);gap:28px;align-items:start}
+ .lbvan{position:sticky;top:calc(var(--app-n,0px) + 12px)}
+ .lbscen{margin:0;height:min(60dvh,620px);border-radius:6px}
+ .lbkurs{margin-top:0}
+}
+@media(max-width:360px){.lbsv button{padding:0 10px}.lbtal dd{font-size:17px}}
+@media(forced-colors:active){.lbn i.on,.lbd.klar .lbniva{outline:2px solid CanvasText}}
+.lbm .errWhy .row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px}
+.lbm .errWhy button{flex:none}
+#v-labb .errWhy p{font:400 15px/1.4 Barlow,sans-serif}
+
 /* ===== Nattpatrull: stadskartan (motorns scen + HUD) ===== */
 #v-karta.on{position:fixed;inset:var(--cm-top,180px) 0 0 0;z-index:1;animation:none;margin:0;padding:0}
 #cityMap{position:absolute;inset:0}
@@ -2374,27 +2466,27 @@ body:has(#gyPill:not([hidden])) .mm{bottom:calc(max(16px,env(safe-area-inset-bot
 @media(max-width:860px){.chrating{justify-content:space-between}.chrating b{font-size:40px}}
 
 /* ===== Nattpatrull skin: Plugga (kurser, öva, A-problem, prog, skriv, kort, lyssna) ===== */
-:is(#v-kurser,#v-ova,#v-aprob,#v-prog,#v-skriv,#v-tempo,#v-mind,#v-kort,#v-lyssna){--tier:var(--blue);--hud:"Saira Condensed",Archivo,sans-serif}
+:is(#v-kurser,#v-ova,#v-labb,#v-aprob,#v-prog,#v-skriv,#v-tempo,#v-mind,#v-kort,#v-lyssna){--tier:var(--blue);--hud:"Saira Condensed",Archivo,sans-serif}
 
 /* --- shared bits --- */
-:is(#v-ova,#v-aprob,#v-prog,#v-skriv,#v-lyssna) .qcard{position:relative;border-radius:4px;border:1px solid var(--line);background-color:var(--paper);
+:is(#v-ova,#v-labb,#v-aprob,#v-prog,#v-skriv,#v-lyssna) .qcard{position:relative;border-radius:4px;border:1px solid var(--line);background-color:var(--paper);
   /* target reticle: amber brackets on all four corners */
   background-image:linear-gradient(var(--blue),var(--blue)),linear-gradient(var(--blue),var(--blue)),linear-gradient(var(--blue),var(--blue)),linear-gradient(var(--blue),var(--blue)),linear-gradient(var(--blue),var(--blue)),linear-gradient(var(--blue),var(--blue)),linear-gradient(var(--blue),var(--blue)),linear-gradient(var(--blue),var(--blue));
   background-repeat:no-repeat;background-size:18px 2px,2px 18px,18px 2px,2px 18px,18px 2px,2px 18px,18px 2px,2px 18px;
   background-position:-1px -1px,-1px -1px,calc(100% + 1px) -1px,calc(100% + 1px) -1px,-1px calc(100% + 1px),-1px calc(100% + 1px),calc(100% + 1px) calc(100% + 1px),calc(100% + 1px) calc(100% + 1px);
   box-shadow:0 18px 40px -24px rgba(0,0,0,.6),0 0 0 1px color-mix(in srgb,var(--blue) 8%,transparent) inset}
-:is(#v-kurser,#v-ova,#v-aprob,#v-prog,#v-skriv,#v-tempo,#v-mind,#v-kort,#v-lyssna) .tag{border-radius:2px;padding:4px 9px;font:700 12px/1.2 var(--hud);letter-spacing:.08em;text-transform:uppercase;background:color-mix(in srgb,var(--blue) 12%,var(--paper));color:var(--blue);border:1px solid color-mix(in srgb,var(--blue) 35%,transparent);white-space:normal}
-:is(#v-ova,#v-aprob,#v-kort,#v-lyssna) .tag.ex{color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--paper));border-color:color-mix(in srgb,var(--red) 40%,transparent)}
-:is(#v-ova,#v-aprob,#v-prog,#v-skriv,#v-tempo,#v-mind,#v-kort,#v-lyssna) .seg{border-radius:3px;background:var(--paper2);border:1px solid var(--line);padding:3px;gap:3px}
-:is(#v-ova,#v-aprob,#v-prog,#v-skriv,#v-tempo,#v-mind,#v-kort,#v-lyssna) .seg button{border-radius:2px;min-height:44px;font:700 14px var(--hud);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+:is(#v-kurser,#v-ova,#v-labb,#v-aprob,#v-prog,#v-skriv,#v-tempo,#v-mind,#v-kort,#v-lyssna) .tag{border-radius:2px;padding:4px 9px;font:700 12px/1.2 var(--hud);letter-spacing:.08em;text-transform:uppercase;background:color-mix(in srgb,var(--blue) 12%,var(--paper));color:var(--blue);border:1px solid color-mix(in srgb,var(--blue) 35%,transparent);white-space:normal}
+:is(#v-ova,#v-labb,#v-aprob,#v-kort,#v-lyssna) .tag.ex{color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--paper));border-color:color-mix(in srgb,var(--red) 40%,transparent)}
+:is(#v-ova,#v-labb,#v-aprob,#v-prog,#v-skriv,#v-tempo,#v-mind,#v-kort,#v-lyssna) .seg{border-radius:3px;background:var(--paper2);border:1px solid var(--line);padding:3px;gap:3px}
+:is(#v-ova,#v-labb,#v-aprob,#v-prog,#v-skriv,#v-tempo,#v-mind,#v-kort,#v-lyssna) .seg button{border-radius:2px;min-height:44px;font:700 14px var(--hud);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 :is(#v-skriv,#v-tempo,#v-mind,#v-lyssna) .seg button.on{background:var(--ink);color:var(--paper);box-shadow:none}
-:is(#v-ova,#v-aprob,#v-prog,#v-skriv,#v-tempo,#v-mind,#v-kort,#v-lyssna) .ai{white-space:pre-wrap;border:1px solid color-mix(in srgb,var(--cyan) 40%,var(--line));border-radius:3px;background:color-mix(in srgb,var(--cyan) 6%,var(--paper));padding:12px 14px}
-:is(#v-ova,#v-aprob,#v-prog,#v-skriv,#v-tempo,#v-mind,#v-kort,#v-lyssna) .ai:empty{display:none}
-:is(#v-ova,#v-aprob,#v-prog,#v-lyssna) :is(.hint,.sol,.abh,.abpol){border-radius:3px}
-:is(#v-ova,#v-aprob) .hint{border:1px solid color-mix(in srgb,var(--blue) 40%,var(--line));background:color-mix(in srgb,var(--blue) 7%,var(--paper));padding:10px 14px}
-:is(#v-ova,#v-aprob) .sol{border:1px solid color-mix(in srgb,var(--green) 40%,var(--line));background:color-mix(in srgb,var(--green) 7%,var(--paper))}
-:is(#v-aprob,#v-prog,#v-skriv,#v-tempo,#v-mind,#v-kort,#v-lyssna) .panel h3{font-size:15px;letter-spacing:.08em;color:var(--mute)}
-:is(#v-aprob,#v-skriv,#v-tempo,#v-mind,#v-lyssna) textarea{border-radius:3px;line-height:1.6;font-size:16px}
+:is(#v-ova,#v-labb,#v-aprob,#v-prog,#v-skriv,#v-tempo,#v-mind,#v-kort,#v-lyssna) .ai{white-space:pre-wrap;border:1px solid color-mix(in srgb,var(--cyan) 40%,var(--line));border-radius:3px;background:color-mix(in srgb,var(--cyan) 6%,var(--paper));padding:12px 14px}
+:is(#v-ova,#v-labb,#v-aprob,#v-prog,#v-skriv,#v-tempo,#v-mind,#v-kort,#v-lyssna) .ai:empty{display:none}
+:is(#v-ova,#v-labb,#v-aprob,#v-prog,#v-lyssna) :is(.hint,.sol,.abh,.abpol){border-radius:3px}
+:is(#v-ova,#v-labb,#v-aprob) .hint{border:1px solid color-mix(in srgb,var(--blue) 40%,var(--line));background:color-mix(in srgb,var(--blue) 7%,var(--paper));padding:10px 14px}
+:is(#v-ova,#v-labb,#v-aprob) .sol{border:1px solid color-mix(in srgb,var(--green) 40%,var(--line));background:color-mix(in srgb,var(--green) 7%,var(--paper))}
+:is(#v-labb,#v-aprob,#v-prog,#v-skriv,#v-tempo,#v-mind,#v-kort,#v-lyssna) .panel h3{font-size:15px;letter-spacing:.08em;color:var(--mute)}
+:is(#v-labb,#v-aprob,#v-skriv,#v-tempo,#v-mind,#v-lyssna) textarea{border-radius:3px;line-height:1.6;font-size:16px}
 
 /* mission list (topics, decks, episodes, programming tasks) */
 :is(#v-ova #topics,#progList,#deckList,#lsLib,#lsBuilt) .topic{position:relative;border-radius:3px;padding:10px 12px;font:600 16px/1.3 Barlow,sans-serif;text-transform:none;letter-spacing:0;border:1px solid transparent;transition:background .15s,border-color .15s}
@@ -2748,6 +2840,7 @@ body:has(#gyPill:not([hidden])) .mm{bottom:calc(max(16px,env(safe-area-inset-bot
         <div class="row" style="margin-top:14px">
           <button id="hintBtn">Ledtråd</button><button id="fmBtn" aria-expanded="false" aria-controls="fmBox">Formler</button><button id="solBtn">Visa lösning</button><button id="nextBtn" class="pri">Nästa uppgift</button><button id="aiQBtn">Ny fråga från AI</button>
         </div>
+        <div id="q3d"></div>
         <div class="fm" id="fmBox" hidden><input id="fmQ" type="search" aria-label="Sök formel" placeholder="Sök formel, t.ex. kraft eller derivata" autocomplete="off"><div id="fmList"></div></div>
         <details style="margin-top:16px"><summary style="cursor:pointer;font-weight:600;padding:11px 0">Låt AI granska din uträkning</summary>
           <textarea id="work" aria-label="Din uträkning" rows="4" style="margin-top:8px" placeholder="Skriv hur du tänkte, steg för steg. Till exempel: f'(x) = 6x^2 - 4, så f'(2) = ..."></textarea>
@@ -3145,6 +3238,28 @@ body:has(#gyPill:not([hidden])) .mm{bottom:calc(max(16px,env(safe-area-inset-bot
   <dialog id="matD" class="matd" aria-labelledby="matDH"><div class="matdh"><button type="button" class="matik" data-a="bak" id="matDB" aria-label="Tillbaka"></button><h2 id="matDH" tabindex="-1"></h2><button type="button" class="matik" data-a="stang" id="matDX" aria-label="Stäng"></button></div><div id="matDI" class="matdi"></div><div id="matDF" class="matdf"></div></dialog>
 </section>
 
+<section class="view" id="v-labb">
+  <div id="lbLista">
+    <div class="top"><div><h1>3D-uppgifter</h1><p>Räkna, skriv ditt svar och se vad som händer i 3D. Varje uppgift går från E till A.</p></div></div>
+    <div id="lbKort"></div>
+  </div>
+  <div id="lbUppg" hidden>
+    <div class="lbtop"><button type="button" class="lbbak" data-a="lista"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Alla 3D-uppgifter</button><button type="button" data-a="nya">Nya tal</button></div>
+    <div class="lbrum">
+      <div class="lbvan">
+        <div class="lbscen" id="lbScen"><div class="lb2d" id="lb2d" aria-hidden="true"></div><div class="lb3d" id="lb3d"></div><p class="lbvis" id="lbVis"></p></div>
+        <div class="lbreg"><button type="button" class="lbik" data-a="spela" id="lbSpela" aria-label="Spela upp" disabled></button><input type="range" id="lbTid" min="0" max="1000" value="0" aria-label="Spola i scenen" disabled><button type="button" class="lbkr" data-a="kraft" id="lbKraft" aria-pressed="true" hidden>Krafter</button></div>
+        <dl class="lbtal" id="lbTal"></dl>
+        <div id="lbUt" class="lbut" role="status" aria-live="polite"></div>
+      </div>
+      <div class="lbhog">
+        <p class="lbkurs" id="lbKurs"></p><h1 id="lbNamn" tabindex="-1"></h1><p class="lbtxt" id="lbTxt"></p>
+        <div id="lbDel"></div><div id="lbRes"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="view" id="v-plan">
   <div class="top"><div><h1>Planering</h1><p>Lägg in prov och inlämningar. Nedräkningen syns också på Idag.</p></div></div>
   <div class="cols">
@@ -3449,7 +3564,7 @@ const SIKTE='<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="
 const KEY='studieplugg.v1';
 let S;
 if('serviceWorker' in navigator&&location.protocol==='https:'&&/github\.io$/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
-const fresh=()=>({v:1,t:0,goal:40,log:{},topics:{},cards:{},custom:[],events:[],essays:[],code:{},timer:null,seeded:false,pods:[],pnotes:{},kladd:{},noai:false,voices:{L:'rounded',E:'airy'},locV:'',engine:'claude',podLang:'en',focusMode:false,reward:{on:false,rule:'min10'},errs:[],examPlans:{},examRes:[],exam:null,merit:{or:'TETEP',g:{},ms:0,spc:false},typ:{goal:30,hist:[],rem:null,cache:{},last:{mode:'ord',secs:30,lang:'sv'},st:{c:{},p:{},m:{},o:{}}},vnot:{l:[],del:[]},maps:{l:[],del:[],cur:''},gymNu:null,mat:{l:[],del:[],dag:{},egna:{l:[],del:[]},fav:[],mal:{}}});
+const fresh=()=>({v:1,t:0,goal:40,log:{},topics:{},cards:{},custom:[],events:[],essays:[],code:{},timer:null,seeded:false,pods:[],pnotes:{},kladd:{},noai:false,voices:{L:'rounded',E:'airy'},locV:'',engine:'claude',podLang:'en',focusMode:false,reward:{on:false,rule:'min10'},errs:[],examPlans:{},examRes:[],exam:null,merit:{or:'TETEP',g:{},ms:0,spc:false},typ:{goal:30,hist:[],rem:null,cache:{},last:{mode:'ord',secs:30,lang:'sv'},st:{c:{},p:{},m:{},o:{}}},vnot:{l:[],del:[]},maps:{l:[],del:[],cur:''},gymNu:null,mat:{l:[],del:[],dag:{},egna:{l:[],del:[]},fav:[],mal:{}},l3:{k:{}}});
 let sparat={};try{sparat=JSON.parse(localStorage.getItem(KEY)||'{}')||{};S=Object.assign(fresh(),sparat)}catch(e){S=fresh()}
 S.seeded=true;
 // Exempelproven som tidigare lades in vid första start tas bort (bara om titeln är oförändrad).
@@ -3482,6 +3597,7 @@ function mergeKey(k,lv,lt,r){const newer=(r.t||0)>(lt||0),base=JSON.parse(JSON.s
     if(k==='gym'&&Array.isArray(other.w)&&Array.isArray(base?.w)){lista(base,other,'w');const eg=new Set((base.egna||[]).map(x=>x?.n));if(other.egna||base.egna)base.egna=[...(base.egna||[]),...(other.egna||[]).filter(x=>x&&!eg.has(x.n))];for(const f in other)if(!(f in base))base[f]=other[f]}
     if(k==='maps'||k==='vnot')lista(base,other);
     // mat: rader och egna livsmedel per id, dagssummor (äldre dagar) tas från den sida som räknat flest rader
+    if(k==='l3'){const a=base.k||(base.k={});for(const[i,o]of Object.entries(other.k||{}))a[i]=a[i]&&o?{n:Math.max(a[i].n||0,o.n||0),r:a[i].r||o.r?1:0,g:Math.max(a[i].g||0,o.g||0),t:Math.max(a[i].t||0,o.t||0)}:a[i]||o}
     if(k==='mat'){lista(base,other);lista(base.egna||(base.egna={l:[],del:[]}),other.egna||{});base.dag=base.dag||{};for(const[d,o]of Object.entries(other.dag||{}))if(!(base.dag[d]?.n>=o.n))base.dag[d]=o;
       // senast ändrade inställningar vinner, annars kommer "dölj siffror" och borttagna favoriter tillbaka
       if((other.mal?.t||0)>(base.mal?.t||0)){base.mal=other.mal;base.fav=other.fav||[]}}
@@ -3538,9 +3654,9 @@ async function ai(prompt,{json=false,out=null,tier='default',images=null,prog=nu
 const aiErr=e=>e&&e.code==='off'?'Sparläget är på, så AI är avstängt. Stäng av det under Planering.':!window.claude?.use?'AI finns bara när appen är öppen i Claude-appen. Allt annat fungerar här också.':e&&e.code==='rate_limited'?'AI:n är upptagen just nu. Vänta en stund och försök igen.':e&&e.code==='not_granted'?'AI-funktionen är inte tillgänglig här. Öppna sidan i Claude och godkänn att den får fråga Claude.':'Något gick fel med AI-anropet ('+(e&&e.code||'okänd kod')+'): '+(e&&e.message||'okänt fel');
 
 /* ---------- routing ---------- */
-const VIEWS=['karta','idag','gym','mat','kurser','aprob','matte','fysik','teknik','prog','skriv','tempo','mind','lyssna','kort','schema','kal','plan','pussel','profil','prov'];
+const VIEWS=['karta','idag','gym','mat','kurser','labb','aprob','matte','fysik','teknik','prog','skriv','tempo','mind','lyssna','kort','schema','kal','plan','pussel','profil','prov'];
 // Huvudflikar; Plugga, Planera och Kropp har underflikar. Huvudfliken minns senaste underfliken.
-const NAVG=[['karta',[]],['idag',[]],['plugga',[['kurser','Kurser'],['aprob','A-problem'],['prog','Programmering'],['skriv','Skriva'],['tempo','Skrivtempo'],['mind','Tankekarta'],['lyssna','Lyssna'],['kort','Repetera']]],['planera',[['schema','Schema'],['kal','Kalender'],['plan','Planering'],['prov','Prov']]],['pussel',[]],['gym',[['gym','Gym'],['mat','Mat']]],['profil',[]]],NAVL={plugga:'kurser',planera:'schema',gym:'gym'};
+const NAVG=[['karta',[]],['idag',[]],['plugga',[['kurser','Kurser'],['labb','3D-uppgifter'],['aprob','A-problem'],['prog','Programmering'],['skriv','Skriva'],['tempo','Skrivtempo'],['mind','Tankekarta'],['lyssna','Lyssna'],['kort','Repetera']]],['planera',[['schema','Schema'],['kal','Kalender'],['plan','Planering'],['prov','Prov']]],['pussel',[]],['gym',[['gym','Gym'],['mat','Mat']]],['profil',[]]],NAVL={plugga:'kurser',planera:'schema',gym:'gym'};
 // Pluggläge döljer Karta, Pussel och Kropp; tom adress och dolda vyer leder då till Idag.
 const PLUGG_HIDE=['karta','pussel','gym','mat'];
 function route(){let h=location.hash.slice(1);if(S.exam&&h!=='prov'){h='prov';history.replaceState(null,'','#prov')}// under provet finns bara provvyn
@@ -3551,7 +3667,7 @@ function route(){let h=location.hash.slice(1);if(S.exam&&h!=='prov'){h='prov';hi
   const sn=$('#subnav');sn.hidden=!g[1].length;sn.innerHTML=g[1].map(([k,n])=>`<a href="#${k}"${k===sub?' class="on" aria-current="page"':''}>${n}</a>`).join('');
   $$('.view').forEach(v=>v.classList.remove('on'));
   const id=kc||['matte','fysik','teknik'].includes(h)?'ova':h;$('#v-'+id).classList.add('on');
-  if(kc)openCourse(kc.id);else if(id==='ova')openSubj(h);else if(h==='kurser')renderKurser();else if(h==='idag'){renderIdag();reflRender()}else if(h==='plan')renderPlan();else if(h==='kort')renderKort();else if(h==='skriv')renderSkriv();else if(h==='tempo')renderTempo();else if(h==='mind')renderMind();else if(h==='prog')renderProg();else if(h==='lyssna')renderLyssna();else if(h==='aprob')renderAprob();else if(h==='kal')renderKal();else if(h==='schema')renderSchema();else if(h==='pussel')renderPussel();else if(h==='profil')renderProfil();else if(h==='gym')gyRender();else if(h==='mat')matRender();else if(h==='prov')renderProv();dispatchEvent(new CustomEvent('sp:route',{detail:h}))}
+  if(kc)openCourse(kc.id);else if(id==='ova')openSubj(h);else if(h==='kurser')renderKurser();else if(h==='idag'){renderIdag();reflRender()}else if(h==='plan')renderPlan();else if(h==='kort')renderKort();else if(h==='skriv')renderSkriv();else if(h==='tempo')renderTempo();else if(h==='mind')renderMind();else if(h==='prog')renderProg();else if(h==='lyssna')renderLyssna();else if(h==='aprob')renderAprob();else if(h==='kal')renderKal();else if(h==='schema')renderSchema();else if(h==='pussel')renderPussel();else if(h==='profil')renderProfil();else if(h==='gym')gyRender();else if(h==='mat')matRender();else if(h==='labb')lbRender();else if(h==='prov')renderProv();dispatchEvent(new CustomEvent('sp:route',{detail:h}))}
 addEventListener('hashchange',route);
 function pluggUI(){const on=!!S.focusMode;$('#pluggB').setAttribute('aria-pressed',String(on));document.documentElement.classList.toggle('plugg',on)}
 $('#pluggB').onclick=()=>{S.focusMode=!S.focusMode;save();pluggUI();route()};pluggUI();
@@ -3911,9 +4027,9 @@ $('#rwOn').onchange=$('#rwRule').onchange=()=>{S.reward={on:$('#rwOn').checked,r
 $('#prLog').onclick=()=>{const b=prB(),d=$('#prLogD').value||today();if(!b.kg){$('#prLogMsg').textContent='Skriv in din vikt i fältet Vikt först.';$('#pb-kg')?.focus();return}b.hist[d]=b.kg;save();$('#prLogMsg').textContent=`Sparat: ${nf(b.kg)} kg (${d}).`;prChart()};
 
 /* ---------- 3D-delar som laddas först när de behövs (docs/KROPP.md). build.py fyller i filnamnen. ---------- */
-const TRE={"kropp": {"js": "kropp3d-5b36aa0397.js", "byte": {"three": 939585, "js": 88108}}, "mat": {"js": "mat3d-de4469072b.js", "byte": {"three": 939585, "js": 82578}}, "livs": {"kallor.json": "kallor-879b3bbda4.json", "off-00.json": "off-00-bb2abd1d25.json", "off-01.json": "off-01-28550cdf35.json", "off-02.json": "off-02-85fbeaabec.json", "off-03.json": "off-03-3cd336ffea.json", "off-04.json": "off-04-7e9ea0262e.json", "off-05.json": "off-05-2f573b6418.json", "off-06.json": "off-06-76d497f4e2.json", "off-07.json": "off-07-00e3dce626.json", "off-08.json": "off-08-7661dc48d9.json", "off-09.json": "off-09-96efab38ca.json", "off-10.json": "off-10-ce9ab263eb.json", "off-11.json": "off-11-2022f4a41e.json", "off-12.json": "off-12-db23281b81.json", "off-13.json": "off-13-11a3db81aa.json", "off-14.json": "off-14-66a9523639.json", "off-15.json": "off-15-e19123a800.json", "off-16.json": "off-16-1bf874146d.json", "off-17.json": "off-17-2171ba0c0d.json", "off-18.json": "off-18-8811082644.json", "off-19.json": "off-19-6eef564b1b.json", "off-20.json": "off-20-ff2f65f0db.json", "off-21.json": "off-21-bd59c34f83.json", "off-22.json": "off-22-306ffc8f08.json", "off-23.json": "off-23-e52176c8e9.json", "off-24.json": "off-24-966d383f9b.json", "off-25.json": "off-25-a1adc31f40.json", "off-26.json": "off-26-8129fe9384.json", "off-27.json": "off-27-61168cd496.json", "off-28.json": "off-28-f6eb3a9e11.json", "off-29.json": "off-29-0882bacbc7.json", "off-30.json": "off-30-ee7195a430.json", "off-31.json": "off-31-ce4642df80.json", "off-32.json": "off-32-f9276eff18.json", "off-33.json": "off-33-36131df07f.json", "off-34.json": "off-34-5bcbeb2062.json", "off-35.json": "off-35-2cb76cb438.json", "off-36.json": "off-36-50add2d4a0.json", "off-37.json": "off-37-17ed48e280.json", "off-38.json": "off-38-f7fe0e075e.json", "off-39.json": "off-39-f00c3107db.json", "off-40.json": "off-40-abe6781528.json", "off-41.json": "off-41-b34f87ff30.json", "off-42.json": "off-42-17944e756e.json", "off-43.json": "off-43-d7b49fb2a7.json", "off-44.json": "off-44-87ceb984bb.json", "off-45.json": "off-45-26544fbf6a.json", "off-46.json": "off-46-7811f5a30b.json", "off-47.json": "off-47-6cee70b620.json", "off-48.json": "off-48-013c0f1176.json", "off-49.json": "off-49-0c0104285c.json", "off-50.json": "off-50-e6c538dafa.json", "off-51.json": "off-51-5e8ed58c0a.json", "off-52.json": "off-52-4262650be5.json", "off-53.json": "off-53-4b4bf10ab1.json", "off-54.json": "off-54-9805273e93.json", "off-55.json": "off-55-8322c81a7a.json", "off-56.json": "off-56-dd491ee1dc.json", "off-57.json": "off-57-4db1b23416.json", "off-58.json": "off-58-4450f94fbf.json", "off-59.json": "off-59-fb4bab4662.json", "off-60.json": "off-60-f9a0bf1a63.json", "off-61.json": "off-61-dd209a1bb9.json", "off-62.json": "off-62-456a7a1f75.json", "off-63.json": "off-63-cbfca18002.json", "off-namn.json": "off-namn-ff4498d6f4.json", "portioner.json": "portioner-4b79fcdaa2.json", "slv.json": "slv-8632634dc7.json", "zxing.js": "zxing-739684e946.js", "zxing_reader.wasm": "zxing_reader-98354cd653.wasm"}},skrP={};
+const TRE={"kropp": {"js": "kropp3d-780a616720.js", "byte": {"three": 939585, "js": 88128}}, "mat": {"js": "mat3d-de4469072b.js", "byte": {"three": 939585, "js": 82578}}, "livs": {"kallor.json": "kallor-879b3bbda4.json", "off-00.json": "off-00-bb2abd1d25.json", "off-01.json": "off-01-28550cdf35.json", "off-02.json": "off-02-85fbeaabec.json", "off-03.json": "off-03-3cd336ffea.json", "off-04.json": "off-04-7e9ea0262e.json", "off-05.json": "off-05-2f573b6418.json", "off-06.json": "off-06-76d497f4e2.json", "off-07.json": "off-07-00e3dce626.json", "off-08.json": "off-08-7661dc48d9.json", "off-09.json": "off-09-96efab38ca.json", "off-10.json": "off-10-ce9ab263eb.json", "off-11.json": "off-11-2022f4a41e.json", "off-12.json": "off-12-db23281b81.json", "off-13.json": "off-13-11a3db81aa.json", "off-14.json": "off-14-66a9523639.json", "off-15.json": "off-15-e19123a800.json", "off-16.json": "off-16-1bf874146d.json", "off-17.json": "off-17-2171ba0c0d.json", "off-18.json": "off-18-8811082644.json", "off-19.json": "off-19-6eef564b1b.json", "off-20.json": "off-20-ff2f65f0db.json", "off-21.json": "off-21-bd59c34f83.json", "off-22.json": "off-22-306ffc8f08.json", "off-23.json": "off-23-e52176c8e9.json", "off-24.json": "off-24-966d383f9b.json", "off-25.json": "off-25-a1adc31f40.json", "off-26.json": "off-26-8129fe9384.json", "off-27.json": "off-27-61168cd496.json", "off-28.json": "off-28-f6eb3a9e11.json", "off-29.json": "off-29-0882bacbc7.json", "off-30.json": "off-30-ee7195a430.json", "off-31.json": "off-31-ce4642df80.json", "off-32.json": "off-32-f9276eff18.json", "off-33.json": "off-33-36131df07f.json", "off-34.json": "off-34-5bcbeb2062.json", "off-35.json": "off-35-2cb76cb438.json", "off-36.json": "off-36-50add2d4a0.json", "off-37.json": "off-37-17ed48e280.json", "off-38.json": "off-38-f7fe0e075e.json", "off-39.json": "off-39-f00c3107db.json", "off-40.json": "off-40-abe6781528.json", "off-41.json": "off-41-b34f87ff30.json", "off-42.json": "off-42-17944e756e.json", "off-43.json": "off-43-d7b49fb2a7.json", "off-44.json": "off-44-87ceb984bb.json", "off-45.json": "off-45-26544fbf6a.json", "off-46.json": "off-46-7811f5a30b.json", "off-47.json": "off-47-6cee70b620.json", "off-48.json": "off-48-013c0f1176.json", "off-49.json": "off-49-0c0104285c.json", "off-50.json": "off-50-e6c538dafa.json", "off-51.json": "off-51-5e8ed58c0a.json", "off-52.json": "off-52-4262650be5.json", "off-53.json": "off-53-4b4bf10ab1.json", "off-54.json": "off-54-9805273e93.json", "off-55.json": "off-55-8322c81a7a.json", "off-56.json": "off-56-dd491ee1dc.json", "off-57.json": "off-57-4db1b23416.json", "off-58.json": "off-58-4450f94fbf.json", "off-59.json": "off-59-fb4bab4662.json", "off-60.json": "off-60-f9a0bf1a63.json", "off-61.json": "off-61-dd209a1bb9.json", "off-62.json": "off-62-456a7a1f75.json", "off-63.json": "off-63-cbfca18002.json", "off-namn.json": "off-namn-ff4498d6f4.json", "portioner.json": "portioner-4b79fcdaa2.json", "slv.json": "slv-8632634dc7.json", "zxing.js": "zxing-739684e946.js", "zxing_reader.wasm": "zxing_reader-98354cd653.wasm"}, "lab": {"js": "lab3d-bd4f72b932.js", "byte": {"three": 939585, "js": 57231}}, "labb": {"kort.webp": "kort-be4631a87d.webp"}},skrP={};
 const hamtaSkript=u=>skrP[u]||(skrP[u]=new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>{delete skrP[u];s.remove();no(Error(u))};document.head.append(s)}));
-const tre3d=async n=>{const G={kropp:'SPKROPP',mat:'SPMAT'}[n];if(!window.SP3)await hamtaSkript('three-186-stad.js');if(!window[G])await hamtaSkript(TRE[n].js);return window[G]};
+const tre3d=async n=>{const G={kropp:'SPKROPP',mat:'SPMAT',lab:'SPLAB'}[n];if(!window.SP3)await hamtaSkript('three-186-stad.js');if(!window[G])await hamtaSkript(TRE[n].js);return window[G]};
 const treNiva=()=>matchMedia('(pointer:coarse)').matches||Math.min(screen.width,screen.height)<700||(navigator.deviceMemory||8)<4?'lag':'hog';
 const livsFil=n=>'livs/'+TRE.livs[n];
 /* ---------- Gym: träningslogg, pass i helskärm, kroppen, statistik, övningar. Regler och källor: docs/KROPP.md, docs/fakta-kropp.md ----------
@@ -5057,6 +5173,267 @@ addEventListener('sp:route',e=>{if(e.detail!=='mat')matLamna()});addEventListene
 document.addEventListener('visibilitychange',()=>{if(document.hidden){matKortSkriv();if(matCam){matKamAv();matSkM('Kameran stängdes av när du lämnade appen. Tryck för att starta igen.')}}else if(location.hash==='#mat'&&matDatV!==today())matRender()});
 // Efter Claudes omladdning kan adressen vara tom: gå tillbaka till skannern om den nyss startades.
 try{if(!location.hash&&Date.now()-(+sessionStorage.getItem('mat.skanna')||0)<6e4)history.replaceState(null,'','#mat')}catch(e){}
+/* ===== 3D-uppgifter: data. Varje uppgift slumpar egna tal (ny), beskriver situationen (txt) och har tre deluppgifter (del) på E-, C- och A-nivå plus ett resonemang (res).
+   Svaret på c) styr 3D-scenen med samma id i src/lab3d (enhet som i u). ex = exempelvärdet scenen visar innan eleven svarat; det får aldrig vara facit. ut = vad som hände i scenen.
+   Deluppgift: [fråga, svar, enhet, ledtrådar, lösning, tolerans i procent (förval 1,5)] ===== */
+const lbRad=v=>v*Math.PI/180,lbGr=v=>v*180/Math.PI,lbN=(v,d=1)=>T(rd(v,d)),lbF=(v,d=1)=>F(rd(v,d));
+const LB=[
+{id:'broms',kurs:'fy1b',omr:'kraft',namn:'Nödbroms i nedförsbacke',kort:'Se tyngdkraft, normalkraft och friktion medan bilen bromsar.',
+ ny:()=>({m:R(12,19)*100,al:R(4,10),mu:pick([.6,.65,.7,.75,.8]),d:R(25,50)}),
+ txt:p=>TX`En bil med massan ${T(p.m)} kg kör nedför en backe som lutar \(${p.al}^\circ\). Ett träd har fallit över vägen. När bromsarna tar är det ${p.d} m kvar till trädet. Hjulen är på gränsen till att glida och friktionstalet är \(\mu=${F(p.mu)}\). Räkna med \(g=9{,}82\) m/s² och bortse från luftmotståndet.`,
+ lab:{N:'Normalkraft',f:'Friktion',g:'Tyngdkraft'},
+ del:p=>{const c=Math.cos(lbRad(p.al)),s=Math.sin(lbRad(p.al)),N=p.m*g*c,a=g*(p.mu*c-s),v=Math.sqrt(2*a*p.d);return[
+  ['Hur stor är normalkraften på bilen? Svara i kilonewton.',N/1e3,'kN',['Dela upp tyngdkraften i en del längs backen och en del vinkelrätt mot den.','Normalkraften är lika stor som den del av tyngdkraften som är vinkelrät mot backen.'],TX`\(F_N=mg\cos\alpha=${p.m}\cdot9{,}82\cdot\cos${p.al}^\circ\approx${lbF(N/1e3,2)}\) kN`],
+  ['Hur stor är bilens retardation när den bromsar?',a,'m/s²',['Friktionen bromsar, men tyngdkraftens del längs backen drar bilen nedåt.',TX`Kraftresultanten längs backen är \(\mu F_N-mg\sin\alpha\).`],TX`\(ma=\mu mg\cos\alpha-mg\sin\alpha\), så \(a=g(\mu\cos\alpha-\sin\alpha)=9{,}82(${F(p.mu)}\cdot\cos${p.al}^\circ-\sin${p.al}^\circ)\approx${lbF(a,2)}\) m/s²`],
+  ['Vilken är den högsta fart bilen kan ha när bromsarna tar, om den precis ska hinna stanna före trädet? Svara i km/h.',v*3.6,'km/h',['Bilen stannar, så sluthastigheten är 0. Vilket samband innehåller fart, acceleration och sträcka men inte tid?',TX`\(0-v^2=-2ad\). Glöm inte att göra om från m/s till km/h.`],TX`\(v=\sqrt{2ad}=\sqrt{2\cdot${lbF(a,2)}\cdot${p.d}}\approx${lbF(v,1)}\) m/s, alltså ungefär ${lbN(v*3.6,0)} km/h.`]]},
+ ex:p=>30,
+ ut:(p,x)=>{const a=g*(p.mu*Math.cos(lbRad(p.al))-Math.sin(lbRad(p.al))),v=x/3.6,s=v*v/2/a;return s<=p.d+1e-6?`I ${lbN(x)} km/h stannar bilen efter ${lbN(s)} m, ${lbN(Math.max(0,p.d-s))} m före trädet.`:`I ${lbN(x)} km/h räcker inte sträckan. Bilen kör in i trädet i ungefär ${lbN(Math.sqrt(v*v-2*a*p.d)*3.6,0)} km/h.`},
+ res:{q:'Föraren lastar 400 kg i bagaget och kör samma backe i samma fart. Påverkas bromssträckan enligt modellen? Motivera med formler och beskriv när modellen inte stämmer med verkligheten.',krav:['Visar med formel att massan förkortas bort','Förklarar varför: både friktionen och tyngdkraften växer med massan','Ger minst en begränsning, t.ex. att bromsarna orkar mindre än friktionen tillåter, blöt väg eller reaktionstid','Drar en tydlig slutsats'],ref:'Nej, enligt modellen är a = g(μcosα − sinα), utan massa, eftersom både friktion och tyngdkraftens komposant är proportionella mot m. I verkligheten kan bromsarna bli för varma eller för svaga, däckens friktionstal ändras med last och underlag och reaktionssträckan tillkommer.'}},
+
+{id:'krock',kurs:'fy1b',omr:'rmangd',namn:'Krockutredningen',kort:'Räkna baklänges från bromsspåren till farten före krocken.',
+ ny:()=>({m1:R(11,18)*100,m2:R(10,16)*100,mu:pick([.6,.65,.7,.75]),s:R(6,13)}),
+ txt:p=>TX`En bil på ${T(p.m1)} kg kör rakt in i en parkerad bil på ${T(p.m2)} kg. Bilarna fastnar i varandra och glider tillsammans tills de stannar. Polisen mäter glidspåren till ${p.s} m. Friktionstalet mellan däck och väg är \(\mu=${F(p.mu)}\) och vägen är plan. Räkna med \(g=9{,}82\) m/s².`,
+ del:p=>{const M=p.m1+p.m2,Ff=p.mu*M*g,u=Math.sqrt(2*p.mu*g*p.s),v=M*u/p.m1;return[
+  ['Hur stor friktionskraft verkar på de två bilarna när de glider ihop? Svara i kilonewton.',Ff/1e3,'kN',['Vägen är plan. Hur stor är då normalkraften på båda bilarna tillsammans?',TX`\(F_f=\mu F_N\)`],TX`\(F_f=\mu(m_1+m_2)g=${F(p.mu)}\cdot${M}\cdot9{,}82\approx${lbF(Ff/1e3,2)}\) kN`],
+  ['Vilken fart har bilarna precis efter krocken? Svara i m/s.',u,'m/s',['All rörelseenergi efter krocken går åt till friktionens arbete längs spåren.',TX`\(\frac{Mu^2}{2}=\mu Mgs\)`],TX`\(u=\sqrt{2\mu gs}=\sqrt{2\cdot${F(p.mu)}\cdot9{,}82\cdot${p.s}}\approx${lbF(u,2)}\) m/s`],
+  ['Hur fort körde den första bilen före krocken? Svara i km/h.',v*3.6,'km/h',['Rörelseenergin bevaras inte när bilarna deformeras. Vad bevaras?',TX`\(m_1v=(m_1+m_2)u\)`],TX`\(v=\frac{(m_1+m_2)u}{m_1}=\frac{${M}\cdot${lbF(u,2)}}{${p.m1}}\approx${lbF(v,1)}\) m/s, alltså ungefär ${lbN(v*3.6,0)} km/h.`]]},
+ ex:p=>30,
+ ut:(p,x)=>{const u=x/3.6*p.m1/(p.m1+p.m2),s=u*u/2/p.mu/g;return`I ${lbN(x)} km/h glider bilarna ${lbN(s)} m efter krocken. Polisen mätte ${p.s} m.`},
+ res:{q:'Föraren säger: "Jag körde 50." Hur säker är din beräkning? Diskutera vilka antaganden som påverkar resultatet mest, åt vilket håll de drar, och vart rörelseenergin tog vägen.',krav:['Jämför sitt värde med förarens uppgift','Nämner minst två antaganden, t.ex. friktionstalet, att bilarna fastnar i varandra eller att föraren inte bromsade före','Säger åt vilket håll ett fel i antagandet ändrar farten','Förklarar att rörelseenergi blir deformation, värme och ljud medan rörelsemängden bevaras'],ref:'Farten beror på roten ur friktionstalet: 10 % högre μ ger ungefär 5 % högre fart. Bromsade föraren före krocken var ursprungsfarten högre. En stor del av rörelseenergin, andelen m2/(m1+m2), blir deformation, värme och ljud, men rörelsemängden bevaras eftersom de yttre krafterna är små under den korta krocken.'}},
+
+{id:'kurva',kurs:'fysikniva2',omr:'fysikniva2-1',namn:'Doserad kurva på blankis',kort:'Luta vägen så att bilen klarar kurvan helt utan friktion.',
+ ny:()=>{for(;;){const v=pick([50,60,70,80,90]),r=R(8,28)*5,k=(v/3.6)**2/r/g;if(k>.17&&k<.55)return{v,r}}},
+ txt:p=>TX`En kurva har radien ${p.r} m och bilarna ska kunna köra ${p.v} km/h genom den. Räkna med \(g=9{,}82\) m/s².`,
+ del:p=>{const v=p.v/3.6,a=v*v/p.r,mu=a/g,th=lbGr(Math.atan(mu));return[
+  ['Hur stor är bilens centripetalacceleration i kurvan?',a,'m/s²',['Gör om farten till m/s först.',TX`\(a_c=\frac{v^2}{r}\)`],TX`\(a_c=\frac{v^2}{r}=\frac{${lbF(v,2)}^2}{${p.r}}\approx${lbF(a,2)}\) m/s²`],
+  ['Anta att vägen är helt plan. Vilket friktionstal behövs minst för att bilen inte ska glida ut?',mu,'',['Vilken kraft håller kvar bilen i kurvan när vägen är plan?',TX`\(\mu mg\ge\frac{mv^2}{r}\)`],TX`\(\mu=\frac{v^2}{rg}=\frac{${lbF(a,2)}}{9{,}82}\approx${lbF(mu,3)}\). Massan förkortas bort.`,2.5],
+  ['Nu är det blankis och friktionen är 0. Hur många grader måste vägen luta inåt för att bilen ska följa kurvan utan att glida åt något håll?',th,'°',['Bara två krafter verkar: tyngdkraften och normalkraften. Resultanten måste peka vågrätt in mot kurvans mitt.',TX`Lodrätt: \(F_N\cos\theta=mg\). Vågrätt: \(F_N\sin\theta=\frac{mv^2}{r}\). Dela den ena ekvationen med den andra.`],TX`\(\tan\theta=\frac{v^2}{rg}\approx${lbF(mu,3)}\), så \(\theta\approx${lbF(th,1)}^\circ\).`,2.5]]},
+ ex:p=>4,
+ ut:(p,x)=>{const k=Math.tan(lbRad(x))-(p.v/3.6)**2/p.r/g;return Math.abs(k)<.009?`Med ${lbN(x)}° lutning följer bilen kurvan.`:k<0?`Med ${lbN(x)}° lutning räcker inte normalkraftens vågräta del. Bilen glider utåt.`:`Med ${lbN(x)}° lutning blir normalkraftens vågräta del för stor. Bilen glider inåt.`},
+ res:{q:'Vägen byggs med den lutning du räknade ut. En vinterdag kör någon i halva farten på blankis. Vad händer, och varför bygger man sällan så här branta kurvor på riktiga vägar? Motivera med krafterna.',krav:['Säger att bilen glider inåt, nedför lutningen','Motiverar med att den nödvändiga centripetalkraften är mindre (en fjärdedel) i halva farten','Ger en rimlig avvägning, t.ex. långsamma eller stillastående bilar och olika farter','Kopplar till att friktionen i verkligheten tar hand om skillnaden'],ref:'I halva farten behövs bara en fjärdedel av centripetalkraften, men normalkraftens vågräta del är oförändrad om bilen ska vara i jämvikt lodrätt, så bilen accelererar inåt och nedåt. Vägar måste fungera för både köer och höga farter, därför doserar man måttligt och låter friktionen stå för resten.'}},
+
+{id:'loop',kurs:'fysikniva2',omr:'fysikniva2-1',namn:'Loopen',kort:'Från vilken höjd måste vagnen starta för att inte falla ur spåret?',
+ ny:()=>({r:R(6,12),k:pick([2.8,3,3.2,3.4])}),
+ txt:p=>TX`En vagn släpps från vila i en berg- och dalbana och rullar utan friktion ner till marken och in i en loop med radien ${p.r} m. Vagnen är inte fastspänd i spåret. Räkna med \(g=9{,}82\) m/s².`,
+ del:p=>{const h=rd(p.k*p.r,1),v=Math.sqrt(2*g*h),w=Math.sqrt(2*g*(h-2*p.r));return[
+  [TX`Vagnen startar ${T(h)} m upp. Vilken fart har den längst ner?`,v,'m/s',['Vilken energi har vagnen i starten, och vilken har den längst ner?',TX`\(mgh=\frac{mv^2}{2}\)`],TX`\(v=\sqrt{2gh}=\sqrt{2\cdot9{,}82\cdot${F(h)}}\approx${lbF(v)}\) m/s`],
+  [TX`Vilken fart har samma vagn högst upp i loopen?`,w,'m/s',['Hur högt över marken är loopens topp?',TX`\(mgh=mg\cdot2r+\frac{mv^2}{2}\)`],TX`\(v=\sqrt{2g(h-2r)}=\sqrt{2\cdot9{,}82\cdot(${F(h)}-${2*p.r})}\approx${lbF(w)}\) m/s`],
+  ['Vilken är den lägsta starthöjden för att vagnen ska hålla kontakt med spåret hela varvet?',2.5*p.r,'m',['På gränsen är normalkraften precis 0 högst upp. Vilken kraft är då centripetalkraft?',TX`Högst upp: \(mg=\frac{mv^2}{r}\), så \(v^2=gr\). Sätt in det i energisambandet.`],TX`\(mgh=2mgr+\frac{m\cdot gr}{2}\), så \(h=2{,}5r=${F(2.5*p.r)}\) m.`]]},
+ ex:p=>1.7*p.r,
+ ut:(p,x)=>x>3.6*p.r?`Så hög är inte backen. Vagnen startar från toppen, ${lbN(3.6*p.r)} m upp, och klarar loopen.`:x>=2.5*p.r-1e-6?`Från ${lbN(x)} m trycker spåret på vagnen hela varvet. Den klarar loopen.`:x>p.r?`Från ${lbN(x)} m blir normalkraften noll innan toppen. Vagnen tappar spåret.`:`Från ${lbN(x)} m kommer vagnen inte ens halvvägs upp i loopen. Den vänder och rullar tillbaka.`,
+ res:{q:'En ingenjör säger: "Fyll vagnen med folk, så klarar den loopen lättare." Har hen rätt? Motivera, och förklara varför riktiga banor startar betydligt högre än den gräns du räknat ut.',krav:['Visar att massan förkortas bort i villkoret','Förklarar att friktion och luftmotstånd tar energi på vägen','Resonerar om säkerhetsmarginal, t.ex. att normalkraften annars är noll på toppen','Drar en tydlig slutsats om påståendet'],ref:'Nej. h = 2,5r innehåller ingen massa. Verkliga banor förlorar energi till friktion och luftmotstånd, och man vill ha normalkraft kvar på toppen som marginal, dessutom är riktiga loopar droppformade för att minska krafterna längst ner.'}},
+
+{id:'kast',kurs:'matematikniva2c',omr:'matematikniva2c-2',namn:'Straffkastet',kort:'Hitta parabeln som går genom ringen på vägen ner.',
+ ny:()=>{const[s,q]=pick([[1.5,1],[1.5,.9],[1.4,1],[1.75,.8],[1.6,.9],[1.25,1.2]]),H=rd(3.05+q*q,2);return{H,h0:rd(H-(s*q)**2,2),d:pick([4.2,4.5,4.8,5,5.4,6]),a:-pick([.2,.25,.3]),b:pick([1.2,1.4,1.5,1.6])}},
+ txt:p=>TX`En basketspelare släpper bollen på höjden ${T(p.h0)} m. Ringen sitter ${T(p.d)} m bort på höjden 3,05 m. Bollens bana är en andragradskurva, där \(x\) är avståndet från spelaren och \(y\) är höjden i meter.`,
+ del:p=>{const x0=2,y=p.a*x0*x0+p.b*x0+p.h0,xm=-p.b/2/p.a,ym=p.h0-p.b*p.b/4/p.a,s=Math.sqrt((p.H-p.h0)/(p.H-3.05)),x=p.d*s/(1+s),B=TX`\(y=${F(p.a)}x^2+${F(p.b)}x+${F(p.h0)}\)`;return[
+  [TX`Första kastet följer ${B}. Hur högt är bollen 2 m från spelaren?`,y,'m',['Sätt in x = 2 i uttrycket.','Räkna kvadraten först, sedan produkterna.'],TX`\(y(2)=${F(p.a)}\cdot4+${F(p.b)}\cdot2+${F(p.h0)}=${lbF(y,2)}\) m`],
+  ['Hur högt når bollen som mest i det kastet?',ym,'m',['Kurvans högsta punkt ligger på symmetrilinjen.',TX`Symmetrilinjen är \(x=-\frac{b}{2a}\).`],TX`Symmetrilinjen är \(x=\frac{${F(p.b)}}{2\cdot${F(-p.a)}}\approx${lbF(xm,2)}\). Där är \(y\approx${lbF(ym,2)}\) m.`],
+  [TX`Nästa kast ska nå högst ${T(p.H)} m och gå genom ringens mitt på vägen ner. Hur långt från spelaren är bollen när den är som högst?`,x,'m',[TX`Skriv banan med toppen \((p,\,${F(p.H)})\): \(y=a(x-p)^2+${F(p.H)}\). Du har två punkter till.`,TX`Punkterna ger \(ap^2=${lbF(p.h0-p.H,2)}\) och \(a(${F(p.d)}-p)^2=${lbF(3.05-p.H,2)}\). Dela den ena med den andra så försvinner a.`],TX`\(\frac{p^2}{(${F(p.d)}-p)^2}=\frac{${lbF(p.H-p.h0,3)}}{${lbF(p.H-3.05,3)}}\approx${lbF(s*s,3)}\). Roten ur ger \(p\approx${lbF(s,2)}(${F(p.d)}-p)\), så \(p\approx${lbF(x,2)}\) m.`]]},
+ ex:p=>rd(p.d*.42,1),
+ ut:(p,x)=>{if(x<=0||x>=p.d*3)return'Så kan inte banan se ut.';const y=(p.h0-p.H)/x/x*(p.d-x)**2+p.H,k=y-3.05;return Math.abs(k)<.09&&x<p.d?'Rakt genom ringen.':`Bollen passerar ringens mitt ${lbN(Math.abs(k),2)} m för ${k>0?'högt':'lågt'}.`},
+ res:{q:'Roten ur ett tal kan vara både positiv och negativ, så ekvationen har två lösningar. Vad betyder den andra lösningen i verkligheten, och varför väljer du bort den?',krav:['Räknar ut eller beskriver den andra lösningen: p större än avståndet till ringen','Förklarar att bollen då når ringen på väg uppåt','Motiverar valet med att bollen ska komma uppifrån','Använder matematiska begrepp som symmetrilinje eller andragradsekvation'],ref:'Med negativ rot blir p = ds/(s−1), alltså bortom ringen. Då passerar bollen ringens höjd på väg upp och kommer underifrån, vilket inte är ett godkänt skott.'}},
+
+{id:'lada',kurs:'mafc',omr:'extrem',namn:'Största lådan',kort:'Vik en låda och hitta snittet som ger mest volym.',
+ ny:()=>{const[a,b]=pick([[15,24],[24,45],[14,30],[30,48],[25,40],[32,42],[16,21],[10,16],[20,32]]);return{a,b,x0:pick([1,1.5,2]),x1:1}},
+ txt:p=>TX`Du har en kartong som är ${p.a} cm bred och ${p.b} cm lång. I varje hörn klipper du bort en kvadrat med sidan \(x\) cm. Sedan viker du upp kanterna till en låda utan lock.`,
+ del:p=>{const V=x=>x*(p.a-2*x)*(p.b-2*x),S=p.a+p.b,D=12*p.x1**2-4*S*p.x1+p.a*p.b,x=(S-Math.sqrt(p.a**2-p.a*p.b+p.b**2))/6;return[
+  [TX`Hur stor volym får lådan om \(x=${F(p.x0)}\) cm?`,V(p.x0),'cm³',['Hur långa är bottens sidor när du klippt bort x i båda ändar?',TX`\(V=x(${p.a}-2x)(${p.b}-2x)\)`],TX`\(V(${F(p.x0)})=${F(p.x0)}\cdot${F(p.a-2*p.x0)}\cdot${F(p.b-2*p.x0)}=${lbF(V(p.x0))}\) cm³`],
+  [TX`Bestäm \(V'(${p.x1})\).`,D,'cm²',['Multiplicera ihop uttrycket till ett polynom innan du deriverar.',TX`\(V(x)=4x^3-${2*S}x^2+${p.a*p.b}x\)`],TX`\(V'(x)=12x^2-${4*S}x+${p.a*p.b}\), så \(V'(${p.x1})=${F(D)}\) cm². Volymen ökar alltså när x växer förbi ${p.x1}.`],
+  [TX`Vilket värde på \(x\) ger den största volymen?`,x,'cm',[TX`Lös \(V'(x)=0\).`,'Du får två rötter. Vilken av dem går att klippa?'],TX`\(12x^2-${4*S}x+${p.a*p.b}=0\) ger \(x=${lbF(x,2)}\) eller \(x=${lbF((S+Math.sqrt(p.a**2-p.a*p.b+p.b**2))/6,2)}\). Den andra roten är större än halva bredden, så \(x=${lbF(x,2)}\) cm.`]]},
+ ex:p=>rd(p.a*.08,1),
+ ut:(p,x)=>{const V=x=>x*(p.a-2*x)*(p.b-2*x),m=(p.a+p.b-Math.sqrt(p.a**2-p.a*p.b+p.b**2))/6;return x<=0||x>=p.a/2?'Den lådan går inte att vika. Snittet måste vara större än 0 och mindre än halva bredden.':`Din låda rymmer ${lbN(V(x),0)} cm³. Det är ${lbN(Math.floor(V(x)/V(m)*1e3)/10)} % av den största möjliga.`},
+ res:{q:'Hur kan du vara säker på att det är ett maximum och inte ett minimum? Ange också vilka värden x kan ha, och förklara vad som händer med lådan i ändarna av det intervallet.',krav:['Visar att det är ett maximum med andraderivata eller teckentabell','Anger definitionsmängden 0 < x < halva bredden','Förklarar att volymen går mot 0 i båda ändarna','Skriver en sammanhängande slutsats'],ref:'V″(x) = 24x − 4(a+b), som är negativt i punkten, alltså maximum. 0 < x < a/2. Nära 0 blir lådan platt utan höjd, nära a/2 försvinner bottnen, så volymen går mot 0 i båda ändarna.'}},
+
+{id:'ljus',kurs:'mafc',omr:'tang',namn:'Strålkastarna över krönet',kort:'Ljuset följer tangenten. När träffar det skylten?',
+ ny:()=>{const k=1/200,X=pick([40,45,50,55]),q=pick([20,24,30]);return{k,X,q,c:pick([18,20,22]),x0:pick([5,10])}},
+ txt:p=>TX`En väg över ett krön följer kurvan \(y=${p.c}-\frac{x^2}{200}\), där \(x\) och \(y\) är i meter. En bil kör åt höger och strålkastarna lyser rakt fram längs tangenten till vägen. Räkna som att ljuset går ut från punkten där bilen är. En skylt sitter i punkten \((${p.X},\,${lbF(p.c-p.k*(p.X**2-p.q**2),2)})\).`,
+ del:p=>{const a=p.X-p.q,Y=p.c-p.k*(p.X**2-p.q**2),k0=-2*p.k*p.x0,y0=p.c-p.k*p.x0**2,h=y0+k0*(p.X-p.x0);return[
+  [TX`Vilken lutning har vägen där \(x=${p.x0}\)?`,k0,'',['Lutningen är derivatan i punkten.',TX`\(y'=-\frac{x}{100}\)`],TX`\(y'(${p.x0})=-\frac{${p.x0}}{100}=${F(k0)}\)`],
+  [TX`Bilen är där \(x=${p.x0}\). På vilken höjd \(y\) är ljusstrålen när den når \(x=${p.X}\)?`,h,'m',['Bestäm tangentens ekvation i punkten.',TX`\(y-y_1=k(x-x_1)\) med punkten \((${p.x0},\,${lbF(y0,3)})\)`],TX`\(y=${lbF(y0,3)}${F(k0)}\cdot(${p.X}-${p.x0})\approx${lbF(h,2)}\) m`],
+  ['Vid vilket \\(x\\) är bilen när ljuset träffar skylten?',a,'',['Kalla bilens x-koordinat a och skriv tangentens ekvation uttryckt i a.',TX`Tangenten går genom skylten: \(${lbF(Y,2)}=${p.c}-\frac{a^2}{200}-\frac{a}{100}(${p.X}-a)\). Förenkla till en andragradsekvation.`],TX`Ekvationen blir \(a^2-${2*p.X}a+${lbF((p.c-Y)*200,0)}=0\), så \(a=${p.X}\pm${p.q}\). Bilen är före skylten, alltså \(a=${a}\).`]]},
+ ex:p=>-5,
+ ut:(p,x)=>{const Y=p.c-p.k*(p.X**2-p.q**2),h=p.c+p.k*x*x-2*p.k*x*p.X;return x>=p.X?'Bilen har redan kört förbi skylten.':Math.abs(h-Y)<.12?'Ljuset träffar skylten mitt i prick.':`Vid x = ${lbN(x)} går ljuset ${lbN(Math.abs(h-Y))} m ${h>Y?'över':'under'} skylten.`},
+ res:{q:'Ekvationen har två lösningar. Vad betyder den andra? Resonera också om hur krönets form påverkar hur tidigt föraren ser skylten.',krav:['Tolkar den andra lösningen: en punkt bortom skylten där tangenten bakåt går genom skylten','Förklarar varför den inte passar situationen','Resonerar om att ett flackare krön gör att ljuset når skylten tidigare','Kopplar resonemanget till derivata eller andraderivata'],ref:'x = X + q är en punkt efter skylten vars tangent också går genom skylten, men då lyser ljuset åt fel håll. Ett flackare krön (mindre |y″|) gör att lutningen ändras långsamt, så tangenten ligger närmare vägen längre fram och skylten blir synlig tidigare.'}},
+
+{id:'kon',kurs:'ing',omr:'kedja',namn:'Tratten som fylls',kort:'Vattnet stiger allt långsammare. Hur snabbt just nu?',
+ ny:()=>{const H=pick([20,24,30]),r=pick([8,9,10,12]);return{H,r,q:pick([20,30,40,50]),h:pick([8,10,12,15])}},
+ txt:p=>TX`En tratt har formen av en kon med spetsen nedåt. Den är ${p.H} cm hög och har radien ${p.r} cm högst upp. Hålet i spetsen är igensatt och vatten rinner in med ${p.q} cm³ per sekund.`,
+ del:p=>{const k=p.r/p.H,V=Math.PI*k*k*p.h**3/3,d=p.q/(Math.PI*k*k*p.h**2);return[
+  [TX`Vattnet står ${p.h} cm högt. Vilken radie har vattenytan?`,k*p.h,'cm',['Vattnet bildar en mindre kon med samma form som tratten.',TX`Likformighet: \(\frac{r}{h}=\frac{${p.r}}{${p.H}}\)`],TX`\(r=\frac{${p.r}}{${p.H}}\cdot${p.h}=${lbF(k*p.h,2)}\) cm`],
+  ['Hur stor volym vatten är det i tratten då?',V,'cm³',['Uttryck volymen med bara höjden h.',TX`\(V=\frac{\pi r^2h}{3}\) och \(r=${lbF(k,3)}h\)`],TX`\(V=\frac{\pi\cdot${lbF(k*p.h,2)}^2\cdot${p.h}}{3}\approx${lbF(V,0)}\) cm³`],
+  ['Hur snabbt stiger vattenytan i just det ögonblicket?',d,'cm/s',[TX`Du vet \(\frac{dV}{dt}\) och söker \(\frac{dh}{dt}\). Vilken regel kopplar ihop dem?`,TX`\(\frac{dV}{dt}=\frac{dV}{dh}\cdot\frac{dh}{dt}\), där \(V=\frac{\pi}{3}\left(\frac{${p.r}}{${p.H}}\right)^2h^3\)`],TX`\(\frac{dV}{dh}=\pi\left(\frac{${p.r}}{${p.H}}\right)^2h^2\approx${lbF(p.q/d,1)}\) cm², så \(\frac{dh}{dt}=\frac{${p.q}}{${lbF(p.q/d,1)}}\approx${lbF(d,3)}\) cm/s.`,2.5]]},
+ ex:p=>null,
+ ut:(p,x)=>{const d=p.q/(Math.PI*(p.r/p.H)**2*p.h**2),k=x/d;return k>.97&&k<1.03?'Din markör och vattenytan följs åt i ögonblicket.':k>1?'Din markör stiger snabbare än vattnet.':'Din markör stiger långsammare än vattnet.'},
+ res:{q:'Vattnet rinner in lika fort hela tiden, men ytan stiger allt långsammare. Förklara varför med derivator, och beskriv hur en behållare måste se ut för att ytan ska stiga med konstant fart.',krav:['Använder att dh/dt är inflödet delat med vattenytans area','Förklarar att arean växer när h växer','Säger att tvärsnittsarean måste vara konstant, t.ex. en cylinder','Formulerar det generellt, inte bara med ett räkneexempel'],ref:'dV/dt = A(h)·dh/dt, där A(h) är vattenytans area. När A växer måste dh/dt minska om inflödet är konstant. Konstant fart kräver konstant A, alltså samma tvärsnitt på alla höjder, t.ex. en cylinder eller ett prisma.'}},
+
+{id:'vas',kurs:'matematikfortsattningniva2',omr:'matematikfortsattningniva2-9',namn:'Den roterande vasen',kort:'Skiva upp en rotationskropp och hitta halva volymen.',
+ ny:()=>({c:pick([1.5,2,2.5,3]),L:pick([12,16,20,24]),y0:pick([4,6,9])}),
+ txt:p=>TX`En vas får sin form när kurvan \(r=${F(p.c)}\sqrt{y}\) roterar kring y-axeln. Här är \(r\) vasens inre radie på höjden \(y\), båda i cm. Vasen är ${p.L} cm hög.`,
+ del:p=>{const c2=p.c*p.c,A=Math.PI*c2*p.y0,V=Math.PI*c2*p.L**2/2,x=p.L/Math.SQRT2;return[
+  [TX`Hur stor är tvärsnittsarean på höjden \(y=${p.y0}\)?`,A,'cm²',['Varje vågrätt snitt är en cirkel. Vilken radie har den?',TX`\(A=\pi r^2=\pi\cdot${F(c2)}\,y\)`],TX`\(A=\pi\cdot${F(c2)}\cdot${p.y0}\approx${lbF(A)}\) cm²`],
+  ['Hur stor volym rymmer hela vasen?',V,'cm³',['Lägg ihop oändligt tunna skivor med arean A(y) och tjockleken dy.',TX`\(V=\int_0^{${p.L}}\pi\cdot${F(c2)}\,y\,dy\)`],TX`\(V=\pi\cdot${F(c2)}\left[\frac{y^2}{2}\right]_0^{${p.L}}=\pi\cdot${F(c2)}\cdot${F(p.L**2/2)}\approx${lbF(V,0)}\) cm³`],
+  ['Du häller i vatten tills vasen är fylld till halva volymen. Hur högt står vattnet?',x,'cm',['Halva volymen är inte halva höjden. Kalla höjden h och skriv volymen upp till h.',TX`\(\int_0^{h}\pi\cdot${F(c2)}\,y\,dy=\frac12\int_0^{${p.L}}\pi\cdot${F(c2)}\,y\,dy\)`],TX`\(\frac{h^2}{2}=\frac12\cdot\frac{${p.L}^2}{2}\), så \(h=\frac{${p.L}}{\sqrt2}\approx${lbF(x,2)}\) cm.`]]},
+ ex:p=>rd(p.L*.35,1),
+ ut:(p,x)=>x<=0||x>p.L?'Så högt går inte att fylla vasen.':`Med ${lbN(x,2)} cm vatten är vasen fylld till ${lbN((x/p.L)**2*100)} %.`,
+ res:{q:'Svaret på c) beror inte på talet framför rottecknet. Visa varför, och avgör om samma sak gäller för en vas där kurvan i stället är en rät linje genom origo.',krav:['Visar algebraiskt att konstanten förkortas bort','Ställer upp motsvarande integral för r = ky','Får fram att även där försvinner konstanten men att höjden blir en annan (H delat med tredje roten ur 2)','Formulerar en generell slutsats'],ref:'Konstanten c² är en faktor i båda leden och förkortas. För r = ky blir villkoret h³ = H³/2, så h = H/∛2 ≈ 0,79H, också oberoende av k. Generellt försvinner alla konstanta faktorer i radien, men formen avgör höjden.'}},
+
+{id:'balk',kurs:'te2',omr:'moment',namn:'Den halvfärdiga bron',kort:'Hur långt ut kan lastbilen köra innan bron tippar?',
+ ny:()=>{for(;;){const L=pick([20,22,24,26,28]),b=pick([13,14,15,16,17,18]),mb=R(8,16),mt=R(6,12),y=mb*(b-L/2)/mt;if(b>L*.58&&y>1.5&&y<L-b-1.2)return{L,b,mb,mt,x:R(4,b-4)}}},
+ txt:p=>TX`En bro är halvfärdig. Brobalken är ${p.L} m lång, väger ${p.mb} ton och är lika tung överallt. Den ligger på stödet A i ena änden och stödet B ${p.b} m därifrån. Resten sticker ut fritt över vattnet. En lastbil på ${p.mt} ton kör ut från A. Räkna lastbilen som en punkt och använd \(g=9{,}82\) m/s².`,
+ del:p=>{const G=p.mb*g,RB=(p.mb*p.L/2+p.mt*p.x)*g/p.b,y=p.mb*(p.b-p.L/2)/p.mt;return[
+  ['Hur stor tyngdkraft verkar på själva brobalken? Svara i kilonewton.',G,'kN',['1 ton är 1 000 kg.',TX`\(F_g=mg\)`],TX`\(F_g=${p.mb}\,000\cdot9{,}82\approx${lbF(G)}\) kN`],
+  [TX`Hur stor är stödkraften i B när lastbilen är ${p.x} m från A? Svara i kilonewton.`,RB,'kN',['Välj A som momentpunkt, då försvinner stödkraften i A.',TX`\(F_B\cdot${p.b}=F_{\text{balk}}\cdot${F(p.L/2)}+F_{\text{bil}}\cdot${p.x}\)`],TX`\(F_B=\frac{${lbF(G)}\cdot${F(p.L/2)}+${lbF(p.mt*g)}\cdot${p.x}}{${p.b}}\approx${lbF(RB)}\) kN`],
+  ['Hur långt förbi B kan lastbilen köra innan bron börjar tippa?',y,'m',['Vad händer med stödkraften i A precis när bron börjar lyfta?',TX`Ta moment kring B. Balkens tyngdpunkt ligger \(${p.b}-${F(p.L/2)}\) m in från B.`],TX`På gränsen är \(F_A=0\). Moment kring B: \(${p.mt}\cdot y=${p.mb}\cdot${F(p.b-p.L/2)}\), så \(y\approx${lbF(y,2)}\) m.`,2]]},
+ ex:p=>-p.b*.4,
+ exT:p=>`Exempel: lastbilen ${lbN(-LB.find(u=>u.id==='balk').ex(p))} m före B`,
+ ut:(p,x)=>{const y=p.mb*(p.b-p.L/2)/p.mt;return x>p.L-p.b?'Där finns ingen bro längre.':x<=y*1.004?`${lbN(x,2)} m förbi B håller bron. Kraften i A är ${lbN((p.mb*(p.b-p.L/2)-p.mt*x)*g/p.b)} kN.`:`${lbN(x,2)} m förbi B är för långt. Bron tippar.`},
+ res:{q:'Byggledaren vill att lastbilen ska kunna köra ända ut till änden. Föreslå två olika lösningar och jämför dem med hjälp av momentlagen. Vilken säkerhetsmarginal skulle du kräva, och varför?',krav:['Ger två lösningar, t.ex. motvikt vid A, förankring i A eller flyttat stöd B','Förklarar med moment varför de fungerar','Jämför för- och nackdelar','Motiverar en säkerhetsmarginal, t.ex. för rörliga laster, vind eller osäkra massor'],ref:'Motvikt eller förankring vid A ger mothållande moment kring B med lång hävarm, så liten kraft räcker. Att flytta B utåt minskar lastbilens hävarm och ökar balkens. Dynamiska laster, vind och osäkra vikter gör att man dimensionerar med tydlig marginal, till exempel att mothållande moment är minst 1,5 gånger det tippande.'}},
+
+{id:'vinsch',kurs:'te2',omr:'utvx',namn:'Vinschen',kort:'Fyra kugghjul, en motor. Hur tung last orkar den?',
+ ny:()=>({z1:pick([12,14,16]),z2:pick([36,40,48]),z3:pick([12,15,18]),z4:pick([45,54,60]),n:pick([960,1200,1440]),M:pick([24,30,36,40]),e:pick([80,85,90]),r:pick([80,100,120])}),
+ txt:p=>TX`En motor driver en vinsch genom en växellåda i två steg. Kugghjul 1 (${p.z1} kuggar) driver hjul 2 (${p.z2} kuggar). På samma axel som hjul 2 sitter hjul 3 (${p.z3} kuggar) som driver hjul 4 (${p.z4} kuggar) och linans trumma. Motorn ger ${T(p.M)} Nm vid ${p.n} varv/min, verkningsgraden är ${p.e} % och trummans radie är ${p.r} mm. Räkna med \(g=9{,}82\) m/s².`,
+ del:p=>{const i=p.z2/p.z1*p.z4/p.z3,n=p.n/i,M=p.M*i*p.e/100,m=M/(p.r/1e3)/g;return[
+  ['Hur stor är den totala utväxlingen?',i,'',['Räkna ut utväxlingen i varje steg för sig.',TX`\(i=\frac{z_2}{z_1}\cdot\frac{z_4}{z_3}\)`],TX`\(i=\frac{${p.z2}}{${p.z1}}\cdot\frac{${p.z4}}{${p.z3}}\approx${lbF(i,2)}\)`],
+  ['Hur fort lyfts lasten? Svara i meter per sekund.',n/60*2*Math.PI*p.r/1e3,'m/s',['Hur många varv gör trumman per sekund?',TX`\(v=\frac{n_{\text{trumma}}}{60}\cdot2\pi r\)`],TX`Trumman gör \(\frac{${p.n}}{${lbF(i,2)}}\approx${lbF(n)}\) varv/min, så \(v\approx${lbF(n/60*2*Math.PI*p.r/1e3,2)}\) m/s.`,2],
+  ['Vilken är den tyngsta last vinschen kan lyfta?',m,'kg',['Vilket moment har trumman efter växellådan, när förlusterna är borträknade?',TX`\(M_{\text{trumma}}=M\cdot i\cdot\eta\) och \(M_{\text{trumma}}=mg\cdot r\)`],TX`\(M_{\text{trumma}}=${T(p.M)}\cdot${lbF(i,2)}\cdot${F(p.e/100)}\approx${lbF(M)}\) Nm. \(m=\frac{${lbF(M)}}{${F(p.r/1e3)}\cdot9{,}82}\approx${lbF(m,0)}\) kg.`]]},
+ ex:p=>60,
+ ut:(p,x)=>{const m=p.M*p.z2/p.z1*p.z4/p.z3*p.e/100/(p.r/1e3)/g;return x<=0?'Lasten måste väga något.':x<=m*1.008?`Vinschen lyfter ${lbN(x,0)} kg och använder ${lbN(Math.min(1,x/m)*100,0)} % av motorns moment.`:`${lbN(x,0)} kg är för tungt. Motorn orkar inte dra runt trumman.`},
+ res:{q:'Kunden vill lyfta dubbelt så tungt med samma motor. Vilka ändringar kan du göra, och vad kostar de i fart? Förklara varför du inte kan få både mer kraft och mer fart ur samma motor.',krav:['Ger minst två ändringar, t.ex. större utväxling, mindre trumma eller block','Förklarar att lyftfarten halveras när kraften dubblas','Använder effekt, P = Fv, som begränsning','Väger in praktiska saker som kuggarnas hållfasthet eller linans böjning'],ref:'Dubbel utväxling, halv trumradie eller ett rörligt block dubblar kraften men halverar farten. Effekten P = Fv = Mω är given av motorn, så F och v är omvänt proportionella. Kuggar, axlar och lina måste dessutom tåla den större kraften.'}},
+
+{id:'riksdag',kurs:'samhallskunskapniva1b',omr:'samhallskunskapniva1b-1',namn:'Majoritet i riksdagen',kort:'Hur få röster räcker för att styra? Se 349 stolar fyllas.',
+ ny:()=>{for(;;){const s=[R(310,350),R(230,270),R(165,200),R(95,125),R(65,90)].map(v=>v/10),w=pick([31,34,36,38,39])/10,o=rd(100-s.reduce((a,b)=>a+b,0)-w,1);if(o>=1&&o<=3.4)return{s,w,o,k:pick([1,2,3])}}},
+ txt:p=>`Ett påhittat val ger de här resultaten: parti A ${T(p.s[0])} %, B ${T(p.s[1])} %, C ${T(p.s[2])} %, D ${T(p.s[3])} %, E ${T(p.s[4])} %, F ${T(p.w)} % och övriga småpartier ${T(p.o)} %. Riksdagen har 349 platser. Partier under 4 % får inga platser. Räkna som att platserna fördelas i proportion till rösterna mellan partierna som är kvar.`,
+ del:p=>{const u=p.w+p.o,v=p.s[p.k],m=v/(100-u)*349,n='ABCDE'[p.k];return[
+  ['Hur många platser behövs minst för egen majoritet?',175,'platser',['Majoritet är mer än hälften.','Hälften av 349 är 174,5.'],'Hälften är 174,5, så det krävs 175 platser.',.1],
+  [`Ungefär hur många platser får parti ${n}?`,Math.round(m),'platser',['Alla röster räknas inte. Hur många procent av rösterna gick till partier som kom över spärren?',TX`\(\frac{${F(v)}}{100-${F(rd(u,1))}}\cdot349\)`],TX`Under spärren hamnade ${T(rd(u,1))} %. \(\frac{${F(v)}}{${F(rd(100-u,1))}}\cdot349\approx${lbF(m,0)}\) platser.`,1.6],
+  ['Några av partierna i riksdagen bildar regering ihop. Hur många procent av väljarnas röster måste de minst ha fått tillsammans för att få majoritet?',175/349*(100-u),'%',['Majoriteten räknas bland platserna, inte bland alla röster.',TX`\(\frac{x}{100-${F(rd(u,1))}}\cdot349\ge175\)`],TX`\(x\ge\frac{175}{349}\cdot${F(rd(100-u,1))}\approx${lbF(175/349*(100-u))}\) %. Det räcker alltså med mindre än hälften av rösterna.`,.8]]},
+ ex:p=>40,
+ ut:(p,x)=>{const m=Math.min(349,Math.round(x/(100-p.w-p.o)*349+1e-6));return x<=0||x>100-p.w-p.o?'Så många röster finns inte att få för partierna i riksdagen.':`${lbN(x)} % av rösterna ger ${m} platser. ${m>=175?m===175?'Det är precis majoritet.':'Det är majoritet med '+(m-175)+' platser till godo.':'Det saknas '+(175-m)+' platser till majoritet.'}`},
+ res:{oppen:1,q:'Är fyraprocentsspärren bra för demokratin? Resonera med argument på båda sidor, använd din uträkning som belägg och ta ställning.',krav:['Argument för spärren, t.ex. färre småpartier och lättare att bilda regering','Argument mot, t.ex. röster som inte får genomslag och att det är svårt för nya partier','Använder siffror från uppgiften som belägg','Använder begrepp som representativitet, proportionella val eller handlingskraft','Väger argumenten mot varandra och tar ställning'],ref:'För: motverkar splittring, underlättar regeringsbildning och ansvarsutkrävande. Mot: röster under spärren får ingen representation, i uppgiften flera procent, vilket gör att ett samarbete kan få majoritet utan att ha hälften av rösterna. Spärren väger proportionalitet mot handlingskraft. Ett A-svar jämför konsekvenserna för olika grupper, nämner alternativ som lägre spärr och motiverar sitt ställningstagande.'}},
+
+{id:'elpris',kurs:'samhallskunskapniva1b',omr:'samhallskunskapniva1b-5',namn:'Så sätts elpriset',kort:'Bygg upp utbudet kraftslag för kraftslag och se vem som sätter priset.',
+ ny:()=>{for(;;){const k={vind:[R(6,8),R(1,2)],vatten:R(8,10),karna:R(5,7),varme:R(3,4),gas:R(5,7)},c={vatten:pick([10,15]),karna:pick([25,30]),varme:pick([55,60,70]),gas:pick([130,150,170])},b=k.vatten+k.karna,D=R(b+4,b+7);if(D<=k.vind[0]+b&&D>k.vind[1]+b+k.varme&&D<k.vind[1]+b+k.varme+k.gas)return{k,c,D,sp:R(1,2)}}},
+ txt:p=>`En förenklad elmarknad har fem kraftslag. Vindkraft kostar 2 öre/kWh att köra, vattenkraft ${p.c.vatten} öre (${p.k.vatten} GW), kärnkraft ${p.c.karna} öre (${p.k.karna} GW), kraftvärme ${p.c.varme} öre (${p.k.varme} GW) och gas ${p.c.gas} öre (${p.k.gas} GW). De billigaste används först. Priset för all el blir kostnaden i det dyraste kraftslaget som behövs. Just nu förbrukas ${p.D} GW.`,
+ del:p=>{const b=p.k.vatten+p.k.karna,u=p.k.vind[1]+b+p.k.varme,kr=(p.c.gas-p.c.karna)*p.D*1e6/100/1e6;return[
+  [`En blåsig dag ger vinden ${p.k.vind[0]} GW. Vad blir elpriset?`,p.D>p.k.vind[0]+p.k.vatten?p.c.karna:p.D>p.k.vind[0]?p.c.vatten:2,'öre/kWh',['Lägg ihop kraftslagen från billigast till dyrast tills förbrukningen är täckt.','Vilket kraftslag täcker den sista gigawatten?'],`Vind och vatten ger ${p.k.vind[0]+p.k.vatten} GW. Resten upp till ${p.D} GW kommer från kärnkraften, som sätter priset ${p.c.karna} öre/kWh.`],
+  [`Vinden mojnar till ${p.k.vind[1]} GW. Hur många miljoner kronor mer per timme kostar elen för alla användare tillsammans, jämfört med den blåsiga dagen?`,kr,'miljoner kr',['Vilket kraftslag sätter priset nu? Kom ihåg att alla betalar det nya priset.','1 GW under en timme är en miljon kWh.'],TX`Nu behövs gas, så priset blir ${p.c.gas} öre/kWh. Skillnaden är ${p.c.gas-p.c.karna} öre/kWh för ${p.D} miljoner kWh: \(${p.D}\cdot10^6\cdot${F((p.c.gas-p.c.karna)/100)}\approx${lbF(kr)}\cdot10^6\) kr.`],
+  ['Vinden är fortfarande svag. Hur många gigawatt måste förbrukningen minst minska för att gasen inte ska behövas?',p.D-u,'GW',['Hur mycket el finns det utan gas när vinden mojnat?',`Räkna ihop vind, vatten, kärnkraft och kraftvärme.`],TX`Utan gas finns \(${p.k.vind[1]}+${p.k.vatten}+${p.k.karna}+${p.k.varme}=${u}\) GW, så förbrukningen måste minska med \(${p.D}-${u}=${p.D-u}\) GW. Priset faller då till ${p.c.varme} öre/kWh.`]]},
+ ex:p=>0,
+ ut:(p,x)=>{const u=p.k.vind[1]+p.k.vatten+p.k.karna+p.k.varme,d=p.D-x;return x<0||x>p.D?'Så mycket kan förbrukningen inte ändras.':d>u?`Sparar man ${lbN(x)} GW behövs gasen ändå. Priset ligger kvar på ${p.c.gas} öre/kWh.`:d<u-1e-6?`Sparar man ${lbN(x)} GW behövs ingen gas, men det hade räckt med mindre. Priset blir ${d>u-p.k.varme?p.c.varme:p.c.karna} öre/kWh.`:`Sparar man ${lbN(x)} GW klarar man sig precis utan gas. Priset faller från ${p.c.gas} till ${p.c.varme} öre/kWh.`},
+ res:{oppen:1,q:'Är det rimligt att all el kostar lika mycket som den dyraste? Resonera om vilka som tjänar och förlorar på systemet, på kort och lång sikt, och jämför med minst ett alternativ.',krav:['Förklarar marginalprissättning med egna ord','Tar upp minst två grupper, t.ex. hushåll, industri, elproducenter eller staten','Skiljer på kort och lång sikt, t.ex. viljan att bygga ny billig produktion','Jämför med ett alternativ, t.ex. pristak, elstöd eller betalt efter eget bud','Tar ställning med stöd i resonemanget'],ref:'Marginalpriset ger producenter med låga kostnader stora vinster när gas behövs, vilket gör det lönsamt att bygga mer billig kraft och ger alla skäl att spara när elen är knapp. Hushåll och elintensiv industri drabbas på kort sikt. Alternativ: pristak håller nere kostnaden men minskar viljan att investera och spara; betalt efter bud ger producenter skäl att gissa sluttpriset. Ett A-svar väger effektivitet mot fördelning.'}},
+
+{id:'inkomst',kurs:'samhallskunskapniva1b',omr:'samhallskunskapniva1b-7',namn:'Inkomsttrappan',kort:'Bygg om samhällets inkomster med skatt och se Gini ändras.',
+ ny:()=>{const y=pick([[12,20,28,40,70],[10,18,26,38,78],[14,22,30,42,62],[8,17,27,42,86],[11,19,29,45,76]]),G=lbGini(y);return{y,G,m:rd(G*pick([.6,.65,.7,.75]),2)}},
+ txt:p=>TX`I ett påhittat land delas befolkningen i fem lika stora grupper efter inkomst. Medelinkomsten per månad i grupperna är ${p.y.join(', ')} tusen kronor. Ginikoefficienten \(G\) mäter ojämlikhet: 0 betyder att alla har lika mycket och 1 att en person har allt.`,
+ del:p=>{const s=p.y.reduce((a,b)=>a+b,0);let k=0;const L=p.y.map(v=>(k+=v)/s),S2=L.slice(0,4).reduce((a,b)=>a+b,0),t=(1-p.m/p.G)*100;return[
+  ['Hur stor andel av alla inkomster har den rikaste femtedelen?',p.y[4]/s*100,'%',['Vad blir summan av alla fem gruppernas inkomster?','Delen delat med det hela.'],TX`\(\frac{${p.y[4]}}{${s}}\approx${lbF(p.y[4]/s*100)}\) %`],
+  [TX`Räkna ut Ginikoefficienten med \(G=0{,}8-0{,}4(L_1+L_2+L_3+L_4)\), där \(L_n\) är andelen av inkomsterna som de \(n\) fattigaste grupperna har tillsammans, i decimalform.`,p.G,'',[TX`\(L_1=\frac{${p.y[0]}}{${s}}\) och \(L_2=\frac{${p.y[0]+p.y[1]}}{${s}}\). Fortsätt så.`,'Lägg ihop de fyra andelarna och sätt in summan.'],TX`\(L_1+L_2+L_3+L_4\approx${lbF(S2,3)}\), så \(G=0{,}8-0{,}4\cdot${lbF(S2,3)}\approx${lbF(p.G,3)}\).`,2],
+  [TX`Staten tar ut lika många procent skatt av alla och delar ut pengarna lika till varje person. Hur hög måste skatten vara för att Ginikoefficienten ska sjunka till ${T(p.m)}?`,t,'%',[TX`Skatten är \(t\) och medelinkomsten är \(m\). Vad har en person med inkomsten \(y\) kvar efteråt? Hur ändras skillnaden mellan två personer?`,TX`Alla skillnader krymper med faktorn \(1-t\), men medelinkomsten är densamma. Då blir \(G_{\text{ny}}=(1-t)G\).`],TX`Alla får \((1-t)y+tm\). Skillnaderna krymper med \(1-t\) och medelvärdet är oförändrat, så \(1-t=\frac{${F(p.m)}}{${lbF(p.G,3)}}\) och \(t\approx${lbF(t)}\) %.`,4]]},
+ ex:p=>0,
+ ut:(p,x)=>x<0||x>100?'Skatten måste ligga mellan 0 och 100 %.':`Med ${lbN(x)} % skatt blir Ginikoefficienten ${lbN(p.G*(1-x/100),3)}. Målet är ${T(p.m)}.`,
+ res:{oppen:1,q:'Hur jämlikt bör ett samhälle vara? Resonera om fördelar och nackdelar med att jämna ut inkomster, ur minst två ideologiers eller gruppers perspektiv, och bedöm vad Ginikoefficienten inte berättar.',krav:['Fördelar och nackdelar med omfördelning, t.ex. trygghet och tillit mot drivkrafter att arbeta','Minst två perspektiv, t.ex. liberalt, socialistiskt eller konservativt, eller olika grupper','Kritik av måttet, t.ex. att det inte visar förmögenhet, livsinkomst eller nivån på välståndet','Resonerar i flera led om konsekvenser','Tar ställning på ett nyanserat sätt'],ref:'Utjämning kan ge trygghet, social rörlighet och tillit, men höga skatter kan minska drivkrafterna att arbeta och starta företag. Socialister betonar lika utfall, liberaler lika möjligheter och frihet, konservativa stabilitet och familj. Gini visar inte förmögenheter, skillnader över livet, svarta inkomster eller om landet är rikt eller fattigt. Ett A-svar väger värden mot konsekvenser.'}},
+
+{id:'knallgas',kurs:'keminiva1',omr:'keminiva1-4',namn:'Knallgas utan rester',kort:'Räkna ut den exakta blandningen och tänd på.',
+ ny:()=>{const n=pick([.2,.25,.3,.4,.5]);return{o:rd(n*32,1),h:rd(2*n*2.02*pick([.5,.6,.7,.75]),2)}},
+ txt:p=>TX`I en behållare finns ${T(p.o)} g syrgas. Du blandar i vätgas och tänder. Reaktionen är \(2\text{H}_2+\text{O}_2\to2\text{H}_2\text{O}\). Molmassorna är 2,02 g/mol för \(\text{H}_2\), 32,0 g/mol för \(\text{O}_2\) och 18,0 g/mol för \(\text{H}_2\text{O}\).`,
+ del:p=>{const n=p.o/32,nh=p.h/2.02;return[
+  ['Hur stor är substansmängden syrgas?',n,'mol',['Dela massan med molmassan.',TX`\(n=\frac{m}{M}\)`],TX`\(n=\frac{${F(p.o)}}{32{,}0}=${lbF(n,3)}\) mol`],
+  [`Du blandar i ${T(p.h)} g vätgas. Hur många gram vatten bildas?`,nh*18,'g',['Vilket ämne tar slut först?','Två H₂ ger två H₂O, alltså lika många mol vatten som mol vätgas.'],TX`\(n(\text{H}_2)=\frac{${F(p.h)}}{2{,}02}\approx${lbF(nh,3)}\) mol. Det räcker inte till all syrgas, så vätgasen begränsar. \(m=${lbF(nh,3)}\cdot18{,}0\approx${lbF(nh*18,2)}\) g vatten.`,2],
+  ['Vilken massa vätgas ska du blanda i för att inget av ämnena ska bli över?',2*n*2.02,'g',['Hur många mol vätgas går det åt till varje mol syrgas?',TX`\(n(\text{H}_2)=2\,n(\text{O}_2)\)`],TX`\(n(\text{H}_2)=2\cdot${lbF(n,3)}=${lbF(2*n,3)}\) mol, så \(m=${lbF(2*n,3)}\cdot2{,}02\approx${lbF(2*n*2.02,2)}\) g.`,2]]},
+ ex:p=>p.h,
+ ut:(p,x)=>{const n=p.o/32,h=x/2.02,d=h/2/n;return x<=0?'Utan vätgas händer ingenting.':d>.98&&d<1.02?`${lbN(x,2)} g vätgas och all syrgas blir vatten. Inget blir över.`:d<1?`Vätgasen tar slut först. ${lbN((n-h/2)*32,1)} g syrgas blir över.`:`Syrgasen tar slut först. ${lbN((h-2*n)*2.02,2)} g vätgas blir över.`},
+ res:{q:'Vätgas väger nästan ingenting jämfört med syrgas, ändå går det åt dubbelt så många molekyler. Förklara skillnaden mellan massa och substansmängd, och resonera om för- och nackdelar med vätgas som bränsle.',krav:['Skiljer tydligt på massa och substansmängd','Använder molmassan för att förklara förhållandet, ungefär 1 till 8 i massa','Ger fördelar, t.ex. att utsläppet är vatten och att energin per kilo är hög','Ger nackdelar, t.ex. lagring, explosionsrisk eller att vätgasen måste tillverkas med energi'],ref:'Substansmängd räknar partiklar, massa beror också på hur mycket varje partikel väger. 2 mol H2 väger 4,04 g och 1 mol O2 väger 32 g, alltså ungefär 1:8. Vätgas ger bara vatten och mycket energi per kilo, men tar stor plats, läcker lätt, är explosiv och är bara klimatsmart om den tillverkas med fossilfri el.'}},
+
+{id:'aker',kurs:'naturkunskapniva1a1',omr:'naturkunskapniva1a1-4',namn:'Räcker åkern?',kort:'100 personer, en åker. Hur mycket kött har de råd med?',
+ ny:()=>{for(;;){const e=4,p=pick([10,12,15,20,25,30]),E=rd(100*e*(1-p/100+p/100*10),0);return{e,E,k:R(2,5)*10}}},
+ txt:p=>`En åker ger ${T(p.E)} GJ ätbar växtenergi på ett år. En människa behöver ungefär ${p.e} GJ mat per år. Räkna med tumregeln att bara 10 % av energin förs vidare till nästa nivå i näringskedjan. I byn bor 100 personer.`,
+ del:p=>{const pr=(p.E/(100*p.e)-1)/9*100;return[
+  ['Hur många personer kan leva på åkern om alla bara äter växterna direkt?',p.E/p.e,'personer',['Hur många gånger ryms en persons behov i åkerns energi?','Dela energin med behovet per person.'],TX`\(\frac{${p.E}}{${p.e}}=${F(p.E/p.e)}\) personer`],
+  ['Hur många personer räcker åkern till om all skörd blir foder och alla bara äter kött?',p.E*.1/p.e,'personer',['Hur mycket energi finns kvar i djuren?','10 % av fodrets energi blir kött.'],TX`\(\frac{0{,}1\cdot${p.E}}{${p.e}}=${lbF(p.E*.1/p.e)}\) personer`],
+  ['Hur stor andel av maten kan komma från kött om åkern precis ska räcka till alla 100? Räkna i procent av energin.',pr,'%',['Hur mycket växtenergi går det åt för 1 GJ kött?',TX`Kalla andelen \(p\). Varje person behöver \(${p.e}\left((1-p)+10p\right)\) GJ från åkern.`],TX`\(100\cdot${p.e}(1+9p)=${p.E}\), så \(1+9p=${lbF(p.E/100/p.e,2)}\) och \(p\approx${lbF(pr)}\) %.`,3]]},
+ ex:p=>0,
+ ut:(p,x)=>{const n=p.E/(p.e*(1+9*x/100));return x<0||x>100?'Andelen måste ligga mellan 0 och 100 %.':n>=99.5?n>101?`Med ${lbN(x)} % kött räcker maten till alla 100, och det blir över.`:`Med ${lbN(x)} % kött räcker maten precis till alla 100.`:`Med ${lbN(x)} % kött räcker maten till ungefär ${Math.floor(n)} av 100 personer.`},
+ res:{q:'Betyder det här att alla borde sluta äta kött? Resonera utifrån energi, ekosystem och samhälle, och visa vad den enkla modellen missar.',krav:['Använder energiförlusten mellan nivåerna som belägg','Tar upp något modellen missar, t.ex. betesmark som inte går att odla, näringsämnen, gödsel eller att 10 % är en grov tumregel','Väger in ekologisk, social eller ekonomisk hållbarhet','Kommer fram till en nyanserad slutsats'],ref:'Energiförlusten gör att växtmat räcker till fler. Men betesdjur kan äta gräs på mark som inte går att odla, håller landskap öppna och ger gödsel, protein och järn. Förlusten varierar mellan djurslag och 10 % är en tumregel. Ett A-svar väger ekologisk, social och ekonomisk hållbarhet och landar i till exempel mindre men bättre kött snarare än ett enkelt ja eller nej.'}}
+];
+function lbGini(y){const s=y.reduce((a,b)=>a+b,0);let k=0;return .8-.4*y.slice(0,4).reduce((a,v)=>a+(k+=v)/s,0)}
+/* ===== 3D-uppgifter (docs/LABB.md): lista, uppgift i tre steg (E, C, A) och ett resonemang. Uppgifterna ligger i labb-data.js, scenerna i src/lab3d. =====
+   Sparas i S.l3.k[id]={n:bästa nivå 0-3,r:resonemang klart,g:omgångar,t}. Pågående svar ligger bara i minnet (lb). */
+const LBA={matte:'Matematik',fysik:'Fysik',teknik:'Teknik',sh:'Samhällskunskap',kemi:'Kemi',nk:'Naturkunskap'},LBN=['E','C','A'],LBI={spela:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>',paus:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>',om:'<svg viewBox="0 0 24 24" aria-hidden="true" class="lin"><path d="M5 12a7 7 0 1 0 2.3-5.2M5 4v4.5h4.5"/></svg>'};
+let lb=null,lb3=null,lbSteg=0;
+const lbK=()=>{if(!S.l3||typeof S.l3!=='object')S.l3={k:{}};return S.l3.k||(S.l3.k={})},lbAmne=u=>LBA[CBY[u.kurs]?.subj];
+const lbKursN=u=>CBY[u.kurs]?.name||'',lbBild=u=>{const i=LB.indexOf(u);return`background-image:url(lab/${TRE.labb['kort.webp']});background-position:${i%4/3*100}% ${(i>>2)/3*100}%`};
+// Talet och enheten hålls ihop på samma rad.
+const lbNb=s=>s.replace(/(\d) (?=(?:kg|m|cm|cm³|cm²|km\/h|m\/s|m\/s²|kN|Nm|ton|GW|GJ|g|mol|öre|mm|kuggar|personer|platser)(?![a-zåäö])|%)/g,'$1\u00a0');
+const lbMark=n=>LBN.map((x,i)=>`<i class="${i<n?'on':''}">${x}</i>`).join('');
+function lbLista(){const k=lbK(),G=new Map();for(const u of LB){const a=lbAmne(u);if(!G.has(a))G.set(a,[]);G.get(a).push(u)}
+  $('#lbKort').innerHTML=Object.values(LBA).map(a=>[a,G.get(a)||[]]).map(([a,L])=>`<h2>${esc(a)}</h2><ul class="lbrut">${L.map(u=>{const n=k[u.id]?.n||0;return`<li><button type="button" class="lbk" data-a="oppna" data-id="${u.id}"><span class="lbb" style="${lbBild(u)}"></span><span class="lbt"><b>${esc(u.namn)}</b><span>${esc(u.kort)}</span></span><span class="lbn" role="img" aria-label="${n?'Klarat till nivå '+LBN[n-1]:'Inte gjord än'}">${lbMark(n)}</span></button></li>`}).join('')}</ul>`).join('')}
+function lbNy(u){const p=u.ny();lb={u,p,D:u.del(p),st:[0,1,2].map(()=>({n:0,h:0,ok:0,sedd:0,v:''})),x:null,res:null}}
+function lbOppna(id,fokus=1){const u=LB.find(x=>x.id===id);if(!u)return;if(lb?.u!==u)lbNy(u);lbRita();if(fokus){scrollTo(0,0);$('#lbNamn').focus({preventScroll:true})}lbScen()}
+function lbRita(){const{u,p,D}=lb;$('#lbLista').hidden=true;$('#lbUppg').hidden=false;$('#lbKurs').textContent=lbKursN(u);$('#lbNamn').textContent=u.namn;$('#lbTxt').textContent=lbNb(u.txt(p));math($('#lbTxt'));$('#lb2d').style.cssText=lbBild(u);$('#lbUt').innerHTML='';
+  $('#lbDel').innerHTML=D.map((d,i)=>`<form class="lbd" data-i="${i}" novalidate><p class="lbf"><i class="lbniva n${LBN[i]}" title="${LBN[i]}-nivå">${LBN[i]}</i><span><b>${'abc'[i]})</b> ${esc(lbNb(d[0]))}</span></p>
+    <div class="lbsv"><label class="lbin"><input type="text" inputmode="${D.some(q=>q[1]<0)?'text':'decimal'}" autocomplete="off" enterkeyhint="${i===2?'go':'done'}" aria-label="Svar på ${'abc'[i]}" id="lbS${i}">${d[2]?`<span>${esc(d[2])}</span>`:''}</label><button class="${i===2?'pri':''}">${i===2?'Kör i 3D':'Svara'}</button></div>
+    <div class="lbm" aria-live="polite"></div><div class="lbh"></div><div class="row lbhj"><button type="button" class="lbl" data-a="led" data-i="${i}">Ledtråd</button><button type="button" class="lbl" data-a="losn" data-i="${i}">Visa lösningen</button></div></form>`).join('');
+  $$('#lbDel .lbf>span').forEach(math);lb.st.forEach((s,i)=>{$('#lbS'+i).value=s.v;lbDel(i)});lbResRita();lbVis()}
+// Ritar om en deluppgifts besked, ledtrådar och lösning efter dess läge.
+function lbDel(i){const s=lb.st[i],d=lb.D[i],f=$(`#lbDel form[data-i="${i}"]`);f.classList.toggle('klar',!!s.ok);
+  f.querySelector('.lbm').innerHTML=s.m?`<p class="${s.ok?'ok':'no'}">${esc(s.m)}</p>`:'';
+  const h=f.querySelector('.lbh');h.innerHTML=d[3].slice(0,s.h).map(t=>`<div class="hint">${esc(t)}</div>`).join('')+(s.sedd||s.ok?`<div class="sol">${esc(d[4])}</div>`:'');math(h);
+  const L=f.querySelector('[data-a=led]'),V=f.querySelector('[data-a=losn]');L.hidden=s.ok||s.sedd||s.h>=d[3].length;L.textContent=s.h?'En ledtråd till':'Ledtråd';V.hidden=s.ok||s.sedd}
+const lbRatt=(x,a,tol=1.5)=>Math.abs(x-a)<=Math.max(Math.abs(a)*tol/100,1e-9)+1e-9;
+// Rätt siffror men fel enhet (km/h mot m/s, tusental, procent): säg det i stället för bara "fel".
+const lbEnhet=(x,a,tol)=>x!==0&&[3.6,1/3.6,1e3,1e-3,100,.01].some(f=>lbRatt(x*f,a,tol));
+function lbSvara(i){const s=lb.st[i],d=lb.D[i],inp=$('#lbS'+i),x=num(inp.value),{u}=lb;s.v=inp.value;act('labb');
+  if(!Number.isFinite(x)){s.m='Skriv ett tal, till exempel 12,5.';lbDel(i);inp.focus();return}
+  const ok=lbRatt(x,d[1],d[5]),forsta=!s.n&&!s.sedd;s.n++;
+  if(forsta){const t=S.topics[u.omr]||{r:0,w:0};ok?t.r++:t.w++;S.topics[u.omr]=t;eloUpd(u.omr,i,ok?(s.h?.5:1):0);bump('q')}
+  if(ok){s.ok=1;s.m=s.sedd?'Rätt. Du hade sett lösningen, så ta nya tal om du vill ha nivån.':'Rätt!';if(!s.sedd)lbSpara({n:i+1})}
+  else{s.ok=0;s.m=lbEnhet(x,d[1],d[5])?'Siffrorna stämmer nästan. Kolla enheten och storleken på talet.':i===2?'Inte rätt än. Titta i scenen vad som händer med ditt svar.':'Inte rätt än. Vilket samband använde du, och gäller det här?'}
+  if(s.ok&&i===2&&!lb.raknad){lb.raknad=1;lbSpara({g:1})}
+  save();lbDel(i);if(i===2){lb.x=x;inp.blur();lbKor()}
+  const box=$(`#lbDel form[data-i="${i}"] .lbm`);if(!ok&&forsta){const tn=TNAME[u.omr],q=`${u.txt(lb.p)}\n${d[0]}`;errAdd({course:tn?.[1]?.name,area:tn?.[0],q,ans:`${inp.value} ${d[2]}`,right:`${T(d[1])} ${d[2]}. Lösning: ${d[4]}`,src:'labb'},box);socr({q,a:d[1],u:d[2],s:d[4]},inp.value,box)}
+  lbResRita()}
+function lbSpara({n=0,r=0,g=0}){const k=lbK(),e=k[lb.u.id]||{n:0,r:0,g:0};k[lb.u.id]={n:Math.max(e.n||0,n),r:e.r||r?1:0,g:(e.g||0)+g,t:Date.now()};save()}
+/* ---- resonemanget: låst tills c) är rätt eller lösningen är sedd ---- */
+function lbResRita(){const o=$('#lbRes'),r=lb.u.res,c=lb.st[2],pa=c.ok||c.sedd;if(!pa){o.innerHTML='';return}if(o.firstChild&&lb.resV)return;lb.resV=1;const ai=!!window.claude?.use&&!S.noai;
+  o.innerHTML=`<section class="lbres"><h2>Resonera${r.oppen?' och ta ställning':''}</h2><p>${esc(r.q)}</p><textarea id="lbRt" rows="6" aria-label="Ditt resonemang" placeholder="Skriv med egna ord. Använd dina uträkningar som belägg."></textarea><div class="row">${ai?'<button type="button" class="pri" data-a="bedom">Bedöm</button>':''}<button type="button" class="${ai?'':'pri'}" data-a="jamfor">Jämför själv</button></div><div id="lbRb" aria-live="polite"></div></section>`;$('#lbRt').value=lb.rt||'';math(o)}
+const lbResK=()=>{const t=lb.rt=$('#lbRt').value.trim();if(t.length>=40)return t;$('#lbRb').innerHTML='<p class="mute">Skriv ett eget försök på minst en mening först.</p>';$('#lbRt').focus();return''};
+async function lbBedom(b){const t=lbResK(),{u,p,D}=lb,o=$('#lbRb');if(!t)return;act('labb');b.disabled=true;
+  try{const r=await hand3({course:lbKursN(u),problem:`${u.txt(p)}\nEleven har redan räknat ut: ${D.map(d=>`${d[0]} ${T(d[1])} ${d[2]}`).join(' ')}\nResonemangsuppgift som ska bedömas: ${u.res.q}\nDet här bör ett A-svar innehålla: ${u.res.krav.join('; ')}.${u.res.oppen?' Frågan är öppen: bedöm hur väl eleven underbygger och nyanserar, aldrig vilken åsikt hen har.':''}`,ref:u.res.ref,typed:t,box:o});
+    if(!r||!$('#lbRb')||lb.u!==u)return;const niva=['F','E','C','A'].includes(r.niva)?r.niva:'E';o.innerHTML=abResH({...r,niva});math(o);bump('q');if(niva==='A'||niva==='C')lbSpara({r:1})}
+  catch(e){o.innerHTML=`<p class="mute">${esc(aiErr(e))} Du kan jämföra själv i stället.</p>`}finally{b.disabled=false}}
+function lbJamfor(){if(!lbResK())return;act('labb');const{u}=lb;$('#lbRb').innerHTML=`<div class="lbjf"><h3>Vad finns med i ditt svar?</h3>${u.res.krav.map((k,i)=>`<label class="lbck"><input type="checkbox" data-krav="${i}"><span>${esc(k)}</span></label>`).join('')}<details><summary>Ett exempel på resonemang</summary><p>${esc(u.res.ref)}</p></details><p class="mute" id="lbJr"></p></div>`;math($('#lbRb'))}
+/* ---- 3D ---- */
+const lbVis=()=>{const{u,p,x,D}=lb,e=u.ex(p),d=D[2];$('#lbVis').textContent=lb.fel3?'3D går inte att visa här. Uppgiften fungerar ändå.':!lb3?'Bygger scenen…':x!=null?`Ditt svar: ${T(x)} ${d[2]}`:e==null?'Svara på c) så körs scenen med ditt tal.':u.exT?u.exT(p):`Exempel: ${T(e)} ${d[2]}`};
+function lbStang(){lbSteg++;const o=lb3;lb3=null;o?.stang();$('#lb3d').replaceChildren();$('#lbSpela').disabled=$('#lbTid').disabled=true;$('#lbKraft').hidden=true;$('#lbScen').classList.remove('klar')}
+async function lbScen(){lbStang();const n=lbSteg,L=lb,rm=matchMedia('(prefers-reduced-motion:reduce)').matches;L.fel3=0;lbVis();$('#lbTal').innerHTML='';
+  try{const[,E]=await Promise.all([tre3d('kropp'),tre3d('lab')]);if(n!==lbSteg)return;
+    const o=await E.starta($('#lb3d'),{id:L.u.id,P:L.p,niva:treNiva(),rm,namn:'3D-scen: '+L.u.namn,onTid:(k,sp)=>{if(document.activeElement!==$('#lbTid')||sp)$('#lbTid').value=Math.round(k*1000);const l=sp?'paus':k>.999?'om':'spela';if($('#lbSpela').dataset.l!==l){$('#lbSpela').dataset.l=l;$('#lbSpela').innerHTML=LBI[l];$('#lbSpela').setAttribute('aria-label',{paus:'Pausa',om:'Spela om',spela:'Spela upp'}[l])}},
+      onTal:t=>{const d=$('#lbTal');t.forEach(([a,b],i)=>{let e=d.children[i];if(!e){e=document.createElement('div');e.innerHTML='<dt></dt><dd></dd>';d.append(e)}if(e.a!==a)e.firstChild.textContent=e.a=a;if(e.b!==b)e.lastChild.textContent=e.b=b})},onKlar:x=>{if(L===lb&&L.x!=null)lbKlar()}});
+    if(n!==lbSteg){o.stang();return}lb3=o;$('#lbSpela').disabled=$('#lbTid').disabled=false;$('#lbKraft').hidden=!o.harKraft;$('#lbKraft').setAttribute('aria-pressed','true');$('#lbScen').classList.add('klar');lbVis();o.kor(lbX(L)??L.u.ex(L.p))}
+  catch(e){if(n!==lbSteg)return;console.warn('3D-uppgift',e);L.fel3=1;lbVis();if(L.x!=null)lbKlar()}}
+// Ett godkänt svar är avrundat. Scenen kör det exakta, annars kan 65,3 i stället för 65,28 ge en krock fast svaret är rätt.
+const lbX=L=>L.st[2].ok?L.D[2][1]:L.x;
+function lbKor(){$('#lbUt').innerHTML='';lbVis();if(innerWidth<900)$('#lbScen').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});if(lb3)lb3.kor(lbX(lb));else if(lb.fel3)lbKlar()}
+// När scenen har spelat klart: säg vad som hände och visa nästa steg.
+function lbKlar(){const{u,p,st}=lb,ok=st[2].ok;$('#lbUt').innerHTML=`<div class="xfb ${ok?'ok':'no'}"><p>${esc(lbNb(u.ut(p,lbX(lb))))}</p><button type="button" class="${ok?'pri':''}" data-a="${ok?'vidare':'andra'}">${ok?'Vidare till resonemanget':'Ändra svaret'}</button></div>`;math($('#lbUt'))}
+const lbTill=(s,f)=>{const e=$(s);e?.scrollIntoView({block:'center'});f&&e?.focus({preventScroll:true})};
+const LBK={oppna:b=>lbOppna(b.dataset.id),lista:()=>{const id=lb?.u.id;lbStang();$('#lbUppg').hidden=true;$('#lbLista').hidden=false;lbLista();const k=$(`.lbk[data-id="${id}"]`);k?.scrollIntoView({block:'center'});k?.focus({preventScroll:true})},nya:()=>{lbNy(lb.u);lbRita();lbScen();$('#lbNamn').focus({preventScroll:true})},
+  spela:()=>lb3?.spela($('#lbSpela').dataset.l!=='paus'),kraft:b=>{const v=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',v);lb3?.krafter(v)},
+  led:b=>{const i=+b.dataset.i;lb.st[i].h++;act('labb');lbDel(i);if(b.hidden)$('#lbS'+i).focus()},losn:b=>{const i=+b.dataset.i,s=lb.st[i];if(!s.n){s.m='Gör ett eget försök först. Sedan kan du se lösningen.';return lbDel(i)}s.sedd=1;act('labb');lbDel(i);lbResRita()},
+  bedom:lbBedom,jamfor:lbJamfor,vidare:()=>lbTill('#lbRt',1),andra:()=>{lbTill('#lbS2',1);$('#lbS2').select()}};
+$('#v-labb').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)LBK[b.dataset.a]?.(b)});
+$('#v-labb').addEventListener('submit',e=>{e.preventDefault();lbSvara(+e.target.dataset.i)});
+$('#v-labb').addEventListener('input',e=>{if(e.target.id==='lbTid')lb3?.sok(+e.target.value/1000);else if(e.target.id==='lbRt')lb.rt=e.target.value});
+$('#v-labb').addEventListener('change',e=>{if(!e.target.dataset.krav)return;const L=$$('#lbRb [data-krav]'),n=L.filter(x=>x.checked).length;$('#lbJr').textContent=n===L.length?'Allt är med. Bra jobbat!':`${n} av ${L.length}. Lägg till det som saknas i ditt svar.`;if(n===L.length)lbSpara({r:1})});
+function lbRender(){const id=lbVal;lbVal='';if(id&&(lb?.u.id!==id||$('#lbUppg').hidden))return lbOppna(id);if(lb&&!$('#lbUppg').hidden){if(!lb3)lbScen();return}lbLista()}
+let lbVal='';
+// Länk från övningssidan när momentet har en 3D-uppgift.
+const lbLank=omr=>{const u=LB.find(x=>x.omr===omr);return u?`<button type="button" class="lblank" data-lb="${u.id}"><span class="lbb" style="${lbBild(u)}" aria-hidden="true"></span><span><b>Se det i 3D</b>${esc(u.namn)}</span></button>`:''};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lb]');if(b){lbVal=b.dataset.lb;location.hash='#labb'}});
+addEventListener('sp:route',e=>{if(e.detail!=='labb'&&(lb3||$('#lbScen').firstElementChild&&lbSteg))lbStang()});
+console.assert(LB.every(u=>TNAME[u.omr]&&lbAmne(u)),'3D-uppgifter: kurs eller moment saknas',LB.filter(u=>!TNAME[u.omr]||!lbAmne(u)).map(u=>[u.id,CBY[u.kurs]?.subj]));
+console.assert(lbRatt(63.5,63.502)&&!lbRatt(60,63.5)&&lbEnhet(17.64,63.5)&&!lbEnhet(0,5)&&lbRatt(0,0),'lbRatt');
 var chStat=false;
 function chLadder(){const c=CHc,s=chS(),d=s.done,nd=Object.keys(d).length;
   $('#chLad').innerHTML=`<div class="chlh"><h3>Stegen</h3><button type="button" id="chAutoB" class="${s.auto?'pri':''}" aria-pressed="${!!s.auto}">Auto efter rating</button></div><div class="chl">`
@@ -6222,7 +6599,7 @@ function showQ(){if(!$('#fmBox').hidden)renderFm();const q=cur.q;$('#qTopic').te
   $('#qText').textContent=q.q;math($('#qText'));$('#ansForm').hidden=!!(q.opts||q.wait);$('#qOpts').hidden=!q.opts;
   $('#qOpts').innerHTML=(q.opts||[]).map((o,i)=>`<button class="opt" data-k="${i}">${esc(o)}</button>`).join('');math($('#qOpts'));
   $$('#qOpts .opt').forEach((b,i)=>b.onclick=()=>{const o=q.opts[i];if(setOn()){if(cur.answered)return;b.classList.add('on');grade(+b.dataset.k===q.a,o);return}if(cur.answered&&$('#qOpts .ok'))return;const ok=+b.dataset.k===q.a;b.classList.add(ok?'ok':'no');if(ok)$('#qOpts').classList.add('done');grade(ok,o)});$('#qOpts').classList.remove('done');$('#qUnit').textContent=q.u||'';$('#ans').value='';$('#verdict').textContent='';$('#verdict').className='verdict';$('#hints').innerHTML='';$('#workOut').textContent='';
-  $('#hintBtn').disabled=!(q.h&&q.h.length);cur.conf=null;$$('#confRow button').forEach(b=>b.setAttribute('aria-pressed','false'));const so=setOn();$('#solBtn').hidden=so;$('#solBtn').disabled=!cur.answered;$('#solBtn').title=cur.answered?'':'Gör ett eget försök först';$('#setTg').hidden=!['matte','fysik'].includes(cur.subj);$('#setTg').setAttribute('aria-pressed',so);if(!$('#pad').hidden)padTask()}
+  $('#q3d').innerHTML=lbLank(q.t||cur.topic);$('#hintBtn').disabled=!(q.h&&q.h.length);cur.conf=null;$$('#confRow button').forEach(b=>b.setAttribute('aria-pressed','false'));const so=setOn();$('#solBtn').hidden=so;$('#solBtn').disabled=!cur.answered;$('#solBtn').title=cur.answered?'':'Gör ett eget försök först';$('#setTg').hidden=!['matte','fysik'].includes(cur.subj);$('#setTg').setAttribute('aria-pressed',so);if(!$('#pad').hidden)padTask()}
 const num=s=>{s=String(s).trim().replace(/−/g,'-').replace(/\s/g,'').replace(',','.');if(s.includes('/')){const [a,b]=s.split('/').map(Number);return a/b}return s===''?NaN:Number(s)};
 $('#ansForm').onsubmit=e=>{e.preventDefault();const q=cur.q,x=num($('#ans').value);if(isNaN(x)){$('#verdict').textContent='Skriv ett tal, t.ex. 2,5 eller 3/4';$('#verdict').className='verdict no';return}
   const tol=q.tol??Math.max(.011,Math.abs(q.a)*.01);grade(Math.abs(x-q.a)<=tol,$('#ans').value)};
@@ -6744,7 +7121,7 @@ ${det('p','Placering, rörelse och steg',`<div class="mdxyz">${[['x','Sida'],['y
 <label for="mdRo">Rörelse</label><select id="mdRo">${mdOpt(MDR,n.r)}</select>${n.r==='bana'||n.r==='aker'?`<label for="mdO">${n.r==='bana'?'Runt':'Till'}</label><select id="mdO"><option value="">Välj</option>${mdOpt(oth,n.o)}</select>`:''}
 ${m.st.length?`<label for="mdSt">Visas</label><select id="mdSt"><option value="0">Alltid</option>${m.st.map((t,i)=>`<option value="${i+1}"${n.st===i+1?' selected':''}>Från steg ${i+1}</option>`).join('')}</select>`:''}`)}`;
   const id=n.id,up=(q,v,key)=>mdDo(m=>{const x=mdN(id);if(!x)return;x[q]=v;if('xyz'.includes(q))m.au='';if(m.au&&'fs'.includes(q))mdLayout(m)},key),on=(i,ev,f)=>{const e=$('#'+i);if(e)e['on'+ev]=f};
-  B.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>up('c',+b.dataset.c));B.querySelectorAll('details').forEach(d=>d.ontoggle=()=>{if(d.open)md.det=d.dataset.det;else if(md.det===d.dataset.det)md.det=''});
+  B.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>up('c',+b.dataset.c));/* click, inte toggle: toggle kommer först vid nästa bild, och en omritning innan dess fällde ihop gruppen */B.querySelectorAll('details>summary').forEach(s=>s.onclick=()=>{const d=s.parentNode;md.det=d.open?'':d.dataset.det});
   on('mdFo','change',e=>up('f',e.target.value));on('mdD','input',e=>up('d',e.target.value,'d'+id));for(const[i,q]of[['mdS','s'],['mdRy','ry'],['mdRz','rz']])on(i,'input',e=>up(q,+e.target.value,q+id));
   B.querySelectorAll('[data-q]').forEach(b=>b.oninput=()=>{const v=mdNum(b.value,-90,90,null);if(v!==null)up(b.dataset.q,v,b.dataset.q+id)});on('mdRo','change',e=>up('r',e.target.value));on('mdO','change',e=>up('o',e.target.value));on('mdSt','change',e=>up('st',+e.target.value));
   B.querySelectorAll('.mdk').forEach(d=>{const i=+d.dataset.i;d.querySelector('input').oninput=e=>mdDo(m=>{m.k[i].tx=e.target.value},'k'+i);d.querySelector('[type=checkbox]').onchange=e=>mdDo(m=>{m.k[i].fl=e.target.checked},'f'+i+e.target.checked);d.querySelector('button').onclick=()=>mdDo(m=>{m.k.splice(i,1);if(m.au)mdLayout(m)})});
@@ -8056,7 +8433,7 @@ const starta=id=>{if(R.classList.contains('prov'))return;ga('idag');setTimeout((
 const runda=()=>starta('r5Go'),fokus=()=>starta('tStart');
 // [vy, namn, tangent med Cmd/Ctrl]: siffrorna följer flikarna
 const GA=[['karta','Karta','1'],['idag','Idag','2'],['kurser','Plugga','3'],['kal','Planera','4'],['pussel','Pussel','5'],['gym','Gym','6'],['profil','Profil','7'],0,
- ['aprob','A-problem','Shift+A'],['prog','Programmering','Shift+P'],['skriv','Skriva','Shift+S'],['tempo','Skrivtempo','Shift+T'],['mind','Tankekarta','Shift+M'],['lyssna','Lyssna','Shift+L'],['kort','Repetera','Shift+R'],0,
+ ['labb','3D-uppgifter','Shift+X'],['aprob','A-problem','Shift+A'],['prog','Programmering','Shift+P'],['skriv','Skriva','Shift+S'],['tempo','Skrivtempo','Shift+T'],['mind','Tankekarta','Shift+M'],['lyssna','Lyssna','Shift+L'],['kort','Repetera','Shift+R'],0,
  ['schema','Schema','Shift+E'],['plan','Planering','Shift+N'],0,['mat','Mat','Shift+B']];
 const DOLDA=['karta','pussel','gym','mat'],plugg=()=>$('pluggB').getAttribute('aria-pressed')==='true';
 const helskarm=()=>document.fullscreenElement?document.exitFullscreen():R.requestFullscreen().catch(()=>{});
@@ -8120,9 +8497,9 @@ window.claude?.use?.('desktop').then(D=>D?.window?dator(D):inst(D?.install)).cat
 (function(){try{
 var D={hq:'Högkvarteret',plugga:'Plugga-kvarteren',planera:'Hamnen',pussel:'Tornet',gym:'Arenan',profil:'Arkivet'};
 // view hash -> [district, location name]
-var L={idag:['hq','Idag'],kurser:['plugga','Kurser'],aprob:['plugga','A-problem'],prog:['plugga','Programmering'],skriv:['plugga','Skriva'],tempo:['plugga','Skrivtempo'],mind:['plugga','Tankekarta'],lyssna:['plugga','Lyssna'],kort:['plugga','Repetera'],
+var L={idag:['hq','Idag'],kurser:['plugga','Kurser'],labb:['plugga','3D-uppgifter'],aprob:['plugga','A-problem'],prog:['plugga','Programmering'],skriv:['plugga','Skriva'],tempo:['plugga','Skrivtempo'],mind:['plugga','Tankekarta'],lyssna:['plugga','Lyssna'],kort:['plugga','Repetera'],
 schema:['planera','Schema'],kal:['planera','Kalender'],plan:['planera','Planering'],prov:['planera','Prov'],pussel:['pussel','Schackpussel'],gym:['gym','Gym'],mat:['gym','Mat'],profil:['profil','Profil']};
-var ORDER=['idag','kurser','aprob','prog','skriv','tempo','mind','lyssna','kort','schema','kal','plan','prov','pussel','gym','mat','profil'];
+var ORDER=['idag','kurser','labb','aprob','prog','skriv','tempo','mind','lyssna','kort','schema','kal','plan','prov','pussel','gym','mat','profil'];
 var reduce=matchMedia('(prefers-reduced-motion: reduce)');
 var prev=null,prevHash=null,timer=0;
 function loc(h){h=h||'';if(L[h])return L[h];if(/^(kurs-|matte$|fysik$|teknik$)/.test(h))return L.kurser;return null}
@@ -8254,7 +8631,7 @@ gameTick(true);setInterval(gameTick,3000);addEventListener('hashchange',()=>setT
 var M=null;
 // [bredd, djup, höjd] i kartenheter; typ styr form/tillbehör
 var DIM={idag:[34,34,150],pussel:[14,14,118],gym:[66,66,14],mat:[39,24,16],schema:[46,18,15],kal:[40,22,22],plan:[30,26,12],profil:[36,26,54],
- kurser:[30,22,38],aprob:[20,20,56],prog:[32,20,32],skriv:[18,26,44],tempo:[24,22,22],mind:[30,20,16],lyssna:[14,14,70],kort:[28,28,26]};
+ kurser:[30,22,38],aprob:[20,20,56],prog:[32,20,32],skriv:[18,26,44],tempo:[24,22,22],mind:[30,20,16],lyssna:[14,14,70],kort:[28,28,26],labb:[34,20,72]};
 var KIND={idag:'hq',pussel:'tower',gym:'arena',schema:'port',kal:'port',plan:'port',profil:'stack',lyssna:'tower'};
 var box='<i class="hp-f hp-n"></i><i class="hp-f hp-s"></i><i class="hp-f hp-e"></i><i class="hp-f hp-w"></i><i class="hp-f hp-t"></i>';
 var X={hq:'<i class="hp-x hp-beam"></i>',tower:'<i class="hp-x hp-ant"></i>',port:'<i class="hp-x hp-crane"></i>',stack:'<i class="hp-x hp-slab"></i>',campus:''};
@@ -8462,6 +8839,7 @@ var G={
  kort:'<rect class="m-lm" x="-20" y="-16" width="30" height="40" rx="3" transform="rotate(-14)"/><rect class="m-lm" x="-13" y="-19" width="30" height="40" rx="3" transform="rotate(4)"/><rect class="m-lm" x="-6" y="-20" width="30" height="40" rx="3" transform="rotate(18)"/><text class="m-glyph" x="10" y="6" text-anchor="middle" transform="rotate(18)">?</text>',
  mind:'<path class="m-lmd" d="M0 0L-21-13M0 0L20-16M0 0L-17 17M0 0L22 12M20-16L31-5"/><circle class="m-lm" r="10"/><circle class="m-lm" cx="-23" cy="-14" r="6"/><circle class="m-lm" cx="21" cy="-17" r="6"/><circle class="m-lm" cx="-18" cy="18" r="6"/><circle class="m-lm" cx="24" cy="13" r="6"/><path class="m-lmd" d="M0 5V-4M0 0q-5 0-5-4M0-1q5 0 5-4"/>',
  tempo:'<path class="m-lm" d="M-24-6A24 20 0 0 1 24-6Z"/><rect class="m-lm" x="-27" y="-6" width="54" height="28" rx="3"/><path class="m-lmd" d="M-20 2h5M-10 2h5M0 2h5M10 2h5M-20 9h5M-10 9h5M0 9h5M10 9h5M-13 16h26M0-26v-9M-5-31h10"/>',
+ labb:'<path class="m-lm" d="M0-26L22-14V12L0 24L-22 12V-14Z"/><path class="m-lmd" d="M-22-14L0-2L22-14M0-2V24"/><path class="m-lmd" d="M0-2V-38M-5-32L0-38L5-32"/><circle class="m-beacon" cy="-2" r="3"/>',
  schema:'<path class="m-lm" d="M-30 22V-14h20v36M-10 22V-2h20v24M10 22V-20h20v42"/><path class="m-lmd" d="M-30-2h20M-30 10h20M-10 10h20M10-8h20M10 4h20M10 14h20M-34 22h68"/>',
  kal:'<path class="m-lm" d="M-28-14h56v38h-56z"/><path class="m-lmd" d="M-28-4h56M-14-4v28M0-4v28M14-4v28M-28 10h56M-18-20v8M18-20v8"/>',
  plan:'<path class="m-lm" d="M-6 28V-26h6V28Z"/><path class="m-lmd" d="M-14 28h28M-3-26L-26-12H34L0-26M28-12v20M24 8h8v6h-8z M-6 0l6-8M-6-12l6 8M-6 12l6-8"/>',
@@ -8480,6 +8858,7 @@ var SPOTS=[
  ['kort','plugga','Repetera','#kort',282,392,'Kortleken'],
  ['mind','plugga','Tankekarta','#mind',388,272,'Växthuset'],
  ['tempo','plugga','Skrivtempo','#tempo',656,322,'Telegrafen'],
+ ['labb','plugga','3D-uppgifter','#labb',655,160,'Experimenttornet'],
  ['schema','planera','Schema','#schema',1030,764,'Containerkajen'],
  ['kal','planera','Kalender','#kal',1170,752,'Kalendermagasinet'],
  ['plan','planera','Planering','#plan',1310,772,'Lyftkranen'],
@@ -8788,7 +9167,7 @@ setInterval(()=>{if(onMap())run()},30000);
    Läser window.SP_MAP (mapart.js), SPMap (mapengine.js) och SPIntel.summary() om de finns. */
 (function(){try{
 var D=[['hq','Högkvarteret',[['idag','Idag']]],
-  ['plugga','Plugga-kvarteren',[['kurser','Kurser'],['aprob','A-problem'],['prog','Programmering'],['skriv','Skriva'],['tempo','Skrivtempo'],['mind','Tankekarta'],['lyssna','Lyssna'],['kort','Repetera']]],
+  ['plugga','Plugga-kvarteren',[['kurser','Kurser'],['labb','3D-uppgifter'],['aprob','A-problem'],['prog','Programmering'],['skriv','Skriva'],['tempo','Skrivtempo'],['mind','Tankekarta'],['lyssna','Lyssna'],['kort','Repetera']]],
   ['planera','Hamnen',[['schema','Schema'],['kal','Kalender'],['plan','Planering']]],
   ['pussel','Tornet',[['pussel','Schackpussel']]],['gym','Arenan',[['gym','Gym'],['mat','Mat']]],['profil','Arkivet',[['profil','Profil']]]];
 var SPOT={};D.forEach(function(d){d[2].forEach(function(s){SPOT[s[0]]={id:s[0],name:s[1],district:d[0],dname:d[1]}})});
@@ -8930,7 +9309,7 @@ S.on('focus',()=>{peka(null);hud=0});
 
 /* ---------- skyltar: följer 3D-punkter, krockar inte med varandra eller HUD:en, göms bakom hus (men inte bakom hamnens egna kranar, därav 140 m) ---------- */
 // Punkten på huset som skylten pekar på: [x, y, höjd]
-const FAST={idag:[840,450,188],kurser:[129,286,52],aprob:[250,170,40],prog:[441,178,83],skriv:[566,235,57],lyssna:[466,383,38],kort:[283,391,60],mind:[388,272,28],tempo:[656,316,34],
+const FAST={idag:[840,450,188],kurser:[129,286,52],aprob:[250,170,40],prog:[441,178,83],skriv:[566,235,57],lyssna:[466,383,38],kort:[283,391,60],mind:[388,272,28],tempo:[656,316,34],labb:[655,160,104],
   schema:[1030,764,30],kal:[1188,753,62],plan:[1306,771,79],pussel:[1280,214,132],gym:[330,760,36],mat:[478,741,17],profil:[845,165,44]};
 const KVF={plugga:[360,280,50],planera:FAST.kal};
 let L=null,matta=false,hud=0,hinder=[],ruta=0,nylagg=true;

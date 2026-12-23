@@ -16,7 +16,7 @@ K.scen=async(el,o={})=>{const T=window.SP3,hog=o.niva==='hog',rm=!!o.rm;
     m:{az:0,el:.05,av:4,x:0,y:.86,z:0,zoom:1},v:{},grans:{el:[-.25,.9],zoom:[1,2.6]}};
   s.v={...s.m};
   /* ---- Filer ---- */
-  s.hamta=async n=>{const r=await fetch(K.bas+((K.filer||{})[n]||n),{signal:s.signal});if(!r.ok)throw Error(n+' '+r.status);const b=await r.arrayBuffer(),u=new Uint8Array(b);s.last+=u.length;
+  s.hamta=async n=>{const r=await fetch((o.bas??K.bas)+(((o.filer||K.filer)||{})[n]||n),{signal:s.signal});if(!r.ok)throw Error(n+' '+r.status);const b=await r.arrayBuffer(),u=new Uint8Array(b);s.last+=u.length;
     if(!n.endsWith('.glb')||u[0]!==123)return b; // build.py packar .glb som gzip i base64 i json
     const t=JSON.parse(new TextDecoder().decode(u)).data,g=Uint8Array.fromBase64?.(t)||Uint8Array.from(atob(t),c=>c.charCodeAt(0));return new Response(new Blob([g]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()};
   s.json=async n=>JSON.parse(new TextDecoder().decode(await s.hamta(n)));
