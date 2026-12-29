@@ -582,4 +582,34 @@ K.ovning=async(el,o={})=>{const s=await K.scen(el,{niva:o.niva,rm:o.rm,namn:'Öv
 })();
 
 }catch(e){console.warn("kropp3d: 50-ovningar.js",e)}
+try{
+/* ===== Organen inne i hologramkroppen: SPKROPP.organ(el,{niva,rm,delar:{lever:.2,…},onVal}) -> {visa,valj,stang}. Egna, förenklade former. ===== */
+(()=>{
+const K=window.SPKROPP;
+// [färg, delar: [form, x, y, z, bredd, höjd, djup, vridning z]]. +x är kroppens vänstra sida, mått i meter.
+const ORG={hjarna:[0xffb9a8,[['veck',.028,1.655,.0,.033,.05,.068,.06],['veck',-.028,1.655,.0,.033,.05,.068,-.06],['rund',0,1.605,-.035,.034,.02,.026,0]]],
+ hjarta:[0xff4b4b,[['hjarta',.018,1.302,.045,.044,.056,.038,.5],['ror',.004,1.362,.03,.013,.035,.013,-.15]]],
+ lever:[0xc4583a,[['kil',-.05,1.18,.032,.105,.074,.066,.16]]],
+ njurar:[0xd97b5a,[['bona',.062,1.125,-.045,.024,.047,.022,.18],['bona',-.062,1.112,-.045,.024,.047,.022,-.18]]],
+ ovrigt:[0x52d6ff,[['lunga',.078,1.312,.0,.052,.115,.068,-.06],['lunga',-.08,1.312,.0,.056,.115,.068,.06]]]};
+const FORM={rund:(x,y,z)=>1,veck:(x,y,z)=>1+.07*Math.sin(y*17+Math.sin(z*9)*2.2)*Math.cos(z*13+x*6)+.03*Math.sin(x*23+z*19),
+ hjarta:(x,y,z)=>1-.30*Math.max(0,-y)*(.5+x*.5)+.14*Math.max(0,y)*Math.abs(x),kil:(x,y,z)=>(.80-.34*x)*(1-.30*Math.max(0,-y)*(.5+.5*x))*(1-.22*Math.exp(-((x-.15)**2)*60)*Math.max(0,-y)),
+ bona:(x,y,z)=>1-.24*Math.exp(-y*y*7)*Math.max(0,x),lunga:(x,y,z)=>1-.36*Math.max(0,y)**2-.12*Math.max(0,-z),ror:(x,y,z)=>1};
+K.organ=async(el,o={})=>{const k=await K.kropp(el,{niva:o.niva,rm:o.rm}),s=k.scen,T=s.T;try{
+  // kroppen blir ett genomskinligt skal
+  s.scene.traverse(q=>{if(q.isMesh&&q.visible&&q.parent!==s.scene)for(const m of[].concat(q.material)){m.transparent=true;m.depthWrite=false;m.blending=T.AdditiveBlending}});
+  s.duk.setAttribute('aria-label','Kroppens organ i 3D. Vrid med piltangenterna, välj organ i listan nedanför.');
+  const grupp=new T.Group(),org={};grupp.renderOrder=2;for(const id in ORG){const[farg,L]=ORG[id],g=new T.Group(),m=new T.MeshStandardMaterial({color:farg,roughness:.42,metalness:0,emissive:farg,emissiveIntensity:.22,transparent:id==='ovrigt',opacity:id==='ovrigt'?.34:1,depthWrite:id!=='ovrigt'});
+    for(const[form,x,y,z,b,h,d,v]of L){const G=new T.SphereGeometry(1,s.hog?56:32,s.hog?40:22),P=G.attributes.position,f=FORM[form];for(let i=0;i<P.count;i++){let X=P.getX(i)*(x<0&&form!=='kil'?-1:1);const r=f(X,P.getY(i),P.getZ(i));P.setXYZ(i,P.getX(i)*r,P.getY(i)*r,P.getZ(i)*r)}G.computeVertexNormals();const q=new T.Mesh(G,m);q.position.set(x,y,z);q.scale.set(b,h,d);q.rotation.z=v;q.userData.id=id;g.add(q)}
+    const B=new T.Box3().setFromObject(g),c=B.getCenter(new T.Vector3());for(const q of g.children)q.position.sub(c);g.position.copy(c);grupp.add(g);org[id]={g,m,c,on:0}}
+  s.scene.add(grupp);let vald=null,t0=0;
+  const hem=()=>{s.m.y=1.2;s.m.zoom=1.75};
+  const valj=id=>{vald=org[id]||id==='muskler'||id==='fett'?id:null;k.farga(id==='muskler'?Object.fromEntries(K.grupper.map(g=>[g,.62])):{});const a=org[id];if(a){s.m.y=1.2+(a.c.y-1.2)*.75;s.m.zoom=id==='ovrigt'?1.9:2.3;s.vand(id==='njurar'?Math.PI-.4:-.25)}else if(vald){s.m.y=.875;s.m.zoom=1}else hem();s.lev(!s.rm);s.begar(4)};
+  const st=new T.Raycaster();s.tryck=e=>{const r=s.duk.getBoundingClientRect();st.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),s.camera);const H=st.intersectObjects(grupp.children,true),h=H.find(h=>h.object.userData.id!=='ovrigt')||H[0],id=h?.object.userData.id;if(id){valj(id);o.onVal?.(id)}};
+  const fore=s.rorelse;s.rorelse=(dt,t)=>{const kvar=fore(dt,t);t0+=dt;let mer=false;for(const id in org){const a=org[id],mal=vald===id?1:0;a.on+=(mal-a.on)*(s.rm?1:1-Math.exp(-dt*7));if(Math.abs(mal-a.on)>.01)mer=true;const slag=s.rm?0:id==='hjarta'?.06*Math.pow(Math.max(0,Math.sin(t0*7)),6):id==='ovrigt'?.035*Math.sin(t0*1.6):0;a.g.scale.setScalar(1+slag+.07*a.on);const dim=vald&&org[vald]&&!mal?.45:1;a.m.emissiveIntensity=(.22+.55*a.on)*dim+(o.delar?.[id]||0)*.6*(s.rm?1:.7+.3*Math.sin(t0*3+a.c.y*9))*dim}return kvar||mer};
+  hem();Object.assign(s.v,s.m);s.lev(!s.rm);s.begar(4);
+  return{valj:id=>{if(id!==vald)valj(id)},visa:async()=>{},stang:k.stang,scen:s}}catch(e){k.stang();throw e}};
+})();
+
+}catch(e){console.warn("kropp3d: 60-organ.js",e)}
 SPKROPP.filer={"fiber.webp": "fiber-1ff75374ab.webp", "kallor.json": "kallor-63398f4aff.json", "kropp.json": "kropp-ffa710bfb2.json", "kropp_hog.glb": "kropp_hog-glb-36abb3b4fa.json", "kropp_lag.glb": "kropp_lag-glb-3e84ae0c8b.json"};SPKROPP.byte={"fiber.webp": 61870, "kallor.json": 1361, "kropp.json": 2401, "kropp_hog.glb": 7117803, "kropp_lag.glb": 1552447};
