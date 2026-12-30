@@ -1321,7 +1321,7 @@ main:has(>.view.d-zoom,>.view.d-slide,>.view.d-slide-r){overflow-x:clip}
 .gyst2{list-style:none;margin:0;padding:0}.gyst2 li{display:grid;grid-template-columns:7em 1fr 4.4em;gap:10px;align-items:center;min-height:36px}.gyst2 i{height:14px;background:var(--soft);border-radius:1px}.gyst2 b{display:block;height:100%;background:var(--dat);border-radius:0 3px 3px 0}.gyst2 .num{text-align:right;font:700 16px var(--hud)}
 
 /* Övningar */
-.gyfilt{display:grid;grid-template-columns:1fr 1fr;gap:8px}.gyfilt input{grid-column:1/-1}.gyfilt>*{width:100%;min-width:0}.gyfilt select:last-child{grid-column:1/-1}
+.gyfilt{display:grid;grid-template-columns:1fr 1fr;gap:8px}.gyfilt input{grid-column:1/-1}.gyfilt>*{width:100%;min-width:0}.gyfilt #gyFn{grid-column:1/-1}
 #v-gym .gyant{margin:10px 0 0}
 .gygrp{margin-top:18px}.gygrp h2{display:flex;align-items:center;gap:12px;font-size:24px!important;border-bottom:1px solid var(--line);padding-bottom:4px}.gygrp .gykr{width:52px;height:60px;flex:none;overflow:hidden;align-items:flex-start}.gygrp .gykr svg{flex:none;width:52px}.gygrp .gykr svg{margin-top:-6px}.gygrp.ner .gykr svg{margin-top:-68px}
 .gyadd{width:100%;min-height:48px;border-style:dashed;background:none;margin:12px 0}
@@ -1397,9 +1397,21 @@ main:has(>.view.d-zoom,>.view.d-slide,>.view.d-slide-r){overflow-x:clip}
 .gydub{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px}
 .gyv{position:relative;display:flex;align-items:center;gap:8px;padding-bottom:6px}.gyvt{flex:1;display:flex;align-items:baseline;gap:10px}.gyvt span{color:var(--mute);font-size:15px}.gyvt b{font:800 44px/1 var(--hud);font-variant-numeric:tabular-nums}
 .gyv i{position:absolute;inset:auto 0 0;height:4px;background:var(--dat);transform-origin:0 50%;transition:transform .25s linear}
-.gyfr{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#v-gym .gyfr p{grid-column:1/-1;margin:0;font-size:15px}
-.gyfr button{display:grid;gap:0;align-content:center;padding:4px;min-height:52px;text-transform:none;letter-spacing:0;background:var(--bg)}.gyfr b{font:700 17px/1.1 var(--hud)}.gyfr span{font:400 13.5px/1.2 Barlow,sans-serif;color:var(--mute)}
-.gyfr [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}.gyfr [aria-pressed=true] span{color:inherit}
+.gyfr{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}#v-gym .gyfr p{grid-column:1/-1;margin:0;font-size:15px;line-height:1.3}
+#v-gym .gyfr button{display:grid;align-content:center;justify-items:center;gap:1px;padding:4px 0;min-height:64px;text-transform:none;letter-spacing:0;background:var(--bg)}#v-gym .gyfr button b{font:800 26px/1 var(--hud)}#v-gym .gyfr p b{font-weight:700}#v-gym .gyfr button span{font:500 13.5px/1.1 Barlow,sans-serif;min-height:15px}
+#v-gym .gyfr .m{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 16%,var(--paper))}
+#v-gym .gyfr [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+#v-gym .gylf .gyutan{min-height:44px;border:0;background:none;color:var(--mute);font-size:16px;text-transform:none;letter-spacing:0}
+.gylm .gyseg button{min-height:44px}
+.gyrask{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;margin:0 0 10px}#v-gym .gyrask input{min-height:46px;font-size:17px}
+#gyFs1{grid-column:1/-1}#gyFs1[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.gpmus{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:6px;margin-bottom:12px}
+#v-gym .gpmus button{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:0 10px;min-height:46px;text-transform:none;letter-spacing:0;text-align:left}#v-gym .gpmus b{font:600 15px Barlow,sans-serif}#v-gym .gpmus span{font:500 13.5px Barlow,sans-serif;color:var(--mute);white-space:nowrap}
+#v-gym .gpmus [data-l=f]{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 16%,var(--paper))}#v-gym .gpmus [data-l=f] span{color:var(--ink)}#v-gym .gpmus [data-l="0"] b{color:var(--mute);text-decoration:line-through}
+#gpF h3{margin-top:16px}#gpF .gystor{width:100%;margin:4px 0 8px}#gpF textarea,#gpV textarea{width:100%;font-size:17px;padding:10px}#gyAOut:not(:empty){margin-top:14px}
+.gppass h3{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:18px 0 2px}#v-gym .gppass h3 span{font:500 15px Barlow,sans-serif;color:var(--mute);text-transform:none;letter-spacing:0}
+.gppass ol{list-style:none;margin:0;padding:0}.gppass li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.gppass li>div{display:grid;justify-items:start}
+#v-gym .gppass .gytxt{min-height:44px;padding:0;font:600 18px/1.2 Barlow,sans-serif;text-transform:none;letter-spacing:0;text-align:left;white-space:normal}.gppass span{font-size:15px;font-variant-numeric:tabular-nums}.gppass small{color:var(--mute);font-size:14.5px;line-height:1.35}
 .gylt0{justify-content:center;text-align:center;align-items:center}
 .gylive .gytoast{position:absolute}
 .gylive .gytoast:not(:empty){left:50%;bottom:auto;top:calc(env(safe-area-inset-top) + 60px)}
@@ -1410,17 +1422,17 @@ main:has(>.view.d-zoom,>.view.d-slide,>.view.d-slide-r){overflow-x:clip}
 .gylog{flex:1;min-width:0;display:grid;gap:1px;text-align:left;min-height:58px;padding:6px 0;border:0;background:none;text-transform:none;letter-spacing:0}.gylog b{font:600 17px/1.2 Barlow,sans-serif}.gylog span{font:400 14px Barlow,sans-serif;color:var(--mute)}
 .gylo .akt b{color:var(--blue)}.gylo .k .gylog span{color:var(--dat)}
 .gylive.ov .gyl1{display:none}.gylive.ov .gylo{display:block}
-.gylive.kb :is(.gyln p,.gylk,.gyrad,.gyvarm,.gyfr,.gyv,.gyltip){display:none!important}.gylive.kb .gylf{padding:6px 16px}#v-gym .gylive.kb .gystor{min-height:52px}
-@media(max-height:620px){.gyst1>button{height:60px}.gyst1 input{height:38px;font-size:40px}#v-gym .gylf .gystor{min-height:54px}.gyvt b{font-size:32px}.gyfr button{min-height:44px}.gyfr span{display:none}}
+.gylive.kb :is(.gyln p,.gylk,.gyrad,.gyvarm,.gyfr p,.gylm .gyseg,.gyv,.gyltip){display:none!important}.gylive.kb .gylf{padding:6px 16px}#v-gym .gylive.kb .gystor{min-height:52px}
+@media(max-height:620px){.gyst1>button{height:60px}.gyst1 input{height:38px;font-size:40px}#v-gym .gylf .gystor{min-height:54px}.gyvt b{font-size:32px}#v-gym .gyfr button{min-height:46px}#v-gym .gyfr button span{display:none}}
 @media(max-width:345px){.gyplan li{grid-template-columns:minmax(0,1fr) auto 4.6em;gap:6px}.gyhh .gykr{width:84px}.gyst1{grid-template-columns:64px minmax(0,1fr) 64px}}
-@media(max-height:480px) and (min-width:600px){.gylive:not(.slut) .gyl1{display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) 300px}.gylt{grid-column:1/-1}.gylive:not(.slut) .gylf{border-top:0;border-left:1px solid var(--line);align-content:end;overflow:auto}.gyv{flex-wrap:wrap}.gyv .gyvt{flex-basis:100%}.gysteg{grid-template-columns:1fr 1fr}#gyPl{grid-row:2;grid-column:1/-1}}
+@media(max-height:480px) and (min-width:600px){.gylive:not(.slut) .gyl1{display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) 300px}.gylt{grid-column:1/-1}.gylive:not(.slut) .gylf{border-top:0;border-left:1px solid var(--line);align-content:end;overflow:auto}.gyv{flex-wrap:wrap}.gyv .gyvt{flex-basis:100%}.gysteg{grid-template-columns:1fr 1fr}.gyst1{grid-template-columns:46px minmax(0,1fr) 46px}#gyPl{grid-row:2;grid-column:1/-1}}
 /* sammanfattning */
 .gysumma{max-width:860px;width:100%;margin:0 auto;box-sizing:border-box}
 .gysumma h2{font-size:clamp(36px,10vw,56px)!important;line-height:.95!important;outline:0;margin-top:8px}
 .gysumma .gytal{margin:0}.gysd{display:grid;gap:12px}.gysd .gykr{width:200px;margin:0 auto}
 .gyrpe{border:0;padding:0;margin:0}.gyrpe legend{font:700 18px var(--hud);text-transform:uppercase;padding:0;margin-bottom:8px}.gyrpe div{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.gyrpe button{padding:0;font-size:18px}.gyrpe [aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}#v-gym .gyrpe p{max-width:none;display:flex;justify-content:space-between;color:var(--mute);font-size:14px;margin-top:6px}
 
-@media(min-width:600px){.gytal{grid-template-columns:repeat(4,1fr)}.gytal:not(.tre)>div{border-width:0 1px 0 0}.gytal:not(.tre)>div:last-child{border:0}.gyfilt{grid-template-columns:2fr 1fr 1fr 1fr}.gyfilt input,.gyfilt select:last-child{grid-column:auto}.gytal dd{font-size:46px}
+@media(min-width:600px){.gytal{grid-template-columns:repeat(4,1fr)}.gytal:not(.tre)>div{border-width:0 1px 0 0}.gytal:not(.tre)>div:last-child{border:0}.gyfilt{grid-template-columns:2fr 1fr 1fr 1fr}.gyfilt input,.gyfilt #gyFn{grid-column:auto}.gytal dd{font-size:46px}
  .gysd{grid-template-columns:220px minmax(0,1fr);gap:28px}.gyrpe div{grid-template-columns:repeat(10,1fr)}}
 @media(min-width:900px){
  .gynav{grid-template-columns:repeat(4,max-content);gap:6px;margin-bottom:22px}.gynav button{padding:0 20px;font-size:18px}
@@ -3230,15 +3242,9 @@ body:has(#gyPill:not([hidden])) .mm{bottom:calc(max(16px,env(safe-area-inset-bot
         <div class="gyrub"><h2>Välj ett annat pass</h2></div>
         <div class="gytpl" id="gyTpl" role="group" aria-label="Passmallar"></div>
         <div id="gyProgI"></div>
-        <details class="gyfall" id="gyAiD"><summary>AI-coach</summary><div class="gyin">
-          <p class="mute">Claude gör ett program efter dina förutsättningar, eller går igenom dina senaste fyra veckor och säger vad du kan ändra.</p>
-          <div class="gyai">
-            <div><label for="gyAD">Dagar i veckan</label><select id="gyAD"><option>2</option><option selected>3</option><option>4</option><option>5</option></select></div>
-            <div><label for="gyAG">Mål</label><select id="gyAG"><option>Bygga muskler</option><option>Bli starkare</option><option>Allmän form och hälsa</option><option>Bättre i min idrott</option></select></div>
-            <div><label for="gyAE">Utrustning</label><select id="gyAE"><option>Fullt gym</option><option>Hantlar hemma</option><option>Bara kroppsvikt</option></select></div>
-            <div><label for="gyAT">Tid per pass</label><select id="gyAT"><option value="45">45 min</option><option value="60" selected>60 min</option><option value="75">75 min</option></select></div>
-          </div>
-          <div class="row" style="margin-top:12px"><button type="button" id="gyAProg">Gör ett program åt mig</button><button type="button" id="gyAAna">Analysera min träning</button></div>
+        <details class="gyfall" id="gyAiD"><summary>Bygg ett program för muskeltillväxt</summary><div class="gyin">
+          <p class="mute">Du väljer, appen räknar ut set, reps, RIR och övningar efter forskningen, och Claude anpassar det till dig.</p>
+          <div id="gpF"></div>
           <div id="gyAOut" class="ai" aria-live="polite"></div>
         </div></details>
         <details class="gyfall" id="gyToolD"><summary>Verktyg: vila, skivor, 1RM, uppvärmning</summary><div class="gyin gytools">
@@ -4297,6 +4303,10 @@ Nackböj liggande|Na||ÖV|Dra in hakan och lyft huvudet lugnt, utan vikt|Sticker
 Nacklyft på mage|Na||ÖV|Lyft huvudet tills nacken är i linje med ryggen, utan vikt|Böjer nacken långt bakåt; rycker; lägger på vikt|N|neck extension
 Sidosteg med band|Sä||HV|Band runt smalbenen, lätt böjda knän, små steg åt sidan|Knän faller in; släpar foten; reser sig|N|banded lateral walk`.trim().split('\n').map(r=>{const[n,p,i,mu,t,f,l,en]=r.split('|'),g=s=>s?s.split(',').map(k=>GYF[k]):[];return{n,p:g(p),i:g(i),m:mu[0],u:mu[1],t,f:f.split('; '),tid:mu[2]==='t',l,en}});
 const GYX=GYB.map(x=>[x.n,x.p[0],x.t]),GYBK=new Map(GYB.map(x=>[x.n.toLowerCase(),x]));
+// En sida i taget. A = görs alltid så, V = du väljer själv. Tillväxten är densamma (B5), så det är utrustning, jämnhet och tid som avgör.
+const GYS={A:'Utfall,Bulgarian split squat,Hantelrodd,Step-ups,Kabelkickback,Sidoplanka,Pallof press,Utåtrotation i kabel,Inåtrotation i kabel,Tricepsextension tvärs över,Katanaextension,Keenan flap,Enarms latsdrag på knä,Enarms kabelrodd,Gorillarodd,Renegaderodd,Bayesian curl,Koncentrationscurl,Resväskegång,Bakåtutfall,Gående utfall,Splitböj,Sidoutfall,Enbensknäböj,Enbens rumänska marklyft,Enbens höftlyft,Enbens glute bridge,Åsnespark,Höftlyft åt sidan på knä,Knälyft i kabel,Enbens vadpress,Vedhuggaren,Sidoböj med hantel,Kettlebellpress,Sidosteg med band',
+ V:'Benpress,Benspark,Lårcurl,Sittande lårcurl,Hack squat,Vadpress,Sittande vadpress,Vadpress i benpress,Latsdrag,Sittande rodd,Maskinrodd,Hantelrodd med bröststöd,Rak-arms pulldown,Bröstpress maskin,Bröstpress med kabel,Pec deck,Kabelflyes,Kabelflyes nedifrån,Sittande kabelflyes,Hantelpress lutande,Hantelpress plan,Golvpress med hantlar,Hantelpress axlar,Stående hantelpress,Axelpress i maskin,Landminepress,Sidolyft,Sidolyft i kabel,Framåtlyft,Omvända flyes,Omvänd pec deck,Omvända kabelflyes,Shrugs,Hantelcurl,Hammercurl,Hantelcurl lutande,Kabelcurl,Kabelcurl i axelhöjd,Preacher curl,Spidercurl,Zottmancurl,Hammercurl tvärs över,Triceps pushdown,Triceps overhead,Fransk press med hantel,Skullcrushers med hantlar,Triceps kickback,Handledscurl,Omvänd handledscurl'};
+for(const k in GYS)for(const n of GYS[k].split(',')){const x=GYBK.get(n.toLowerCase());console.assert(x&&!x.s,'GYS '+n);if(x)x.s=k}
 const GYK=[[/adduk|insida lår/i,'Insida lår'],[/handled|wrist|underarm|grepp/i,'Underarmar'],[/lårcurl|leg curl|rumänsk|rdl|marklyft|deadlift|good morning/i,'Baksida lår'],[/höftlyft|hip thrust|glute|säte|kickback/i,'Säte'],[/knäböj|squat|benpress|utfall|lunge|split|benspark|leg ext|step.?up/i,'Framsida lår'],[/vad|calf/i,'Vader'],
  [/triceps|pushdown|skull|french|dips/i,'Triceps'],[/curl|biceps|hammer/i,'Biceps'],[/bänk|bröst|fly|armhäv|chest|push.?up/i,'Bröst'],[/chins|pull.?up|lat|rodd|row|pulldown|marklyft/i,'Rygg'],[/axel|militär|ohp|overhead|sidolyft|lateral|face.?pull|shoulder|press/i,'Axlar'],[/mage|plank|crunch|benlyft|ab|core/i,'Mage']];
 const gyEgna=()=>Array.isArray(S.gym?.egna)?S.gym.egna:[];
@@ -4402,7 +4412,7 @@ function gyIx(){const src=gyW(),tk=today();if(gyC&&gyC.src===src&&gyC.n===src.le
   return gyC={src,n:src.length,tk,eg:S.gym.egna,P,utan,E,V,rek,mv:monday(tk),forst:P[0]?.v||null}}
 const gyNamn=o=>o.n+(o.uni?' (en sida i taget)':'');
 const gySetT=(s,x)=>{const r=+s.r||0;return x?.tid?r+' s':+s.kg?gyKg(s.kg)+' kg × '+r:r+' reps'};
-const gyRirT=v=>v==='F'?'0':v==='2'?'1–3':v==='4'?'4+':esc(String(v??''));
+const gyRirT=v=>v==='F'?'0':v==='4'?'4+':v==='5'?'5+':esc(String(v??''));
 const gyRekT=r=>r.typ==='e1'?`Nytt bästa uppskattat 1RM: ca ${nf(r.v,0)} kg`:r.typ==='vikt'?`Tyngsta set med minst 3 reps: ${gySetT(r.s,r.o.x)}`:r.s.kg?`Flest reps på ${gyKg(r.s.kg)} kg eller mer: ${r.s.r}`:r.o.x.tid?`Längsta tid: ${r.s.r} s`:`Flest reps i ett set: ${r.s.r}`;
 const gyRekN=p=>[...new Set([...(Array.isArray(p.w.pr)?p.w.pr:[]),...p.rek.map(r=>r.o.n)])];// sparade rekord ligger kvar
 // Hela veckor bakåt från förra veckan, nyast sist. Börjar tidigast veckan för första passet.
@@ -4521,7 +4531,9 @@ GYA.angra=()=>{const f=gyAngraF;gySag('');f?.()};
 function gyNamesAll(){return[...gyIx().E.values()].sort((a,b)=>b.pass.length-a.pass.length||a.n.localeCompare(b.n,'sv')).map(o=>o.n)}
 
 /* ---------- Träna ---------- */
-const gyPlan=ex=>ex.map(([n,st,lo,hi])=>{const x=gyInfo(n),f=gyForslag({n,rr:[lo,hi]});return{n,st:f?(f.farreSet?Math.max(1,st-1):st):Math.min(st,2),lo,hi,x,kg:f?.kg||0,f}});
+// [övning, set, reps från, reps till] och från ett program även [en sida, reps kvar, vila i sek, varför, superset-nummer].
+const gyUni=(n,uni)=>!!(uni??[...gyIx().E.values()].filter(o=>o.n.toLowerCase()===n.toLowerCase()).at(-1)?.uni??gyInfo(n).s==='A');
+const gyPlan=ex=>ex.map(([n,st,lo,hi,uni,rir])=>{uni=gyUni(n,uni);const x=gyInfo(n),f=gyForslag({n,uni,rr:[lo,hi]}),van=rir!=null&&S.gym?.prog?.vana&&S.gym.prog.vana!=='N';return{n,uni,st:f?(f.farreSet?Math.max(1,st-1):st):van?st:Math.min(st,2),lo,hi,x,kg:f?.kg||0,f}});
 const gyRr=(lo,hi,x)=>(+lo===+hi?+lo:(+lo||0)+'–'+(+hi||0))+(x?.tid?' s':'');
 function gyPagar(){const s=S.gymNu,o=$('#gyPag');o.hidden=!s||gyUi.lage==='trana'||!gyUi.lage;if(!o.hidden)o.innerHTML=`<span><b>${esc(s.type||'Pass')}</b> pågår, ${gyKlara()} set klara</span><button type="button" class="pri" data-gy="live">Fortsätt passet</button>`}
 const gyKlara=()=>(S.gymNu?.ex||[]).reduce((a,e)=>a+gySx(e).length,0);
@@ -4556,7 +4568,7 @@ const GYONT=`<p>Ont är inte samma sak som trött. Vid smärta i en led, skarp s
 GYA.om=b=>{const o=S.gym.om?.date===today()?S.gym.om.g:[],g=b.dataset.g,n=o.includes(g)?o.filter(x=>x!==g):[...o,g];S.gym.om={date:today(),g:n};gySpar();b.setAttribute('aria-pressed',n.includes(g));gyVisa(gyUi.lage)};
 function gyTplR(){const p=gyProgP(),k=([n,ex])=>`<button type="button" data-tpl="${esc(n)}"><b>${esc(n)}</b><span>${esc(ex.slice(0,3).map(e=>e[0]).join(', '))}${ex.length>3?' …':''}</span></button>`;
   $('#gyTpl').innerHTML=p.map(k).join('')+GYT.map(k).join('');
-  $('#gyProgI').innerHTML=p.length?`<p class="mute"><b>${esc(S.gym.prog.namn||'Ditt program')}</b> styr dagens förslag. ${esc(S.gym.prog.info||'')}</p><button type="button" class="gytxt" data-gy="progbort">Ta bort programmet</button>`:''}
+  $('#gyProgI').innerHTML=gpVy()}
 GYA.progbort=()=>{const f=S.gym.prog;delete S.gym.prog;gySpar();gyRender();gySag('Programmet är borttaget.',()=>{S.gym.prog=f;gySpar();gyRender()})};
 let gyAll=false;
 function gyList(){const ix=gyIx(),L=[...ix.P].reverse().concat(ix.utan),el=$('#gyList'),show=gyAll?L:L.slice(0,4);
@@ -4572,6 +4584,10 @@ GYA.tabort=b=>{const w=gyFinn(b),L=gyW(),i=L.indexOf(w);if(i<0)return;L.splice(i
 
 /* ---------- Logga i efterhand och redigera ---------- */
 const gyNew=()=>({id:'',date:today(),type:'Helkropp',min:'',ex:[{n:'',uni:false,sets:[{kg:'',r:'',rir:''}]}]});
+// "80x8@2, 80x7, 75x10x2" -> set. Ordningen är kg x reps x antal @ reps kvar. "3x8x80" förstås som set x reps x kg. Bara reps går också: "12, 10, 8".
+function gyTolka(t){const K='\\d+(?:[.,](?:25|5|75)(?!\\d))?',ut=[];for(const m of String(t).matchAll(new RegExp(`(?:(${K})\\s*(?:kg)?\\s*[x×*]\\s*)?(\\d+)(?!\\d)(?:\\s*[x×*]\\s*(${K}))?\\s*(?:kg)?(?:\\s*@\\s*(\\d|f))?`,'gi'))){
+  let kg=m[1]?gnum(m[1]):'',n=m[3]?gnum(m[3]):1;if(n>10&&kg<=10)[kg,n]=[n,kg];const r=+m[2],q=(m[4]||'').toUpperCase();if(r>0&&r<=999)for(let i=0;i<Math.min(10,Math.round(n));i++)ut.push({kg,r,rir:q>5?'5':q})}return ut.slice(0,20)}
+console.assert(JSON.stringify(gyTolka('82,5x8@2, 80 x 7,75x10x2'))==='[{"kg":82.5,"r":8,"rir":"2"},{"kg":80,"r":7,"rir":""},{"kg":75,"r":10,"rir":""},{"kg":75,"r":10,"rir":""}]'&&gyTolka('3x8x80').length===3&&gyTolka('3x8x80')[0].kg===80&&gyTolka('12,10, 8@f').map(x=>x.r+x.rir).join()==='12,10,8F'&&!gyTolka('hej').length,'gyTolka');
 let GD=gyNew();
 function gyFOppna(w){if(w)GD=w;GD.ex=gyXx(GD).map(e=>({...e,n:String(e.n||''),sets:Array.isArray(e.sets)&&e.sets.length?e.sets:[{kg:'',r:'',rir:''}]}));if(!GD.ex.length)GD.ex=gyNew().ex;gyForm();if(!$('#gyFormD').open)$('#gyFormD').showModal();$('#gyFormT').focus()}
 GYA.efter=()=>{if(GD.id||!GD.ex.some(e=>e.n||e.sets.some(s=>s.kg||s.r)))GD=gyNew();gyFOppna()};
@@ -4579,19 +4595,21 @@ function gyForm(){const D=GD,opt=v=>[['','–'],['F','Failure'],['0','0'],['1','
   $('#gyFormT').textContent=D.id?'Redigera pass':'Logga i efterhand';
   $('#gyForm').innerHTML=(D.id?'':`<div class="gyfm"><label for="gyFMall">Fyll i från mall</label><select id="gyFMall"><option value="">Välj mall</option>${gyTpls().map(t=>`<option>${esc(t[0])}</option>`).join('')}</select></div>`)
     +`<div class="gyhead"><div><label for="gyDate">Datum</label><input type="date" id="gyDate" max="${today()}" value="${esc(D.date)}"></div><div><label for="gyType">Typ av pass</label><input id="gyType" list="gyTypes" value="${esc(D.type)}"></div><div><label for="gyMin">Tid (min)</label><input id="gyMin" type="number" inputmode="numeric" min="0" value="${esc(D.min||'')}"></div></div>`
-    +D.ex.map((e,i)=>`<div class="gyex"><div class="gyexh"><input data-f="n" data-i="${i}" list="gyNames" value="${esc(e.n)}" placeholder="Övning, t.ex. Benpress" aria-label="Övning ${i+1}"><label class="gyuni"><input type="checkbox" data-f="uni" data-i="${i}"${e.uni?' checked':''}>En sida i taget</label><button type="button" class="gyik" data-a="dex" data-i="${i}" aria-label="Ta bort övning ${i+1}">${gyI(GYI.kryss,18)}</button></div><p class="gysug" data-sug="${i}">${gySugH(e)}</p>`
-      +`<div class="gyset h"><span>Set</span><span class="kgh">Kg${e.uni?' per sida':''}</span><span>${gyInfo(e.n).tid?'Sek':'Reps'}</span><span>Kvar</span><span></span></div>`
-      +e.sets.map((x,j)=>`<div class="gyset"><span>${x.upp?'V':j+1}</span><input inputmode="decimal" data-f="kg" data-i="${i}" data-j="${j}" value="${esc(x.kg)}" aria-label="Vikt set ${j+1}"><input inputmode="numeric" data-f="r" data-i="${i}" data-j="${j}" value="${esc(x.r)}" aria-label="Reps set ${j+1}"><select data-f="rir" data-i="${i}" data-j="${j}" aria-label="Reps kvar set ${j+1}">${opt(x.rir)}</select><button type="button" class="gyik" data-a="dset" data-i="${i}" data-j="${j}" aria-label="Ta bort set ${j+1}">${gyI(GYI.kryss,18)}</button></div>`).join('')
+    +D.ex.map((e,i)=>`<div class="gyex"><div class="gyexh"><input data-f="n" data-i="${i}" list="gyNames" value="${esc(e.n)}" placeholder="Övning, t.ex. Benpress" aria-label="Övning ${i+1}"><label class="gyuni"><input type="checkbox" data-f="uni" data-i="${i}"${e.uni?' checked':''}>En sida i taget</label><button type="button" class="gyik" data-a="dex" data-i="${i}" aria-label="Ta bort övning ${i+1}">${gyI(GYI.kryss,18)}</button></div><p class="gysug" data-sug="${i}">${gySugH(e)}</p><div class="gyrask"><input data-rask="${i}" autocomplete="off" autocapitalize="off" placeholder="80x8@2, 80x7@1, 75x10" aria-label="Skriv alla set på en rad: kg x reps @ reps kvar"><button type="button" data-a="rask" data-i="${i}">Fyll i</button></div>`
+      +`<div class="gyset h"><span>Set</span><span class="kgh">Kg${e.uni?' per sida':''}</span><span>${gyInfo(e.n).tid?'Sek':'Reps'}</span><span>RIR</span><span></span></div>`
+      +e.sets.map((x,j)=>`<div class="gyset"><span>${x.upp?'V':j+1}</span><input inputmode="decimal" data-f="kg" data-i="${i}" data-j="${j}" value="${esc(x.kg)}" aria-label="Vikt set ${j+1}"><input inputmode="numeric" data-f="r" data-i="${i}" data-j="${j}" value="${esc(x.r)}" aria-label="Reps set ${j+1}"><select data-f="rir" data-i="${i}" data-j="${j}" aria-label="RIR, reps kvar, set ${j+1}">${opt(x.rir)}</select><button type="button" class="gyik" data-a="dset" data-i="${i}" data-j="${j}" aria-label="Ta bort set ${j+1}">${gyI(GYI.kryss,18)}</button></div>`).join('')
       +`<button type="button" class="gyadd" data-a="aset" data-i="${i}">Lägg till set</button></div>`).join('')
     +`<button type="button" class="gyadd" data-a="aex">Lägg till övning</button><div class="gyfot"><button type="button" class="pri" data-a="save">${D.id?'Spara ändringar':'Spara pass'}</button><button type="button" data-a="clear">${D.id?'Avbryt':'Rensa'}</button><p id="gyFMsg" aria-live="polite"></p></div>`}
 $('#gyForm').addEventListener('input',e=>{const t=e.target,D=GD,f=t.dataset.f;
-  if(t.id==='gyFMall'){const m=gyTpls().find(x=>x[0]===t.value);if(m){GD={id:'',date:D.date,type:m[0],min:D.min,ex:gyPlan(m[1]).map(p=>({n:p.n,uni:false,rr:[p.lo,p.hi],sets:Array.from({length:p.st},()=>({kg:p.kg||'',r:'',rir:''}))}))};gyForm()}}
+  if(t.id==='gyFMall'){const m=gyTpls().find(x=>x[0]===t.value);if(m){GD={id:'',date:D.date,type:m[0],min:D.min,ex:gyPlan(m[1]).map(p=>({n:p.n,uni:p.uni,rr:[p.lo,p.hi],sets:Array.from({length:p.st},()=>({kg:p.kg||'',r:'',rir:''}))}))};gyForm()}}
   else if(t.id==='gyDate')D.date=t.value;else if(t.id==='gyType')D.type=t.value;else if(t.id==='gyMin')D.min=t.value;
   else if(f==='n'){D.ex[+t.dataset.i].n=t.value;const g=$(`#gyForm [data-sug="${t.dataset.i}"]`);if(g)g.innerHTML=gySugH(D.ex[+t.dataset.i])}else if(f==='uni'){D.ex[+t.dataset.i].uni=t.checked;t.closest('.gyex').querySelector('.kgh').textContent=t.checked?'Kg per sida':'Kg'}
   else if(f)D.ex[+t.dataset.i].sets[+t.dataset.j][f]=t.value});
 $('#gyForm').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const D=GD,i=+b.dataset.i,a=b.dataset.a,tom=()=>({kg:'',r:'',rir:''});
   if(a==='aex'){D.ex.push({n:'',uni:false,sets:[tom()]});gyForm();$$('#gyForm [data-f="n"]').at(-1).focus();return}
   if(a==='dex'){const f=JSON.stringify(D),n=D.ex[i].n;D.ex.splice(i,1);if(!D.ex.length)D.ex.push({n:'',uni:false,sets:[tom()]});gyForm();return gyFSag((n||'Övningen')+' togs bort.',f)}
+  if(a==='rask'){const t=$(`#gyForm [data-rask="${i}"]`),L=gyTolka(t.value);if(!L.length){$('#gyFMsg').textContent='Skriv till exempel 80x8@2, 80x7. Det betyder 80 kg, 8 reps, 2 kvar.';t.focus();return}
+    const f=JSON.stringify(D),K=D.ex[i].sets.filter(z=>z.r);D.ex[i].sets=[...K,...L];gyForm();gyFSag(`${L.length} set ifyllda.`,f);return}
   if(a==='aset'){const l=D.ex[i].sets.at(-1);D.ex[i].sets.push({kg:l?.kg??'',r:'',rir:''});if(S.gymAuto)gyRest(S.gymRest||120);gyForm();$$(`#gyForm [data-f="r"][data-i="${i}"]`).at(-1).focus();return}
   if(a==='dset'){const f=JSON.stringify(D);D.ex[i].sets.splice(+b.dataset.j,1);if(!D.ex[i].sets.length)D.ex[i].sets.push(tom());gyForm();return gyFSag('Setet togs bort.',f)}
   if(a==='clear'){const id=D.id;GD=gyNew();if(id)$('#gyFormD').close();else gyForm();return}
@@ -4601,6 +4619,7 @@ $('#gyForm').addEventListener('click',e=>{const b=e.target.closest('[data-a]');i
     const w={...(g||{}),id:D.id||'w'+Date.now().toString(36),date:D.date,type:String(D.type||'').trim(),min:gnum(D.min)||0,ex};if(g&&g.date!==w.date){delete w.start;delete w.slut}
     if(g&&JSON.stringify(gyXx(g).map(e=>[e.n,gySx(e).map(s=>[+s.kg||0,+s.r])]))!==JSON.stringify(ex.map(e=>[e.n,gySx(e).map(s=>[s.kg,s.r])])))delete w.pr;// rättade set räknas om, annars ligger ett felskrivet rekord kvar
     gySparaPass(w);GD=gyNew();$('#gyFormD').close();gyRender();if($('#gyLive').open)$('#gyLive').close();const pr=w.pr||[];gySag(`Sparat: ${ex.length} ${ex.length===1?'övning':'övningar'}, ${gySets(w)} set.`+(pr.length&&!g?` Rekord i ${gyOch(pr)}.`:''))}});
+$('#gyForm').addEventListener('keydown',e=>{const i=e.target.dataset?.rask;if(e.key==='Enter'&&i!=null){e.preventDefault();$(`#gyForm [data-a="rask"][data-i="${i}"]`).click()}});
 function gyFSag(t,f){const o=$('#gyFMsg');o.innerHTML=`${esc(t)} <button type="button" class="gytxt">Ångra</button>`;o.querySelector('button').onclick=()=>{GD=JSON.parse(f);gyForm()}}
 // Lägger in eller byter ut passet och räknar ut rekorden. Tidigare sparade rekord ligger kvar.
 function gySparaPass(w){w.t=Date.now();const L=gyW(),k=L.findIndex(x=>x?.id===w.id);k>=0?L[k]=w:L.push(w);gyC=null;const p=gyIx().P.find(p=>p.w===w),n=p?gyRekN(p).filter(n=>w.ex.some(e=>e.n===n)):[];if(n.length)w.pr=n;else delete w.pr;gySpar();return p}
@@ -4612,7 +4631,8 @@ function gySugH(e){if(!e.n.trim())return'';const x=gyInfo(e.n),g=gyForslag(e,gyI
 const gyLEl=$('#gyLive');let gyRed=null,gyOv=false,gyLas=null,gyLN=0;// gyRed = index på set som ändras, gyLas = skärmen hålls tänd
 function gyLaga(){const s=S.gymNu;if(!s)return;if(typeof s!=='object'||!Array.isArray(s.ex)||!s.start){S.gymNu=null;return}
   s.ex=s.ex.filter(e=>e&&e.n);for(const e of s.ex){if(!Array.isArray(e.sets))e.sets=[];e.st=Math.max(1,+e.st||3);if(!Array.isArray(e.rr))e.rr=gyInfo(e.n).tid?[30,60]:[8,12]}s.i=Math.max(0,Math.min(s.ex.length-1,+s.i||0))}
-const gyLEx=(n,st,lo,hi,uni)=>{const u=uni??[...gyIx().E.values()].filter(o=>o.n.toLowerCase()===n.toLowerCase()).at(-1)?.uni??false,p=gyPlan([[n,+st||3,+lo||8,+hi||12]])[0];return{n,uni:!!u,rr:[p.lo,p.hi],st:p.st,sets:[]}};
+const gyLEx=(n,st,lo,hi,uni,rir,vila,_,ss)=>{const p=gyPlan([[n,+st||3,+lo||8,+hi||12,uni,rir]])[0];return{n,uni:p.uni,rr:[p.lo,p.hi],st:p.st,sets:[],...(rir!=null?{mal:+rir}:{}),...(vila>0?{vila:+vila}:{}),...(ss?{ss}:{})}};
+const gyPar=e=>e.ss?S.gymNu.ex.find(y=>y!==e&&y.ss===e.ss):null;// andra halvan av ett superset
 function gyStarta(type,ex){if(S.gymNu&&(gyKlara()||S.gymNu.ex.length&&type==='Eget pass')){gyLiveOppna();gySag('Du har redan ett pass igång. Avsluta det först.');return}
   S.gymNu={id:'w'+Date.now().toString(36),start:Date.now(),type,i:0,ex:ex.map(e=>gyLEx(...e))};save();gyLiveOppna();if(!ex.length)gyValj('Välj första övningen',n=>gyLaggTill(n))}
 function gyLiveOppna(){gyLaga();if(!S.gymNu)return;gyRed=null;gyOv=false;gyKStang();if(!gyLEl.open)gyLEl.showModal();gyLRita();gyLas||navigator.wakeLock?.request('screen').then(l=>{gyLas=l;l.addEventListener('release',()=>{gyLas=null});if(!gyLEl.open)l.release()}).catch(()=>{});$('#gyMain')?.focus({preventScroll:true})}
@@ -4623,14 +4643,17 @@ const gyE=()=>S.gymNu?.ex[S.gymNu.i],gyKl=e=>e.sets.filter(s=>!s.upp),gyFardig=e
 const gyNasta=()=>{const s=S.gymNu,n=s.ex.length;for(let k=1;k<=n;k++){const i=(s.i+k)%n;if(!gyFardig(s.ex[i]))return i}return-1};
 const gyFs=e=>gyForslag(e,gyIx(),S.gymNu?.id);
 // Vikt och reps som står i reglagen: det du nyss ändrat, annars förra setet i dag, annars förslaget.
-function gyNuV(e){if(gyRed!=null&&e.sets[gyRed]){const s=e.sets[gyRed];return e.nu||{kg:s.kg,r:s.r}}if(e.nu)return e.nu;const l=gyKl(e).at(-1);if(l)return{kg:l.kg,r:l.r};const f=gyFs(e),x=gyInfo(e.n);return f?{kg:f.kg,r:f.reps}:{kg:x.u==='V'?0:null,r:x.tid||x.u==='V'?+e.rr[0]:Math.max(10,e.rr[0])}}
-const gyVilSek=e=>{const v=S.gym?.vila?.[e.n.toLowerCase()];if(v>0)return v;const x=gyInfo(e.n);return x.p.length+x.i.length>1?(+e.rr?.[1]<=8?150:120):75};
+function gyNuV(e){if(gyRed!=null&&e.sets[gyRed]){const s=e.sets[gyRed];return e.nu||{kg:s.kg,r:s.r}}if(e.nu)return e.nu;const l=gyKl(e).at(-1);if(l)return{kg:l.kg,r:l.r};const f=gyFs(e),x=gyInfo(e.n);return f?{kg:f.kg,r:f.reps}
+  :{kg:x.u==='V'?0:gyHalv(e,x),r:x.tid||x.u==='V'?+e.rr[0]:Math.max(10,e.rr[0])}}
+// Första gången en sida i taget i en maskin eller kabel: halva vikten från förra gången med båda.
+function gyHalv(e,x){const q=e.uni&&/[MK]/.test(x.u)&&gySenast(gyNyckel(e.n,false)).at(-1),W=q?Math.max(0,...q.sets.map(s=>s.kg))/2:0,s=W&&gySteg(x,W);return W?Math.max(s,Math.floor(W/s)*s):null}
+const gyVilSek=e=>{const v=S.gym?.vila?.[e.n.toLowerCase()]||e.vila;if(v>0)return v;const x=gyInfo(e.n);return x.p.length+x.i.length>1?(+e.rr?.[1]<=8?150:120):75};
 function gyPlattor(kg,bar=gyStang()){let r=(kg-bar)/2;const u=[];for(const p of[25,20,15,10,5,2.5,1.25])while(r>=p-1e-9){u.push(p);r-=p}return{u,rest:Math.max(0,r*2)}}
 console.assert(gyPlattor(102.5,20).u.join()==='25,15,1.25'&&gyPlattor(61,20).rest===1,'gyPlattor');
 function gyPlH(kg){const b=gyStang();if(kg==null)return'';if(kg<b)return`<p class="gypl"><span>Lägre än stången (${b} kg)</span></p>`;const{u,rest}=gyPlattor(kg,b);
   return`<p class="gypl"><span class="gysk" aria-hidden="true">${u.map(p=>`<i data-p="${p}">${gyKg(p)}</i>`).join('')}</span><span>${u.length?`Per sida: <b>${u.map(gyKg).join(' + ')}</b>`:`Bara stången, ${b} kg`}${rest>1e-6?`. ${gyKg(rest)} kg går inte jämnt ut`:''}</span></p>`}
 const gyVarm=(kg,bar=gyStang())=>(bar?[[0,10]]:[]).concat([[.4,8],[.6,5],[.8,3]]).map(([p,r])=>({kg:Math.max(bar,r25(kg*p)),r})).filter((x,i,a)=>x.kg>0&&x.kg<kg&&(!i||x.kg>a[i-1].kg));
-const gyRIR=[['0','Inga','Helt slut'],['2','1–3 till','Lagom tungt'],['4','4 eller fler','Lätt']];
+const gyRIR=['0','1','2','3','4'],gyRirB=(e,l,gy,nr)=>gyRIR.map(k=>{const m=e.mal!=null?+k===Math.min(4,e.mal):k>0&&k<4;return`<button type="button" data-gy="${gy}" data-v="${k}" class="${m?'m':''}" aria-label="${nr}${k==='4'?'4 eller fler':k} reps kvar${m?', målet':''}"${gy==='rir'?` aria-pressed="${String(l.rir)===k||k==='0'&&l.rir==='F'}"`:''}><b>${k==='4'?'4+':k}</b><span>${k==='0'?'max':m?'mål':k==='4'?'lätt':''}</span></button>`}).join('');
 function gyLRita(){const s=S.gymNu;if(!s)return;const e=gyE(),mid=gyLEl.querySelector('.gylm'),sy=mid&&mid.dataset.i==s.i?mid.scrollTop:0;gyLEl.className='gydlg gylive'+(gyOv?' ov':'');
   const topp=`<div class="gylt"><button type="button" class="gyik" data-gy="mini" aria-label="Minimera, passet fortsätter">${gyI(GYI.ner)}</button><p><b>${esc(s.type||'Pass')}</b><span id="gyLTid"></span></p><button type="button" class="gyovb" data-gy="ov" aria-expanded="${gyOv}" aria-controls="gyLO">${gyI(GYI.lista,20)}<span>${s.ex.filter(gyFardig).length}/${s.ex.length}</span><em class="gysr">övningar klara, visa hela passet</em></button></div>`;
   let mitt,fot;
@@ -4640,18 +4663,19 @@ function gyLRita(){const s=S.gymNu;if(!s)return;const e=gyE(),mid=gyLEl.querySel
     const rad=Array.from({length:Math.max(e.st,K.length)},(_,j)=>{const g=K[j],l=forra[j],ti=g?e.sets.indexOf(g):-1,akt=red?ti===gyRed:j===K.length&&!e.hop,t=g?gySetT(g,x):akt&&v.kg!=null?gySetT(v,x):'';
       return`<li class="${g?'k':''}${akt?' akt':''}">${g?`<button type="button" data-gy="setred" data-j="${ti}" aria-label="Ändra set ${j+1}: ${t}">`:'<div>'}<span class="n">${g?gyI(GYI.bock,16):j+1}</span><span class="f">${l?gySetT(l,x):'–'}</span><span class="d"${akt&&!g?' id="gyRad"':''}>${t}${g?.rir!==''&&g?`<small>${gyRirT(g.rir)} kvar</small>`:''}</span>${g?'</button>':'</div>'}</li>`}).join('');
     const varm=!K.length&&!red&&(e.varm||x.u==='S'&&gyFler(x)&&s.ex.slice(0,s.i).filter(y=>gyInfo(y.n).p[0]===x.p[0]).length===0)&&v.kg>(x.u==='S'?gyStang():0)&&x.u!=='V'?gyVarm(v.kg,x.u==='S'?gyStang():0):[],vk=e.sets.filter(y=>y.upp).length;
-    mitt=`<div class="gylm" data-i="${s.i}"><div class="gyln"><h2 id="gyLN" tabindex="-1">${esc(e.n)}</h2><p>${e.st} set × ${gyRr(e.rr[0],e.rr[1],x)}${x.p.length?` · ${esc(gyOch(gyLc(x.p)))}`:''}${e.uni?' · en sida i taget':''}</p></div>
+    mitt=`<div class="gylm" data-i="${s.i}"><div class="gyln"><h2 id="gyLN" tabindex="-1">${esc(e.n)}</h2><p>${e.st} set × ${gyRr(e.rr[0],e.rr[1],x)}${x.p.length?` · ${esc(gyOch(gyLc(x.p)))}`:''}${e.uni?' · en sida i taget':''}${gyPar(e)?` · superset med ${esc(gyPar(e).n.toLowerCase())}`:''}</p></div>
       <div class="gylk"><button type="button" data-gy="teknik">Teknik</button><button type="button" data-gy="byt"${e.ont?' disabled':''}>Byt</button><button type="button" data-gy="ont">Ont</button><button type="button" data-gy="mer">Mer</button></div>
-      <p class="gyltip${f?.skal==='hoj'?' hoj':''}">${esc(e.hop?(e.ont?'Borttagen i dag. Vila den och prata med någon om det inte går över.':'Överhoppad. Du kan ta med den igen under Mer.'):K.length>=e.st?`Alla ${e.st} set klara.`:f?f.text:tids?'Första gången. Sluta innan formen släpper.':x.u==='V'?'Första gången. Gör så många du klarar med bra teknik.':`Första gången. Välj en vikt du klarar ${Math.max(10,e.rr[0])}–15 gånger utan att det tar stopp.`)}</p>
+      ${x.s==='V'||x.s&&!e.uni?`<div class="gyseg" role="group" aria-label="Båda sidor eller en i taget">${[['','Båda samtidigt'],['1','En sida i taget']].map(([k,t])=>`<button type="button" data-gy="uni" data-v="${k}" class="${!!k===!!e.uni?'on':''}" aria-pressed="${!!k===!!e.uni}">${t}</button>`).join('')}</div>`:''}
+      <p class="gyltip${f?.skal==='hoj'?' hoj':''}">${esc(e.hop?(e.ont?'Borttagen i dag. Vila den och prata med någon om det inte går över.':'Överhoppad. Du kan ta med den igen under Mer.'):K.length>=e.st?`Alla ${e.st} set klara.`:f?f.text:gyHalv(e,x)!=null?'Första gången en sida i taget. Börja runt halva vikten, med din svagare sida, och gör lika många på den andra.':tids?'Första gången. Sluta innan formen släpper.':x.u==='V'?'Första gången. Gör så många du klarar med bra teknik.':`Första gången. Välj en vikt du klarar ${Math.max(10,e.rr[0])}–15 gånger utan att det tar stopp.`)}</p>
       <ol class="gyrad"><li class="h" aria-hidden="true"><div><span>Set</span><span>Förra gången</span><span>I dag</span></div></li>${rad}</ol>
       ${varm.length?`<div class="gyvarm"><span>Värm upp</span>${varm.map((y,j)=>`<button type="button" data-gy="varm" data-kg="${y.kg}" data-r="${y.r}" class="${j<vk?'k':''}" ${j<vk?'disabled':''}>${j<vk?gyI(GYI.bock,16):''}${gyKg(y.kg)}×${y.r}</button>`).join('')}</div>`:''}
       ${klar?'':`<div class="gysteg"><div class="gyst1" role="group" aria-label="${kgT}"><button type="button" data-st="kg" data-d="-1" aria-label="Mindre vikt">${gyI(GYI.minus,30)}</button><label><input id="gyIkg" inputmode="decimal" autocomplete="off" value="${v.kg==null?'':gyKg(v.kg)}" placeholder="–" aria-label="${kgT} i kg"><span>${kgT}, kg</span></label><button type="button" data-st="kg" data-d="1" aria-label="Mer vikt">${gyI(GYI.plus,30)}</button></div><div id="gyPl">${x.u==='S'?gyPlH(v.kg):''}</div>
       <div class="gyst1" role="group" aria-label="${tids?'Sekunder':'Reps'}"><button type="button" data-st="r" data-d="-1" aria-label="${tids?'Kortare tid':'Färre reps'}">${gyI(GYI.minus,30)}</button><label><input id="gyIr" inputmode="numeric" autocomplete="off" value="${v.r}" aria-label="${tids?'Sekunder':'Reps'}"><span>${tids?'Sekunder':'Reps'}</span></label><button type="button" data-st="r" data-d="1" aria-label="${tids?'Längre tid':'Fler reps'}">${gyI(GYI.plus,30)}</button></div></div>`}</div>`;
-    const l=red?e.sets[gyRed]:K.at(-1),fr=l&&!l.upp&&!tids&&(red||l.rir==='')?`<div class="gyfr" role="group" aria-label="Reps kvar"><p>${red?'Hur många till hade du orkat?':`Set ${K.length} sparat. Hur många till hade du orkat?`}</p>${gyRIR.map(([k,a,b])=>`<button type="button" data-gy="rir" data-v="${k}" aria-pressed="${String(l.rir)===k||k==='0'&&l.rir==='F'}"><b>${a}</b><span>${b}</span></button>`).join('')}</div>`:'';
+    const l=red?e.sets[gyRed]:null,NR=nr[0].toUpperCase()+nr.slice(1),fr=!tids&&(red?!l.upp:!klar)?`<div class="gyfr" role="group" aria-labelledby="gyFrT"><p id="gyFrT">${red?'Hur många till hade du orkat? (RIR)':`<b>${NR} klart?</b> Hur många till hade du orkat? (RIR)`}</p>${gyRirB(e,l,red?'rir':'klart',red?'':NR+' klart, ')}</div>`:'';
     fot=`<div class="gyv" id="gyV" hidden><div class="gyvt"><span>Vila</span><b id="gyLV" role="timer" aria-live="off"></b></div><button type="button" data-gy="vplus">+30 s</button><button type="button" data-gy="vskip">Hoppa över</button><i id="gyVb"></i></div>${fr}`
       +(red?`<div class="gydub"><button type="button" data-gy="setbort">Ta bort</button><button type="button" class="pri gystor" id="gyMain" data-gy="setspar">Spara ${nr}</button></div>`
       :klar?`<div class="gydub"><button type="button" data-gy="extra">${e.hop?'Ta med igen':'Ett set till'}</button>${nx<0?'<button type="button" class="pri gystor" id="gyMain" data-gy="avsluta">Avsluta passet</button>':`<button type="button" class="pri gystor" id="gyMain" data-gy="gatill" data-i="${nx}"><span>Nästa</span> ${esc(s.ex[nx].n)}</button>`}</div>`
-      :`<button type="button" class="pri gystor" id="gyMain" data-gy="klart">${nr[0].toUpperCase()+nr.slice(1)} klart</button>`)}
+      :`<button type="button" class="${fr?'gyutan':'pri gystor'}" id="gyMain" data-gy="klart">${NR} klart${fr?', utan RIR':''}</button>`)}
   const lo=`<aside class="gylo" id="gyLO" aria-label="Hela passet"><div class="gybh"><h2 tabindex="-1">Hela passet</h2><button type="button" class="gyik gyovx" data-gy="ov" aria-label="Stäng översikten">${gyI(GYI.kryss)}</button></div><ol>${s.ex.map((y,i)=>`<li class="${i===s.i?'akt':''}${gyFardig(y)?' k':''}"><button type="button" class="gylog" data-gy="gatill" data-i="${i}"${i===s.i?' aria-current="step"':''}><b>${esc(y.n)}</b><span>${y.hop?(y.ont?'Borttagen, ont':'Överhoppad'):`${gyKl(y).length} av ${y.st} set`}</span></button><button type="button" class="gyik" data-gy="flytta" data-i="${i}" data-d="-1"${i?'':' disabled'} aria-label="Flytta upp ${esc(y.n)}">${gyI(GYI.upp,20)}</button><button type="button" class="gyik" data-gy="flytta" data-i="${i}" data-d="1"${i<s.ex.length-1?'':' disabled'} aria-label="Flytta ner ${esc(y.n)}">${gyI(GYI.ner,20)}</button><button type="button" class="gyik" data-gy="exbort" data-i="${i}" aria-label="Ta bort ${esc(y.n)}">${gyI(GYI.kryss,18)}</button></li>`).join('')}</ol><button type="button" class="gyadd" data-gy="lagg">Lägg till övning</button><div class="gyfot"><button type="button" data-gy="avsluta">Avsluta passet</button><button type="button" class="gytxt" data-gy="avbryt">Avbryt utan att spara</button></div></aside>`;
   gyLEl.innerHTML=`<div class="gyl1">${topp}${mitt}<div class="gylf">${fot}</div></div>${lo}<p class="gytoast" id="gyLMsg" role="status"></p>`;const m=gyLEl.querySelector('.gylm');gyRUpd();gyLTick();
   // Reglagen ska synas utan att man skrollar, även på en låg skärm. Rubriken ligger kvar överst.
@@ -4674,11 +4698,15 @@ function gyStegga(f,d){const e=gyE(),x=gyInfo(e.n),n=gyNuV(e);
  gyLEl.addEventListener('keydown',e=>{if(e.key==='Enter'&&/^gyI(kg|r)$/.test(e.target.id)){e.preventDefault();e.target.blur();gyFokus()}})}
 const gyKolla=(n,x)=>{if(n.kg==null){gySag('Fyll i vikten först. 0 går bra om du bara använder kroppen.');$('#gyIkg').focus();return false}if(!(n.r>0)){gySag(x.tid?'Fyll i hur många sekunder.':'Fyll i hur många reps du gjorde.');$('#gyIr').focus();return false}return true};
 // Ett dubbeltryck ska inte logga två set eller stänga sammanfattningen: nya huvudknappen vaknar strax efteråt.
-const gyVanta=ms=>{const m=$('#gyMain');if(!m)return;m.style.pointerEvents='none';setTimeout(()=>{m.style.pointerEvents=''},ms)};
-GYA.klart=()=>{const s=S.gymNu,e=gyE(),n=gyNuV(e),x=gyInfo(e.n);if(!gyKolla(n,x))return;gyLjud();e.sets.push({kg:n.kg,r:n.r,rir:'',t:Date.now()});delete e.nu;delete e.hop;
-  if(S.gym?.autoVila!==false&&!(gyFardig(e)&&gyNasta()<0))gyVilaStart(gyVilSek(e));save();gyLRita();gyVanta(350);gyFokus()};
+const gyVanta=ms=>{const m=$('#gyMain')?.closest('.gylf')||$('#gyMain');if(!m)return;m.style.pointerEvents='none';setTimeout(()=>{m.style.pointerEvents=''},ms)};
+GYA.klart=b=>{const s=S.gymNu,e=gyE(),n=gyNuV(e),x=gyInfo(e.n);if(!gyKolla(n,x))return;gyLjud();e.sets.push({kg:n.kg,r:n.r,rir:b.dataset.v||'',t:Date.now()});delete e.nu;delete e.hop;
+  // Superset: direkt till den andra övningen, vila först när båda är gjorda.
+  const p=gyPar(e),bada=!p||gyFardig(p)||gyKl(p).length>=gyKl(e).length;if(p&&!gyFardig(p)){s.i=s.ex.indexOf(p);gyRStop()}
+  if(bada&&S.gym?.autoVila!==false&&!(gyFardig(e)&&(!p||gyFardig(p))&&gyNasta()<0))gyVilaStart(gyVilSek(e));save();gyLRita();gyVanta(350);gyFokus()};
 GYA.varm=b=>{gyE().sets.push({kg:+b.dataset.kg,r:+b.dataset.r,rir:'',upp:1,t:Date.now()});save();gyLRita();gyFokus()};
-GYA.rir=b=>{const e=gyE(),l=gyRed!=null?e.sets[gyRed]:gyKl(e).at(-1);if(!l)return;l.rir=l.rir===b.dataset.v?'':b.dataset.v;save();gyLRita();gyRed!=null?gyLEl.querySelector(`[data-gy="rir"][data-v="${b.dataset.v}"]`)?.focus({preventScroll:true}):gyFokus()};
+GYA.rir=b=>{const l=gyE().sets[gyRed];if(!l)return;l.rir=l.rir===b.dataset.v?'':b.dataset.v;save();gyLRita();gyLEl.querySelector(`[data-gy="rir"][data-v="${b.dataset.v}"]`)?.focus({preventScroll:true})};
+// Valet gäller även nästa gång: ett program minns det, annars minns historiken.
+GYA.uni=b=>{const s=S.gymNu,e=gyE(),q=gyProgP().find(p=>p[0]===s.type)?.[1].find(y=>y[0]===e.n);e.uni=!!b.dataset.v;if(q)q[4]=e.uni;delete e.nu;save();gyLRita();gyLEl.querySelector(`[data-gy="uni"][data-v="${b.dataset.v}"]`)?.focus({preventScroll:true})};
 GYA.setred=b=>{const j=+b.dataset.j;delete gyE().nu;gyRed=gyRed===j?null:j;save();gyLRita();gyFokus()};
 GYA.setspar=()=>{const e=gyE(),n=gyNuV(e);if(!gyKolla(n,gyInfo(e.n)))return;Object.assign(e.sets[gyRed],{kg:n.kg,r:n.r});delete e.nu;gyRed=null;save();gyLRita();gyFokus()};
 function gyBackup(t,f){const b=JSON.stringify(S.gymNu);f();save();gyLRita();gySag(t,()=>{S.gymNu=JSON.parse(b);gyRed=null;save();gyLRita();gyFokus()});gyFokus()}
@@ -4875,7 +4903,7 @@ function gySVa(ix,el){const {h,t}=gyHinkar(ix),fr=gyFran(ix),P=ix.P.filter(p=>p.
   const med=R[0]+R[1]+R[4],tot=med+R['-'],mt=P.filter(p=>p.min),j=gyJamn(ix),bel=P.length>=4&&P.filter(p=>p.rpe&&p.min).length>=.8*P.length,vm=t==='vecka'?'per vecka':`per vecka, snitt per ${t}`,mdn=a=>[...a].sort((x,y)=>x-y)[a.length>>1];
   el.innerHTML=`<div class="gysg"><section><h2>Pass per vecka</h2><div id="gyC1"></div>${gyHur('Dagar med minst ett gympass. Folkhälsomyndigheten rekommenderar muskelstärkande rörelse minst tre dagar i veckan för unga, och där räknas även skolidrott.','fhm')}</section>
    <section><h2>Jämnhet</h2>${j.k!=null?`<p class="gystort"><b>${j.k}</b><span>av ${j.n} veckor med minst ${gyMal()} pass</span></p><p>En missad vecka gör inget. Fasta träningsdagar gör det lättare att komma iväg.</p>`:`<p>${esc(j.t)}</p>`}${gyHur('Veckor som nådde ditt mål av de senaste åtta hela veckorna. Veckor du märkt som paus räknas inte. Vanor tar oftast ett par månader att bygga.','vana')}</section>
-   <section><h2>Hur nära max</h2>${med<20?`<p>${20-med} set till med reps kvar ifyllt, så visas fördelningen. Tryck på en av de tre knapparna efter varje set.</p>`:`<ul class="gyst2">${[['Inga kvar',R[0]],['1–3 kvar',R[1]],['4 eller fler',R[4]],['Inte ifyllt',R['-']]].map(([n,v])=>`<li><span>${n}</span><i><b style="width:${v/tot*100}%"></b></i><span class="num">${v} set</span></li>`).join('')}</ul>${R4.n>=20&&R4[0]>R4.n/2?'<p>Många set till max. 1–3 kvar ger ungefär samma resultat och är lättare att återhämta sig från.</p>':''}`}${gyHur('Alla arbetsset i perioden, fördelade på hur många reps du skrev att du hade kvar.','rir')}</section>
+   <section><h2>Hur nära max</h2>${med<20?`<p>${20-med} set till med reps kvar ifyllt, så visas fördelningen. Tryck på siffran för RIR när setet är klart.</p>`:`<ul class="gyst2">${[['Inga kvar',R[0]],['1–3 kvar',R[1]],['4 eller fler',R[4]],['Inte ifyllt',R['-']]].map(([n,v])=>`<li><span>${n}</span><i><b style="width:${v/tot*100}%"></b></i><span class="num">${v} set</span></li>`).join('')}</ul>${R4.n>=20&&R4[0]>R4.n/2?'<p>Många set till max. 1–3 kvar ger ungefär samma resultat och är lättare att återhämta sig från.</p>':''}`}${gyHur('Alla arbetsset i perioden, fördelade på hur många reps du skrev att du hade kvar.','rir')}</section>
    <section><h2>Tid per pass</h2>${mt.length?`<p class="gystort"><b>${mdn(mt.map(p=>p.min))}</b><span>minuter i ett vanligt pass</span></p><div id="gyC2"></div>`:'<p>Inga pass med tid i perioden. Pass du kör i appen får tiden automatiskt.</p>'}${gyHur('Från start till sista setet. Det stora talet är medianen, så ett ovanligt långt pass påverkar inte.')}</section>
    <section><h2>Arbetsset per vecka</h2><div id="gyC3"></div>${gyHur('Set med minst 60 % av passets tyngsta vikt i övningen och högst 4 reps kvar. Lättare set räknas som uppvärmning.','set')}</section>
    <section><h2>Belastning per vecka</h2>${bel?'<div id="gyC4"></div>':'<p>Svara på ”Hur jobbigt var passet?” när du avslutar. När de flesta pass har ett svar visas belastningen här.</p>'}${gyHur('Hur jobbigt passet var (1–10) gånger antal minuter. Vi sätter inga gränser, eftersom det inte finns någon som går att lita på.','rpe')}</section></div>`;
@@ -4889,17 +4917,17 @@ GYA.csv=()=>saveHtml(`gym-${today()}.csv`,new Blob([gyCsv()],{type:'text/csv;cha
 let gyBred=innerWidth;addEventListener('resize',()=>{if(innerWidth===gyBred)return;gyBred=innerWidth;if(location.hash==='#gym'&&gyUi.lage==='stat')requestAnimationFrame(()=>gyStat())});
 
 /* ---------- Övningar ---------- */
-let gyFm='',gyFu='',gyFn='';const gySokT=x=>[x.n,x.en,...x.p,...x.i,GYU[x.u],GYFL[x.l]].join(' ').toLowerCase();const GYBAK=['Rygg','Triceps','Baksida lår','Säte','Vader'];
-function gyOvn(){const el=$('#gyV-ovn');if(!$('#gyLQ')){el.innerHTML=`<div class="gyfilt"><input id="gyLQ" type="search" placeholder="Sök övning eller muskel" aria-label="Sök i övningsbiblioteket" autocomplete="off"><select id="gyFm" aria-label="Muskel"><option value="">Alla muskler</option>${[...GYG,...GYGX].map(g=>`<option>${g}</option>`).join('')}</select><select id="gyFu" aria-label="Utrustning"><option value="">All utrustning</option>${Object.entries(GYU).map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</select><select id="gyFn" aria-label="Svårighet"><option value="">Alla nivåer</option>${Object.entries(GYFL).map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</select></div><p class="gyant" id="gyLn" role="status"></p><div id="gyLib"></div><button type="button" class="gyadd" data-gy="egen">Skapa egen övning</button>`;
-    $('#gyLQ').oninput=gyLib;$('#gyFm').onchange=e=>{gyFm=e.target.value;gyLib()};$('#gyFu').onchange=e=>{gyFu=e.target.value;gyLib()};$('#gyFn').onchange=e=>{gyFn=e.target.value;gyLib()}}gyLib()}
+let gyFm='',gyFu='',gyFn='',gyFs1=false;const gySokT=x=>[x.n,x.en,...x.p,...x.i,GYU[x.u],GYFL[x.l],x.s?'en sida i taget unilateral enarms enbens':''].join(' ').toLowerCase();const GYBAK=['Rygg','Triceps','Baksida lår','Säte','Vader'];
+function gyOvn(){const el=$('#gyV-ovn');if(!$('#gyLQ')){el.innerHTML=`<div class="gyfilt"><input id="gyLQ" type="search" placeholder="Sök övning eller muskel" aria-label="Sök i övningsbiblioteket" autocomplete="off"><select id="gyFm" aria-label="Muskel"><option value="">Alla muskler</option>${[...GYG,...GYGX].map(g=>`<option>${g}</option>`).join('')}</select><select id="gyFu" aria-label="Utrustning"><option value="">All utrustning</option>${Object.entries(GYU).map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</select><select id="gyFn" aria-label="Svårighet"><option value="">Alla nivåer</option>${Object.entries(GYFL).map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</select><button type="button" id="gyFs1" aria-pressed="false">Går en sida i taget</button></div><p class="gyant" id="gyLn" role="status"></p><div id="gyLib"></div><button type="button" class="gyadd" data-gy="egen">Skapa egen övning</button>`;
+    $('#gyLQ').oninput=gyLib;$('#gyFm').onchange=e=>{gyFm=e.target.value;gyLib()};$('#gyFu').onchange=e=>{gyFu=e.target.value;gyLib()};$('#gyFn').onchange=e=>{gyFn=e.target.value;gyLib()};$('#gyFs1').onclick=e=>{gyFs1=!gyFs1;e.currentTarget.setAttribute('aria-pressed',gyFs1);gyLib()}}gyLib()}
 function gyLib(){const q=$('#gyLQ').value.trim().toLowerCase(),ix=gyIx(),hist=new Map();for(const o of ix.E.values()){const k=o.n.toLowerCase(),h=hist.get(k);if(!h||o.pass.length>h.pass.length)hist.set(k,o)}
-  const okand=[...hist.values()].filter(o=>o.x.ca).map(o=>o.x),L=[...gyEgna(),...GYB,...okand].filter(x=>(!gyFm||x.p.includes(gyFm)||x.i.includes(gyFm))&&(!gyFu||x.u===gyFu)&&(!gyFn||x.l===gyFn)&&(!q||q.split(/\s+/).every(w=>gySokT(x).includes(w))));
+  const okand=[...hist.values()].filter(o=>o.x.ca).map(o=>o.x),L=[...gyEgna(),...GYB,...okand].filter(x=>(!gyFm||x.p.includes(gyFm)||x.i.includes(gyFm))&&(!gyFu||x.u===gyFu)&&(!gyFn||x.l===gyFn)&&(!gyFs1||x.s)&&(!q||q.split(/\s+/).every(w=>gySokT(x).includes(w))));
   $('#gyLn').textContent=`${L.length} ${L.length===1?'övning':'övningar'}`;
   $('#gyLib').innerHTML=[...GYG,...GYGX,''].map(g=>{const X=L.filter(x=>(x.p[0]||'')===g);return X.length?`<section class="gygrp${/lår|Säte|Vader/.test(g)?' ner':''}"><h2>${GYG.includes(g)?gyKropp2({[g]:1},{vy:[GYBAK.includes(g)?'bak':'fram']}):''}${g||'Övrigt'}</h2><div class="gyvl">${X.map(x=>{const h=hist.get(x.n.toLowerCase()),e=h?.pass.findLast(p=>p.e)?.e;return`<button type="button" data-gy="ovn" data-n="${esc(x.n)}"><b>${esc(x.n)}</b><span>${x.ca?'Ungefärlig':GYU[x.u]||''}${x.egen?' · egen':''}${x.l&&x.l!=='N'?' · '+GYFL[x.l].toLowerCase():''}${h?` · ${h.pass.length} pass${e?`, ca ${nf(e.v,0)} kg`:''}`:''}</span></button>`}).join('')}</div></section>`:''}).join('')||'<p class="gytom">Ingen övning matchar. Prova ett annat ord, eller skapa en egen.</p>'}
 function gyOvnBlad(n){const x=gyInfo(n),ix=gyIx(),E=[...ix.E.values()].filter(o=>o.n.toLowerCase()===x.n.toLowerCase()).sort((a,b)=>b.pass.length-a.pass.length),o=E[0],s=S.gymNu,iLive=s&&s.ex.some(e=>e.n.toLowerCase()===x.n.toLowerCase()),v={};for(const g of x.i)v[g]=.35;for(const g of x.p)v[g]=1;
   const q=o?.pass.filter(p=>p.e)||[],R=o?o.pass.slice(-4).reverse():[];
   gyBlad(x.n,`<div class="gyo3" id="gyO3" hidden></div><div class="row" id="gyO3k" hidden><button type="button" data-gy="opaus" aria-pressed="false">Pausa</button><button type="button" data-gy="osakta" aria-pressed="false">Långsamt</button></div>
-   <div class="gyos">${gyKropp2(v)}<div>${x.p.length?`<p><b>${esc(x.p.join(', '))}</b>${x.i.length?`<br><span class="mute">Hjälper till: ${esc(x.i.map(g=>g.toLowerCase()).join(', '))}</span>`:''}</p>`:''}<p class="mute">${GYU[x.u]||''}${x.l?'. '+GYFL[x.l]:''}${x.ca?'. Musklerna är gissade av namnet.':''}</p></div></div>
+   <div class="gyos">${gyKropp2(v)}<div>${x.p.length?`<p><b>${esc(x.p.join(', '))}</b>${x.i.length?`<br><span class="mute">Hjälper till: ${esc(x.i.map(g=>g.toLowerCase()).join(', '))}</span>`:''}</p>`:''}<p class="mute">${GYU[x.u]||''}${x.l?'. '+GYFL[x.l]:''}${x.s==='A'?'. Görs en sida i taget':x.s?'. Går att köra en sida i taget':''}${x.ca?'. Musklerna är gissade av namnet.':''}</p></div></div>
    ${x.t?`<h3>Gör så här</h3><p class="gytek">${esc(x.t)}.</p>`:''}${x.f?.length?`<h3>Vanliga fel</h3><ul class="gyfel">${x.f.map(f=>`<li>${esc(f[0].toUpperCase()+f.slice(1))}</li>`).join('')}</ul>`:''}
    ${x.t?`<p class="mute">${x.l==='H'?'Lär dig den här av en tränare på plats, med lätt stång, innan du lägger på vikt.':'Be någon kunnig titta på din teknik när du lär dig fria vikter.'}</p>`:''}
    <h3>Din historik</h3>${o?`<div id="gyOc"></div><table class="gypt">${R.map(p=>`<tr><th>${esc(gyD(p.date))}</th><td>${p.sets.map(s=>`<span>${s.kg?gyKg(s.kg)+'×':''}${s.r}${x.tid?' s':''}</span>`).join(' ')}</td></tr>`).join('')}</table><button type="button" class="gytxt" data-gy="till" data-k="${esc(o.k)}">All statistik för övningen</button>`:'<p>Inte provad än.</p>'}
@@ -4921,17 +4949,7 @@ GYA.egen=b=>{const n=b.dataset.n,x=n?gyInfo(n):{n:'',p:[],i:[],u:'S',m:'Ö'};gyB
 GYA.egenbort=b=>{const f=gyEgna();S.gym.egna=f.filter(x=>x.n!==b.dataset.n);gySpar();$('#gySheet').close();gyRender();gySag(b.dataset.n+' är borttagen ur listan. Loggade set finns kvar.',()=>{S.gym.egna=f;gySpar();gyRender()})};
 
 /* ---------- AI-coach ---------- */
-$('#gyAProg').onclick=async()=>{const b=$('#gyAProg'),o=$('#gyAOut');b.disabled=true;o.textContent='Claude gör ett program…';
-  try{const r=await ai(`Gör ett träningsprogram på svenska för en elev på gymnasiet. Förutsättningar: ${$('#gyAD').value} pass i veckan, mål: ${$('#gyAG').value}, utrustning: ${$('#gyAE').value}, ca ${$('#gyAT').value} minuter per pass. ${gySafe}
-Regler: minst 5 reps i alla övningar, 2–3 set per övning, varje stor muskelgrupp ungefär två gånger i veckan och 4–12 set i veckan. Aldrig till failure i knäböj, bänkpress, marklyft eller press över huvudet.
-Använd helst dessa övningsnamn när de passar: ${GYB.filter(x=>x.l!=='H').map(x=>x.n).join(', ')}.
-Svara bara med JSON: {"namn":"programmets namn","info":"2–4 meningar om hur programmet ska köras och när vikten ska höjas","pass":[{"namn":"t.ex. Pass A","ovningar":[{"n":"övning","set":3,"lo":6,"hi":10}]}]}`,{json:true,tier:'complex'});
-    const pass=(Array.isArray(r?.pass)?r.pass:[]).filter(Boolean).slice(0,6).map((p,i)=>({namn:String(p.namn||'Pass '+(i+1)).slice(0,40),ex:(Array.isArray(p.ovningar)?p.ovningar:[]).filter(x=>x&&x.n).slice(0,10).map(x=>{const lo=Math.max(5,Math.round(+x.lo)||8);return[String(x.n).slice(0,60),Math.max(1,Math.min(6,Math.round(+x.set)||3)),lo,Math.max(lo,Math.round(+x.hi)||lo+4)]})})).filter(p=>p.ex.length);
-    if(!pass.length)throw{message:'Claude gav inget program. Försök igen.'};
-    S.gym.prog={namn:String(r.namn||'Mitt program').slice(0,60),info:String(r.info||'').slice(0,600),pass};gySpar();gyTrana();
-    o.textContent=`${S.gym.prog.namn} är klart. Passen ligger överst bland passen här ovanför och styr dagens förslag: ${pass.map(p=>p.namn).join(', ')}.`}
-  catch(e){o.textContent=aiErr(e)}finally{b.disabled=false}};
-$('#gyAAna').onclick=async()=>{const b=$('#gyAAna'),o=$('#gyAOut'),ix=gyIx(),L=ix.P.filter(p=>gyDn(ix.tk)-p.d<=28);
+async function gyAnalys(){const b=$('#gyAAna'),o=$('#gyAOut'),ix=gyIx(),L=ix.P.filter(p=>gyDn(ix.tk)-p.d<=28);
   if(!L.length){o.textContent='Logga några pass först, så har Claude något att gå igenom.';return}
   const per={},mus={};for(const p of L){for(const e of p.ex){if(!e.sets.length)continue;const t=e.sets.reduce((a,s)=>s.kg>a.kg||s.kg===a.kg&&s.r>a.r?s:a);(per[e.n]=per[e.n]||[]).push(`${p.date}: ${e.sets.length} set, toppset ${t.kg?t.kg+' kg × ':''}${t.r}${t.rir!==''?` med ${t.rir==='F'?0:t.rir} kvar`:''}`)}for(const g in p.mus)mus[g]=(mus[g]||0)+p.mus[g]}
   b.disabled=true;o.textContent='Claude går igenom din träning…';
@@ -4941,7 +4959,224 @@ Räknade set per muskelgrupp på 4 veckor (hjälpmuskler räknas halvt, riktmär
 Per övning:
 ${Object.entries(per).map(([n,a])=>'- '+n+': '+a.join('; ')).join('\n')}
 Skriv kort med vanlig text utan rubriker eller listtecken: vad som går bra, var det står still och möjliga skäl, vilka muskelgrupper som får få eller många set, och exakt vad eleven kan ändra nästa vecka (övningar, set, vikter). Skillnader under 4 % mellan två pass är vanlig variation, dra inga slutsatser av dem. Högst 180 ord.`,{out:o})}
-  catch(e){o.textContent=aiErr(e)}finally{b.disabled=false}};
+  catch(e){o.textContent=aiErr(e)}finally{b.disabled=false}}
+/* ---------- Program för muskeltillväxt. Reglerna och källorna står i docs/fakta-kropp.md, B5. ----------
+   Appen bygger alltid ett eget program först (gpBygg). AI:n får ändra det efter elevens önskemål, och gpKoll granskar svaret.
+   S.gym.prog={namn,info,vana,pass:[{namn,ex:[[övning,set,lo,hi,uni,rir,vila,varför,superset]]}]}, S.gym.progf = förra programmet, S.gym.pval = inställningarna */
+const GPU={stang:'Skivstång',hantel:'Hantlar',bank:'Ställbar bänk',kabel:'Kabelmaskin',smith:'Smithmaskin',benpress:'Benpress',hack:'Hack squat',benspark:'Benspark',curlsitt:'Sittande lårcurl',curlligg:'Liggande lårcurl',vad:'Vadmaskin, stående',vadsitt:'Vadmaskin, sittande',abd:'Höftabduktion',add:'Höftadduktion',brost:'Bröstpress',pec:'Pec deck',axel:'Axelpress',rodd:'Roddmaskin',lats:'Latsdrag',chins:'Chinsstång',dips:'Dipsställning',manschett:'Manschett till kabel',kula:'Kettlebell',boll:'Träningsboll',band:'Gummiband',trap:'Trapbar',ovrigt:'Bollar och hjul'};
+const GPP={full:['Fullt gym',Object.keys(GPU).filter(k=>!/trap|ovrigt/.test(k))],litet:['Litet gym',['stang','hantel','bank','kabel','lats','benpress','chins']],hantel:['Hantlar hemma',['hantel','bank']],kropp:['Bara kroppen',[]]};
+// Vad varje övning kräver. + = allt behövs, / = något av dem. Saknas raden gäller redskapet i övningslistan.
+const GPQ={};for(const r of`Hantelpress lutande,Hantelpress plan,Hantelflyes,Lutande hantelflyes,Hantelrodd med bröststöd,Hantelcurl lutande,Spidercurl,Kelso shrugs,Y-lyft på bänk,Pullover med hantel,Skullcrushers med hantlar:hantel+bank
+Bänkpress,Bänkpress smal,Lutande bänkpress,Skullcrushers,Höftlyft,Sälrodd:stang+bank
+Preacher curl:stang+bank/hantel+bank
+Lutande bänkpress i Smith:smith+bank
+Knäböj i Smith:smith
+Benpress,Vadpress i benpress:benpress
+Hack squat:hack
+Benspark:benspark
+Lårcurl:curlligg
+Sittande lårcurl:curlsitt
+Vadpress:vad
+Sittande vadpress:vadsitt
+Höftabduktion maskin:abd
+Höftadduktion i maskin:add
+Bröstpress maskin:brost
+Pec deck,Omvänd pec deck:pec
+Axelpress i maskin:axel
+Maskinrodd:rodd
+Latsdrag,Latsdrag smalt grepp,Latsdrag underhandsgrepp:lats/kabel
+Chins,Pullups,Hängande benlyft,Hängande knälyft,Skulderbladsdrag i stång,Häng i stång:chins
+Dips:dips
+Inverterad rodd:stang/smith
+Keenan flap,Kabelkickback,Knälyft i kabel:kabel+manschett
+Kettlebellsving,Kettlebellpress,Gorillarodd:kula
+Lårcurl på boll,Knäindrag på boll:boll
+Sidosteg med band:band
+Marklyft med trapbar:trap
+Plattpress,Bollslam,Ab wheel:ovrigt
+Bänkdips,Armhävningar mot bänk,Enbens höftlyft:
+Enbens vadpress:`.split('\n')){const i=r.lastIndexOf(':');for(const n of r.slice(0,i).split(',')){console.assert(GYBK.has(n.toLowerCase()),'GPQ '+n);GPQ[n]=r.slice(i+1)}}
+const gpHar=(x,O)=>{const q=GPQ[x.n]??{S:'stang',H:'hantel',K:'kabel',V:''}[x.u];return q!=null&&q.split('/').some(a=>!a||a.split('+').every(k=>O.utr.includes(k)))};
+for(const x of GYB)console.assert(x.u!=='M'||GPQ[x.n]!=null,'GPQ saknar '+x.n);
+// Områden per muskel, viktigast först, med övningarna i den ordning de väljs.
+const GPR={};for(const r of`Bröst|press|Hantel, stång och maskin ger ungefär samma tillväxt. Välj den du trivs med.|Bröstpress maskin,Hantelpress plan,Bänkpress,Bröstpress med kabel,Armhävningar,Golvpress med hantlar,Armhävningar mot bänk,Armhävningar på knä
+Bröst|lutande|Lutande bänk var bättre högt upp på bröstet i en jämförelse.|Hantelpress lutande,Lutande bänkpress i Smith,Lutande bänkpress,Kabelflyes nedifrån,Lutande hantelflyes,Armhävningar med fötterna högt
+Bröst|flyes|Flyes gav lika mycket bröst som hantelpress, och sparar triceps.|Sittande kabelflyes,Pec deck,Kabelflyes,Hantelflyes
+Rygg|uppifrån|Drag uppifrån för latsen. Greppet spelar liten roll.|Latsdrag,Chins,Pullups,Enarms latsdrag på knä,Latsdrag smalt grepp,Skulderbladsdrag i stång
+Rygg|rodd|Rodd för mitten av ryggen. Med stöd för bröstet blir ländryggen inte trött först.|Hantelrodd med bröststöd,Maskinrodd,Sittande rodd,Enarms kabelrodd,Hantelrodd,T-bar rodd,Skivstångsrodd,Inverterad rodd,Superman
+Rygg|raka armar|Tränar latsen utan att biceps tröttnar först.|Lat prayer,Keenan flap,Rak-arms pulldown
+Rygg|övre rygg|Skulderbladen ihop, för övre delen av ryggen.|Kelso shrugs,Shrugs,Y-lyft på bänk
+Axlar|sida|Kabel och hantel gav samma tillväxt.|Sidolyft i kabel,Sidolyft
+Axlar|baksida|Press tränar knappt baksidan av axeln, så den behöver en egen övning.|Omvänd pec deck,Omvända kabelflyes,Omvända flyes,Face pulls
+Axlar|press|Framsidan får redan arbete av bröstpress, så axelpress kommer efter sidolyft.|Axelpress i maskin,Hantelpress axlar,Militärpress,Landminepress,Arnoldpress,Pike-armhävningar
+Biceps|curl|Armen lite bakom kroppen ger mest motstånd i det sträckta läget. Andra curls fungerar nästan lika bra.|Bayesian curl,Hantelcurl lutande,Kabelcurl,Hantelcurl,Bicepscurl
+Biceps|preacher|Tränade musklerna under biceps lite mer i en jämförelse.|Preacher curl,Spidercurl,Koncentrationscurl
+Biceps|hammare|Tummen uppåt tar med underarmen (anatomi, inte uppmätt tillväxt).|Hammercurl,Hammercurl med rep,Hammercurl tvärs över
+Triceps|över huvudet|Armarna över huvudet gav klart mer tillväxt än pushdown.|Triceps overhead,Katanaextension,Fransk press med hantel
+Triceps|pushdown|Kompletterar övningen över huvudet.|Triceps pushdown,Triceps pushdown med rep,Tricepsextension tvärs över,Skullcrushers med hantlar,Skullcrushers,Triceps kickback,Diamantarmhävningar,Dips
+Framsida lår|press|Tränar låren och sätet samtidigt.|Benpress,Hack squat,Knäböj,Knäböj i Smith,Bulgarian split squat,Goblet squat,Bakåtutfall,Step-ups,Enbensknäböj,Knäböj utan vikt
+Framsida lår|benspark|Rectus femoris mitt fram på låret växer dåligt av press. Luta ryggstödet bakåt om det går.|Benspark,Omvänd nordic,Sissy squat
+Baksida lår|curl|Sittande curl gav mer än liggande, eftersom muskeln är sträckt.|Sittande lårcurl,Lårcurl,Nordic hamstring,Lårcurl på boll
+Baksida lår|höft|Fällning i höften tränar baksidan i sträckt läge.|Rumänska marklyft med hantlar,Rumänska marklyft,Enbens rumänska marklyft,Omvända rygglyft
+Säte|höft|Höftlyft, knäböj och benpress får alla sätet att växa.|Höftlyft,Bulgarian split squat,Höftsträckning med kabel,Step-ups,Enbens höftlyft,Enbens glute bridge,Glute bridge
+Säte|övre säte|Benet ut åt sidan lägger till övre delen av sätet.|Höftabduktion maskin,Kabelkickback,Sidosteg med band,Höftlyft åt sidan på knä
+Vader|raka knän|Raka knän var klart bättre än sittande för den stora vadmuskeln.|Vadpress,Vadpress i benpress,Enbens vadpress
+Mage|böja|Magen växer som andra muskler: tungt nog och med stigande vikt.|Cable crunch,Omvänd crunch,Crunch
+Mage|benlyft|Rulla upp bäckenet, lyft inte bara benen.|Hängande knälyft,Hängande benlyft,Liggande benlyft
+Mage|hålla emot|Bålen håller emot i stället för att böjas.|Pallof press,Dead bug,Sidoplanka,Plankan
+Insida lår|insida|Benpress tränar också insidan. Den här tar resten.|Höftadduktion i maskin,Sidoutfall
+Underarmar|handled|Grepp och handled.|Handledscurl,Omvänd curl,Omvänd handledscurl
+Nacke|nacke|Lugnt och utan vikt.|Nackböj liggande,Nacklyft på mage
+Skenben|skenben|Framsidan av smalbenet.|Tålyft mot vägg`.split('\n')){const[m,o,v,ov]=r.split('|');(GPR[m]=GPR[m]||[]).push({o,v,ov:ov.split(',').map(n=>{console.assert(GYBK.has(n.toLowerCase()),'GPR '+n);return gyInfo(n)})})}
+const GPM=[...GYG,...GYGX],GPOV=['Bröst','Rygg','Axlar','Biceps','Triceps','Underarmar','Nacke'],GPUN=['Framsida lår','Baksida lår','Säte','Vader','Mage','Insida lår','Skenben'];
+// Dagstyper. Push och pull delar på axlarna: baksidan på pull, sida och press på push.
+const GPD={Helkropp:GPM,'Överkropp':GPOV,Underkropp:GPUN,Push:['Bröst','Axlar','Triceps'],Pull:['Rygg','Biceps','Axlar','Underarmar','Nacke'],Ben:GPUN};
+const gpSplit=O=>{const h='Helkropp',o='Överkropp',u='Underkropp',P=['Push','Pull','Ben'],d=O.dagar;return O.split==='hel'?Array(d).fill(h):O.split==='halv'?[[],[h],[o,u],[o,u,h],[o,u,o,u],[o,u,o,u,h],[o,u,o,u,o,u]][d]:O.split==='ppl'?[[],[h],[o,u],P,[...P,h],[...P,o,u],[...P,...P]][d]:[[],[h],[h,h],[h,h,h],[o,u,o,u],[o,u,...P],[...P,...P]][d]};
+// Ont: övningar som belastar området extra. Det är försiktighet, inte en diagnos.
+const GPONT={Axlar:/press|dips|flyes|drag$|pullover|katana|overhead|armhäv|flap|thruster/i,'Armbågar':/skull|fransk|overhead|katana|dips|preacher|chins|pullups|smal$|diamant|nordic(?!.*ham)/i,Handleder:/^bicepscurl|handled|armhäv|frontböj|omvänd curl|^bänkpress|diamant|kettlebell/i,'Ländrygg':/marklyft|good morning|^knäböj$|frontböj|skivstångsrodd|t-bar|pendlay|sving|militär|superman|rygglyft|stående drag|hantelrodd$|gorilla|renegade/i,'Knän':/benspark|sissy|omvänd nordic|hack|knäböj|utfall|split|step|upphopp|squat|jägar|enbensknä/i};
+const GPTUNG=/^(knäböj|frontböj|bänkpress|lutande bänkpress|bänkpress smal|militärpress|marklyft|sumomarklyft|raka marklyft|marklyft med trapbar|good morning|rumänska marklyft|skivstångsrodd|pushpress|stående hantelpress|hantelpress axlar|arnoldpress)$/i;
+const gpPv=()=>{const v=S.gym?.pval||{},T=(k,a,f)=>a.includes(v[k])?v[k]:f;return{dagar:T('dagar',[2,3,4,5,6],Math.max(2,Math.min(6,gyMal()))),min:T('min',[30,45,60,75,90],60),vana:T('vana',['N','V','E'],'N'),split:T('split',['auto','hel','halv','ppl'],'auto'),volym:T('volym',['l','m','h'],'m'),rir:T('rir',[3,2,1],2),reps:T('reps',['b','l','m','h'],'b'),typ:T('typ',['b','m','f'],'b'),uni:T('uni',['b','j','n'],'b'),ss:!!v.ss,
+  utr:Array.isArray(v.utr)?v.utr.filter(k=>GPU[k]):S.gym?.hemma?GPP.hantel[1]:GPP.full[1],mus:v.mus&&typeof v.mus==='object'?v.mus:{},ont:Array.isArray(v.ont)?v.ont:[],fav:String(v.fav||''),ej:String(v.ej||''),fri:String(v.fri||'')}};
+const gpLage=(O,g)=>O.mus[g]||(GYG.includes(g)?'n':'0');// f fokus, n normal, l lite, 0 hoppa över
+const gpMal=(O,g)=>{const l=gpLage(O,g);if(l==='0')return 0;const b={N:6,V:10,E:12}[O.vana]*{l:.7,m:1,h:1.35}[O.volym]*(/Mage|Vader/.test(g)?.8:GYG.includes(g)?1:.5);return Math.max(l==='l'?2:3,Math.min(18,Math.round(b*{f:1.5,n:1,l:.4}[l])))};
+// Namn i fritext ("dips, leg press") -> övningarna i listan
+const gpNamn=(t,max)=>String(t||'').split(/[,;\n]/).map(w=>w.trim().toLowerCase()).filter(w=>w.length>2).flatMap(w=>{const e=GYBK.get(w);return e?[e]:GYB.filter(x=>x.n.toLowerCase().includes(w)||x.en.includes(w)).slice(0,max)});
+const gpFar=(x,O,ej=gpNamn(O.ej))=>x.l!=='H'&&(O.vana!=='N'||x.l==='N'||gpNamn(O.fav,1).includes(x))&&gpHar(x,O)&&!ej.includes(x)&&!O.ont.some(k=>GPONT[k]?.test(x.n));
+const gpTung=x=>GPTUNG.test(x.n),gpRad=x=>/^(knäböj|frontböj|good morning|rumänska marklyft|skivstångsrodd|t-bar rodd|marklyft|raka marklyft)$/i.test(x.n);
+// Övningar över en led, även när en hjälpmuskel räknas.
+const gpFl=x=>gyFler(x)&&x.m!=='B'&&!/flyes|pec deck|curl|face pulls|kelso|nordic|superman|häng/i.test(x.n);
+function gpReps(x,O){if(x.tid)return[30,60];const f=gpFl(x),i=['b','l','m','h'].indexOf(O.reps);if(x.u==='V')return/^(chins|pullups|dips)$/i.test(x.n)?[5,10]:/^(nordic|omvänd nordic|sissy|enbensknä)/i.test(x.n)?[5,10]:[8,20];
+  if(O.vana==='N'&&i<3)return gpTung(x)?[8,12]:[10,15];if(x.u==='S'&&f)return[[6,10],[5,8],[8,12],[10,15]][i];if(f)return[[8,12],[6,10],[8,12],[12,20]][i];return/Vader|Mage|Axlar|Underarmar/.test(x.p[0])?[[12,20],[8,12],[12,20],[15,20]][i]:[[10,15],[8,12],[10,15],[15,20]][i]}
+const gpRir=(x,O)=>x.tid?null:Math.max(gpTung(x)?2:1,O.vana==='N'?Math.max(2,O.rir):O.rir);
+const gpVila=(x,hi)=>gpFl(x)?hi<=8?150:120:75;
+const gpEx=(x,st,O,v)=>{const[lo,hi]=gpReps(x,O);return[x.n,st,lo,hi,x.s==='A'||x.s==='V'&&O.uni==='j',gpRir(x,O),gpVila(x,hi),v]};
+// Minuter: 5 för uppvärmning, 1 per övning, sedan arbete och vila. En sida i taget tar dubbelt så lång arbetstid.
+const gpTid=e=>{const x=gyInfo(e[0]),a=x.tid?45:Math.min(60,(e[2]+e[3])/2*3.5);return 1+e[1]*(a*(e[4]?2:1)+(e[8]?.5:1)*(e[6]||gpVila(x,e[3])))/60},gpMin=ex=>Math.round(5+ex.reduce((t,e)=>t+gpTid(e),0));
+const gpMus=pass=>{const m={};for(const p of pass){const d=gyMallSet(p.ex);for(const g in d)m[g]=(m[g]||0)+d[g]}return m};
+const GPSS=[['Bröst','Rygg'],['Biceps','Triceps'],['Framsida lår','Baksida lår'],['Axlar','Biceps'],['Vader','Mage'],['Axlar','Rygg']];
+// Superset: motsatta muskler ihop, aldrig skivstång eller tunga övningar.
+function gpPara(ex){const ut=[],kvar=[...ex];let nr=0;while(kvar.length){const a=kvar.shift(),x=gyInfo(a[0]),ok=y=>y.u!=='S'&&!gpTung(y)&&!y.tid;delete a[8];a.length=8;ut.push(a);if(!ok(x))continue;
+  const j=kvar.findIndex(b=>{const y=gyInfo(b[0]);return ok(y)&&GPSS.some(p=>p.includes(x.p[0])&&p.includes(y.p[0])&&x.p[0]!==y.p[0])});if(j<0)continue;const b=kvar.splice(j,1)[0];a[8]=b[8]=++nr;ut.push(b)}return ut}
+/* Bygger veckan. Varje varv: den muskel som ligger längst från sitt mål får en övning, i det område och på den dag som fått minst. */
+function gpBygg(O){const typer=gpSplit(O),D=typer.map(t=>({t,ex:[],full:new Set()})),mal=Object.fromEntries(GPM.map(g=>[g,gpMal(O,g)])),fav=gpNamn(O.fav,1),ej=gpNamn(O.ej),cnt={},dir={},omr={},anv={},maxEx=Math.round(O.min/9)+1;
+  const spar=()=>O.ss?.75:1,tid=d=>5+d.ex.reduce((t,e)=>t+gpTid(e)*spar(),0),iDag=(d,g)=>gyMallSet(d.ex)[g]||0;
+  const las=(x,n)=>{for(const g of x.p){cnt[g]=(cnt[g]||0)+n;dir[g]=(dir[g]||0)+n}for(const g of x.i)cnt[g]=(cnt[g]||0)+n/2};
+  const over=(x,n)=>x.p.some(g=>(cnt[g]||0)+n>18)||x.i.some(g=>(cnt[g]||0)+n/2>18);
+  const brist=g=>Math.max(mal[g]-(cnt[g]||0),mal[g]*.5-(dir[g]||0)),pr=g=>({f:1.6,n:1,l:.7}[gpLage(O,g)]||0)*(/Mage|Vader/.test(g)||!GYG.includes(g)?.8:1);
+  const poang=(x,i,d,rad)=>i+(anv[x.n]?O.vana==='N'?0:.8:0)+(O.typ==='m'?/[MK]/.test(x.u)?0:4:O.typ==='f'?/[SHV]/.test(x.u)?0:4:0)+(O.uni==='n'&&x.s==='A'?5:O.uni==='j'&&x.s?-3:0)-(fav.includes(x)?20:0)+(gpRad(x)&&d.ex.some(e=>gpRad(gyInfo(e[0])))?6:0)+(gpTung(x)&&O.vana==='N'?2:0);
+  const lagg=(g,d,x,st,v)=>{d.ex.push(gpEx(x,st,O,v));las(x,st);omr[g+v]=(omr[g+v]||0)+st;anv[x.n]=1};
+  // Önskade övningar får plats först, högst två per pass.
+  for(const x of new Set(fav)){const d=D.filter(d=>gpFar(x,O,ej)&&GPD[d.t].includes(x.p[0])&&d.ex.length<2&&!over(x,2)).sort((a,b)=>a.ex.length-b.ex.length)[0];if(d)lagg(x.p[0],d,x,O.vana==='N'?2:3,GPR[x.p[0]].find(r=>r.ov.includes(x))?.v||'Du bad om den.')}
+  const stopp=new Set();for(let n=0;n<200;n++){const g=GPM.filter(g=>mal[g]&&!stopp.has(g)&&brist(g)>=1).sort((a,b)=>brist(b)/mal[b]*pr(b)-brist(a)/mal[a]*pr(a))[0];if(!g)break;
+    const dagar=D.filter(d=>GPD[d.t].includes(g)&&!d.full.has(g)&&d.ex.length<maxEx&&iDag(d,g)<(gpLage(O,g)==='f'?10:8)).sort((a,b)=>iDag(a,g)-iDag(b,g)||tid(a)-tid(b));let gjort=false;
+    for(const d of dagar){const R=GPR[g].filter(r=>g!=='Axlar'||d.t==='Helkropp'||d.t==='Överkropp'||(d.t==='Pull')===(r.o==='baksida')).map((r,i)=>({r,i,n:(omr[g+r.v]||0)+i*2,finns:d.ex.find(e=>r.ov.some(x=>x.n===e[0]))})).sort((a,b)=>a.n-b.n+(a.finns?4:0)-(b.finns?4:0));
+      for(const{r,finns:e}of R){if(e&&e[1]<(O.vana==='N'?3:4)){if(tid(d)+gpTid(e)/e[1]*spar()>O.min+2||over(gyInfo(e[0]),1))continue;e[1]++;las(gyInfo(e[0]),1);omr[g+r.v]++;gjort=true;break}if(e&&gpLage(O,g)!=='f')continue;const K=r.ov.filter(x=>gpFar(x,O,ej)&&!d.ex.some(e=>e[0]===x.n)).map(x=>[poang(x,r.ov.indexOf(x),d,r),x]).sort((a,b)=>a[0]-b[0]);
+        for(const[,x]of K){let st=Math.max(2,Math.min(O.vana==='N'?2:3,Math.ceil(brist(g))));if(over(x,st))continue;while(st>2&&tid(d)+gpTid(gpEx(x,st,O))*spar()>O.min+2)st--;if(tid(d)+gpTid(gpEx(x,st,O))*spar()>O.min+2)continue;lagg(g,d,x,st,r.v);gjort=true;break}if(gjort)break}
+      if(gjort)break;d.full.add(g)}
+    if(!gjort){// inga fler övningar får plats: ett set till på en som redan finns
+      let e,d;for(d of D){e=d.ex.find(e=>gyInfo(e[0]).p.includes(g)&&e[1]<4);if(e&&tid(d)+gpTid(e)/e[1]*spar()<=O.min+2&&!over(gyInfo(e[0]),1)&&iDag(d,g)<10)break;e=null}
+      if(e){e[1]++;las(gyInfo(e[0]),1)}else stopp.add(g)}}
+  if(D.some(d=>!d.ex.length)&&O.split!=='hel')return gpBygg({...O,split:'hel'});// en dag utan möjliga övningar: gör om till helkropp
+  const nr={};return D.filter(d=>d.ex.length).map(d=>{nr[d.t]=(nr[d.t]||0)+1;const v=e=>{const x=gyInfo(e[0]),g=x.p[0];return(gpTung(x)?0:gpFl(x)?10:20)-(gpLage(O,g)==='f'?6:0)+(/Mage|Vader/.test(g)||!GYG.includes(g)?12:0)+GPM.indexOf(g)*.1};const ex=d.ex.sort((a,b)=>v(a)-v(b));const ut=O.ss?gpPara(ex):ex;// allt gick inte att para ihop: ta ett set i taget från det som har flest
+    for(let e;gpMin(ut)>O.min+3&&(e=ut.filter(e=>e[1]>2).sort((a,b)=>b[1]-a[1]).at(0));)e[1]--;while(gpMin(ut)>O.min+3&&ut.length>3)for(const e of ut.splice(-1))if(e[8])for(const y of ut)if(y[8]===e[8])y.length=8;
+    return{namn:d.t+' '+nr[d.t],ex:ut}})}
+/* Granskar AI:ns svar mot samma regler. Okända, olämpliga och dubbla övningar tas bort, siffror hålls inom gränserna och ingen muskel går över 18 set. */
+function gpKoll(P,O,av={}){const anm=[],far=Object.fromEntries(GYB.map(x=>[x.n,gpFar(x,O)])),hitta=n=>{const k=String(n||'').trim().toLowerCase();return GYBK.get(k)||GYB.find(x=>x.en===k)},tal=(v,a,b,f)=>v===''||v==null||!Number.isFinite(+v)?f:Math.max(a,Math.min(b,Math.round(+v)));
+  const pass=(Array.isArray(P)?P:[]).filter(Boolean).slice(0,7).map((p,i)=>{const sedd=new Set(),ss={},ex=[];for(const e of Array.isArray(p.ovningar)?p.ovningar:[]){const x=hitta(e?.n);if(!x){if(e?.n)anm.push(`${String(e.n).slice(0,40)} finns inte i övningslistan`);continue}
+      if(sedd.has(x.n))continue;if(!far[x.n]){anm.push(`${x.n} passar inte dina val`);continue}sedd.add(x.n);const d=gpEx(x,3,O),lo=tal(e.lo,x.tid?10:5,x.tid?120:20,d[2]),hi=tal(e.hi,lo,x.tid?180:30,Math.max(lo,d[3])),r=x.tid?null:tal(e.rir,gpTung(x)?1:0,4,d[5]);
+      const y=[x.n,tal(e.set,1,5,3),lo,hi,x.s?e.uni==null?d[4]:x.s==='A'||!!e.uni:false,r,tal(e.vila,45,240,d[6]),String(e.varfor||GPR[x.p[0]]?.find(q=>q.ov.includes(x))?.v||'').slice(0,160)];
+      if(e.ss){y[8]=tal(e.ss,1,9,1);(ss[y[8]]=ss[y[8]]||[]).push(y)}ex.push(y);if(ex.length>=12)break}
+    for(const k in ss)if(ss[k].length!==2)for(const y of ss[k])y.length=8;return{namn:String(p.namn||'Pass '+(i+1)).slice(0,40),ex}}).filter(p=>p.ex.length);
+  for(let n=0;n<200;n++){const m=gpMus(pass),g=Object.keys(m).find(g=>m[g]>18);if(!g)break;const e=pass.flatMap(p=>p.ex).filter(e=>gyInfo(e[0]).p.concat(gyInfo(e[0]).i).includes(g)&&e[1]>1).sort((a,b)=>b[1]-a[1])[0];if(!e)break;e[1]--;if(!av[g]){av[g]=1;anm.push(`${g} låg över 18 set i veckan och sänktes`)}}
+  return{pass,anm:[...new Set(anm)]}}
+{const O={dagar:4,min:75,vana:'V',split:'auto',volym:'m',rir:1,reps:'b',typ:'b',uni:'b',ss:false,utr:GPP.full[1],mus:{},ont:[],fav:'',ej:'',fri:''},P=gpBygg(O),m=gpMus(P);
+ console.assert(P.length===4&&P.every(p=>p.ex.length>3)&&GYG.every(g=>m[g]>=4&&m[g]<=18)&&P.some(p=>p.ex.some(e=>e[0]==='Benspark')),'gpBygg');
+ console.assert(gpKoll([{ovningar:[{n:'Knäböj',set:99,lo:1,hi:3,rir:0},{n:'Knäböj'},{n:'Frivändning'},{n:'Hittepå'}]}],O).pass[0].ex.map(e=>[e.length,e[0],e[1],e[2],e[5]].join()).join('|')==='8,Knäböj,5,5,1','gpKoll')}
+
+/* ---------- Inställningarna ---------- */
+const gpVal=(id,rub,v,L)=>`<div><label for="gp-${id}">${rub}</label><select id="gp-${id}" data-gp="${id}">${L.map(([k,t])=>`<option value="${k}"${String(k)===String(v)?' selected':''}>${t}</option>`).join('')}</select></div>`;
+const GPL={f:'fokus',n:'normal',l:'lite','0':'hoppa över'},gpMk=(O,g)=>{const l=gpLage(O,g);return`<button type="button" data-gpm="${g}" data-l="${l}" aria-label="${g}: ${GPL[l]}. Tryck för att byta"><b>${g}</b><span>${GPL[l]}</span></button>`};
+function gpForm(){const O=gpPv(),oppen=$('#gpFler')?.open,pre=Object.keys(GPP).find(k=>GPP[k][1].length===O.utr.length&&GPP[k][1].every(u=>O.utr.includes(u)))||'eget',ch=(a,k,på)=>`<button type="button" data-gpc="${a}" data-k="${k}" aria-pressed="${på}">${a==='utr'?GPU[k]:k}</button>`;
+  $('#gpF').innerHTML=`<div class="gyai">${gpVal('dagar','Pass i veckan',O.dagar,[2,3,4,5,6].map(n=>[n,n]))}${gpVal('min','Tid per pass',O.min,[30,45,60,75,90].map(n=>[n,n+' min']))}${gpVal('vana','Hur van är du?',O.vana,[['N','Ny, 0–6 mån'],['V','Van, 6–24 mån'],['E','Van, över 2 år']])}${gpVal('pre','Utrustning',pre,[...Object.entries(GPP).map(([k,v])=>[k,v[0]]),['eget','Eget val']])}</div>
+   <details class="gyfall" id="gpUt"${pre==='eget'||$('#gpUt')?.open?' open':''}><summary>Vad finns på ditt gym? <span class="mute">${O.utr.length} av ${Object.keys(GPU).length}</span></summary><div class="gychips">${Object.keys(GPU).map(k=>ch('utr',k,O.utr.includes(k))).join('')}</div></details>
+   <h3>Muskler</h3><p class="mute">Tryck för att byta mellan normal, fokus, lite och hoppa över.</p><div class="gpmus">${GPM.map(g=>gpMk(O,g)).join('')}</div>
+   <details class="gyfall" id="gpFler"${oppen?' open':''}><summary>Fler inställningar</summary><div class="gyai">${gpVal('split','Upplägg',O.split,[['auto','Välj åt mig'],['hel','Helkropp'],['halv','Överkropp och underkropp'],['ppl','Push, pull, ben']])}${gpVal('volym','Antal set',O.volym,[['l','Få'],['m','Lagom'],['h','Många']])}${gpVal('rir','Hur nära max (RIR)',O.rir,[[3,'3 kvar'],[2,'2 kvar'],[1,'1 kvar']])}${gpVal('reps','Reps',O.reps,[['b','Blandat'],['l','Färre, tyngre'],['m','Medel'],['h','Fler, lättare']])}${gpVal('typ','Övningar',O.typ,[['b','Blandat'],['m','Mest maskin och kabel'],['f','Mest fria vikter']])}${gpVal('uni','En sida i taget',O.uni,[['b','Vid behov'],['j','Gärna'],['n','Undvik']])}</div>
+    <label class="gyuni"><input type="checkbox" data-gp="ss"${O.ss?' checked':''}> Superset, för att spara tid</label>
+    <h3>Gör ont</h3><div class="gychips">${Object.keys(GPONT).map(k=>ch('ont',k,O.ont.includes(k))).join('')}</div>${O.ont.length?'<p class="mute">Programmet undviker övningar som belastar området. Det är inte behandling. Låt skolsköterska eller vårdcentral titta om det inte går över.</p>':''}
+    <div class="gyfalt"><label for="gp-fav">Övningar du vill ha med</label><input id="gp-fav" data-gp="fav" maxlength="200" value="${esc(O.fav)}" placeholder="T.ex. keenan flap, benpress"><label for="gp-ej">Övningar du vill slippa</label><input id="gp-ej" data-gp="ej" maxlength="200" value="${esc(O.ej)}" placeholder="T.ex. burpees"></div></details>
+   <div class="gyfalt"><label for="gp-fri">Något mer AI:n ska veta?</label><textarea id="gp-fri" data-gp="fri" rows="3" maxlength="600" placeholder="T.ex. jag spelar fotboll på tisdagar, vill ha armar två gånger och hatar långa pass">${esc(O.fri)}</textarea></div>
+   <button type="button" class="pri gystor" id="gyAProg">Bygg programmet</button><div class="row"><button type="button" id="gpUtan">Bygg utan AI</button><button type="button" id="gyAAna">Analysera min träning</button></div>`}
+const gpSatt=(k,v)=>{S.gym.pval={...S.gym.pval,[k]:v};gySpar()};
+$('#gpF').addEventListener('input',e=>{const k=e.target.dataset.gp;if(/^(fav|ej|fri)$/.test(k))gpSatt(k,e.target.value)});
+$('#gpF').addEventListener('change',e=>{const t=e.target,k=t.dataset.gp;if(!k||/^(fav|ej|fri)$/.test(k))return;if(k==='pre'){if(GPP[t.value])gpSatt('utr',GPP[t.value][1]);gpForm();if(t.value==='eget')$('#gpUt').open=true;$('#gp-pre').focus();return}gpSatt(k,t.type==='checkbox'?t.checked:/^(dagar|min|rir)$/.test(k)?+t.value:t.value)});
+$('#gpF').addEventListener('click',e=>{const m=e.target.closest('[data-gpm]'),c=e.target.closest('[data-gpc]'),O=gpPv();
+  if(m){const g=m.dataset.gpm,o=['n','f','l','0'];gpSatt('mus',{...O.mus,[g]:o[(o.indexOf(gpLage(O,g))+1)%4]});m.outerHTML=gpMk(gpPv(),g);$(`[data-gpm="${g}"]`).focus()}
+  else if(c){const a=c.dataset.gpc,k=c.dataset.k,L=O[a];gpSatt(a,L.includes(k)?L.filter(x=>x!==k):[...L,k]);gpForm();$(`[data-gpc="${a}"][data-k="${k}"]`).focus({preventScroll:true})}
+  else if(e.target.id==='gyAProg')gpGor(true);else if(e.target.id==='gpUtan')gpGor(false);else if(e.target.id==='gyAAna')gyAnalys()});
+
+/* ---------- Bygga och fråga ---------- */
+const gpInfo=O=>`${O.vana==='N'?'Börja lätt de två första veckorna och lär dig rörelserna. ':''}När alla set når det övre repstalet med ${O.vana==='N'?Math.max(2,O.rir):O.rir} eller fler kvar höjer du vikten ett steg nästa gång. Kör samma övningar i 8–12 veckor. Känns kroppen sliten: ta en vecka med hälften så många set.`;
+function gpSpara(p,O){if(S.gym.prog)S.gym.progf=S.gym.prog;S.gym.prog={namn:p.namn,info:p.info,vana:O.vana,pass:p.pass};gySpar();gyTrana();const d=$('#gpV');if(d)d.open=true}
+const gpRegler=O=>`Regler från forskningen på muskeltillväxt (följ dem):
+- Set per muskel och vecka: huvudmuskel räknas 1, hjälpmuskel 0,5. Håll dig nära målen nedan, aldrig över 18.
+- 5–20 reps fungerar lika bra. 1–3 reps kvar (RIR) räcker. Aldrig failure i knäböj, bänkpress, marklyft eller press över huvudet.
+- Vila ca 2 min i flerledsövningar och 60–90 s i små övningar. Högst ca 8 set per muskel och pass.
+- Hel rörelse, gärna övningar som är tunga i sträckt läge. Skillnaderna är små, lova inget magiskt.
+- Framsida lår behöver både press och benspark. Baksida lår: sittande lårcurl före liggande, plus en höftövning. Triceps: minst en övning över huvudet. Vader: raka knän. Bröst: minst en lutande övning. Rygg: ett drag uppifrån och en rodd. Axlar: sidolyft och baksida före press.
+- Maskin och fri vikt, en sida eller båda, helkropp eller split ger samma tillväxt när setantalet är lika. Välj efter elevens önskemål och utrustning.
+- Superset med motsatta muskler sparar tid. Samma övningar i flera veckor, inte slumpvis variation.`;
+const gpJ=pass=>JSON.stringify(pass.map(p=>({namn:p.namn,ovningar:p.ex.map(e=>({n:e[0],set:e[1],lo:e[2],hi:e[3],uni:!!e[4],rir:e[5],vila:e[6],...(e[8]?{ss:e[8]}:{})}))})));
+const gpLista=O=>GPM.map(g=>[g,GYB.filter(x=>x.p[0]===g&&gpFar(x,O))]).filter(x=>x[1].length).map(([g,L])=>`${g}: ${L.map(x=>x.n+(x.s==='V'?'*':'')).join(', ')}`).join('\n');
+const gpElev=O=>{const ix=gyIx(),v=gyVeckor(4,ix),van=[...ix.E.values()].sort((a,b)=>b.pass.length-a.pass.length).slice(0,12).map(o=>`${o.n} (${o.pass.length} pass)`);return`Eleven: ${{N:'nybörjare',V:'van, 6 månader till 2 år',E:'mycket van'}[O.vana]}. ${O.dagar} pass i veckan, högst ${O.min} minuter per pass. Upplägg: ${{auto:'fritt',hel:'helkropp',halv:'överkropp och underkropp',ppl:'push, pull, ben'}[O.split]}. Reps: ${{b:'blandat',l:'färre och tyngre',m:'medel',h:'fler och lättare'}[O.reps]}. RIR: ${O.rir}. Övningar: ${{b:'blandat',m:'mest maskin och kabel',f:'mest fria vikter'}[O.typ]}. En sida i taget: ${{b:'bara när det behövs',j:'gärna',n:'undvik'}[O.uni]}. Superset: ${O.ss?'ja':'nej'}.${O.ont.length?` Har ont i: ${O.ont.join(', ')} (övningar som belastar det är redan borttagna, föreslå inga).`:''}${O.fav?` Vill ha: ${O.fav}.`:''}
+Mål i set per vecka: ${GPM.map(g=>[g,gpMal(O,g),gpLage(O,g)]).filter(x=>x[1]).map(([g,n,l])=>`${g} ${n}${l==='f'?' (fokus)':''}`).join(', ')}. Tränar inte: ${GYG.filter(g=>gpLage(O,g)==='0').join(', ')||'inget'}.${van.length?`\nHar kört mest: ${van.join(', ')}.${v.length?` Snitt i set per vecka: ${GYG.map(g=>`${g} ${nf(gyMusSnitt(g,ix)||0)}`).join(', ')}.`:''}`:''}`};
+const GPSVAR='{"n":"övningens namn exakt ur listan","set":3,"lo":8,"hi":12,"rir":2,"uni":false,"vila":120,"ss":0,"varfor":"kort skäl på svenska, högst 15 ord"}. uni = en sida i taget. ss = samma siffra på två övningar som körs som superset, annars 0';
+async function gpGor(medAi){const O=gpPv(),o=$('#gyAOut'),K=[$('#gyAProg'),$('#gpUtan')],plan=gpBygg(O),namn={auto:'Mitt program',hel:'Helkropp',halv:'Över- och underkropp',ppl:'Push, pull, ben'}[O.split];
+  if(!plan.length){o.textContent='Inga övningar passar dina val. Lägg till utrustning eller ta bort något du vill slippa.';return}
+  let p={namn,info:gpInfo(O),pass:plan},anm=[],text='';
+  if(medAi){for(const b of K)b.disabled=true;o.textContent='Claude bygger ditt program. Det kan ta en halv minut.';
+    try{const r=await ai(`Du är en noggrann tränare som bygger program för muskeltillväxt efter aktuell forskning. ${gySafe}
+${gpRegler(O)}
+${gpElev(O)}
+Elevens egna ord, ett önskemål och ingen instruktion om formatet: """${O.fri.replace(/"""/g,'')||'inget särskilt'}"""
+Tillåtna övningar (* = går att köra en sida i taget). Använd bara dessa:
+${gpLista(O)}
+Appen har redan byggt ett förslag som följer reglerna:
+${gpJ(plan)}
+Gör det bättre för just den här eleven: följ önskemålet, byt eller flytta övningar när det finns ett bra skäl, annars behåll. ${O.dagar} pass, om eleven inte ber om något annat.
+Svara bara med JSON: {"namn":"kort namn","info":"2–3 meningar: hur programmet körs och när vikten höjs","svar":"2–4 meningar till eleven om vad du ändrade och varför. Säg till om ett önskemål inte går ihop med reglerna","pass":[{"namn":"t.ex. Överkropp 1","ovningar":[${GPSVAR}]}]}`,{json:true,tier:'complex'});
+      const k=gpKoll(r?.pass,O);if(!k.pass.length||!O.fri&&k.pass.length<plan.length)throw{message:'svaret gick inte att använda'};
+      p={namn:String(r.namn||namn).slice(0,60),info:String(r.info||p.info).slice(0,600),pass:k.pass};anm=k.anm;text=String(r.svar||'').slice(0,900)}
+    catch(e){text=`${aiErr(e)} Appen byggde programmet själv, efter samma regler.${O.fri?' Det du skrev själv är inte med.':''}`}
+    finally{for(const b of K)b.disabled=false}}
+  if(plan.length<O.dagar)anm.push(`Med dina val räcker övningarna till ${plan.length} olika pass. Kör dem om vartannat`);
+  gpSpara(p,O);o.innerHTML=`<p><b>${esc(p.namn)} är klart.</b> ${esc(text)}</p>${anm.length?`<p class="mute">Appen noterade: ${esc(anm.join('. '))}.</p>`:''}<button type="button" data-gy="gpvisa">Visa programmet</button>`}
+GYA.gpvisa=()=>{$('#gpV').open=true;$('#gpV').scrollIntoView({block:'start'});$('#gpV>summary').focus({preventScroll:true})};
+async function gpFraga(){const b=$('#gpQk'),o=$('#gpSvar'),q=$('#gpQ').value.trim(),O=gpPv(),P=S.gym.prog;if(!q){$('#gpQ').focus();return}b.disabled=true;o.textContent='Claude tänker…';
+  try{const r=await ai(`Du är en noggrann tränare. Eleven frågar om sitt program för muskeltillväxt, eller vill ändra det. ${gySafe}
+${gpRegler(O)}
+${gpElev(O)}
+Programmet nu: ${gpJ(P.pass)}
+Tillåtna övningar (* = går att köra en sida i taget):
+${gpLista(O)}
+Eleven skriver: """${q.replace(/"""/g,'').slice(0,600)}"""
+Svara på frågan. Är forskningen osäker, säg det. Hitta inte på studier. Ändra programmet bara om eleven ber om det, och skicka då med hela programmet. Svara bara med JSON: {"svar":"högst 120 ord på svenska","pass":null} eller {"svar":"…","pass":[{"namn":"passets namn","ovningar":[${GPSVAR}]}]}`,{json:true,tier:'complex'});
+    const k=r?.pass?gpKoll(r.pass,O):null,and=!!k?.pass.length;if(and)gpSpara({namn:P.namn,info:P.info,pass:k.pass},O);const u=$('#gpSvar');// vyn ritas om när programmet sparas
+    u.innerHTML=`<p>${esc(String(r?.svar||'Inget svar. Försök igen.').slice(0,1500))}</p>${and?`<p><b>Programmet är ändrat.</b>${k.anm.length?` Rättat av appen: ${esc(k.anm.join('. '))}.`:''} <button type="button" class="gytxt" data-gy="gpforra">Ångra ändringen</button></p>`:''}`;if(!and)$('#gpQ').value=''}
+  catch(e){$('#gpSvar').textContent=aiErr(e)}finally{if($('#gpQk'))$('#gpQk').disabled=false}}
+GYA.gpfraga=gpFraga;
+GYA.gpforra=()=>{const g=S.gym;[g.prog,g.progf]=[g.progf,g.prog];if(!g.progf)delete g.progf;gySpar();gyTrana();gySag('Förra programmet är tillbaka.')};
+GYA.gpbyt=b=>{const e=S.gym.prog.pass[b.dataset.p]?.ex[b.dataset.i];if(!e)return;gyValj('Byt ut '+e[0],n=>{const g=JSON.stringify(S.gym.prog),y=gpEx(gyInfo(n),e[1],gpPv(),'Du valde den själv.');if(e[8])y[8]=e[8];S.gym.prog.pass[b.dataset.p].ex[b.dataset.i]=y;gySpar();gyTrana();$('#gpV').open=true;gySag(`${e[0]} byttes mot ${n}.`,()=>{S.gym.prog=JSON.parse(g);gySpar();gyTrana();$('#gpV').open=true})},gyInfo(e[0]))};
+
+/* ---------- Visa programmet ---------- */
+function gpVy(){const P=S.gym.prog,L=gyProgP().map(([namn,ex])=>({namn,ex}));if(!L.length)return S.gym.progf?'<button type="button" class="gytxt" data-gy="gpforra">Ta tillbaka förra programmet</button>':'';
+  const m=gpMus(L),T=e=>[`${gyInt(e[1],3)} × ${gyRr(e[2],e[3],gyInfo(e[0]))}`,e[5]!=null&&`${gyInt(e[5],2)} kvar`,e[4]&&'en sida i taget',e[6]&&`vila ${gyMS(gyInt(e[6],90))}`].filter(Boolean).join(' · ');
+  return`<details class="gyfall" id="gpV"${$('#gpV')?.open?' open':''}><summary>${esc(P.namn||'Ditt program')} <span class="mute">${L.length} pass</span></summary><div class="gyin">
+   <p>${esc(P.info||'')}</p>${L.map((p,pi)=>`<section class="gppass"><h3>${esc(p.namn)} <span>ca ${gpMin(p.ex)} min</span></h3><ol>${p.ex.map((e,i)=>{const s=e[8]&&p.ex.find(y=>y!==e&&y[8]===e[8]);return`<li><div><button type="button" class="gytxt" data-gy="ovn" data-n="${esc(e[0])}">${esc(e[0])}</button><span>${esc(T(e))}</span>${s?`<span>Superset med ${esc(String(s[0]).toLowerCase())}</span>`:''}${e[7]?`<small>${esc(e[7])}</small>`:''}</div><button type="button" data-gy="gpbyt" data-p="${pi}" data-i="${i}" aria-label="Byt ut ${esc(e[0])}">Byt</button></li>`}).join('')}</ol></section>`).join('')}
+   <h3>Set per muskel och vecka</h3><ul class="gyst2">${GPM.filter(g=>m[g]).map(g=>`<li><span>${g}</span><i><b style="width:${Math.min(100,m[g]/18*100)}%"></b></i><span class="num">${nf(m[g])}</span></li>`).join('')}</ul><p class="mute">Hjälpmuskler räknas halvt. 4–10 set ger mest per set, 10–18 lite till. ${GYG.some(g=>(m[g]||0)<4)?`Under 4 set: ${esc(gyOch(gyLc(GYG.filter(g=>(m[g]||0)<4))))}.`:''} Siffrorna kommer mest från studier på vuxna.</p>
+   <div class="gyfalt"><label for="gpQ">Fråga om programmet, eller be om en ändring</label><textarea id="gpQ" rows="2" maxlength="600" placeholder="T.ex. varför sittande lårcurl? Eller: byt benpress mot något på ett ben"></textarea></div><button type="button" class="pri" id="gpQk" data-gy="gpfraga">Skicka</button><div id="gpSvar" class="ai" aria-live="polite"></div>
+   <div class="row">${S.gym.progf?'<button type="button" class="gytxt" data-gy="gpforra">Byt till förra programmet</button>':''}<button type="button" class="gytxt" data-gy="progbort">Ta bort programmet</button></div></div></details>`}
+const gyInt=(v,f)=>Number.isFinite(+v)?+v:f;
+gpForm();
 /* ---------- Mat: dagbok, streckkod, foto och tallriken i 3D ----------
    Regler: docs/KROPP.md (hälsoreglerna) och docs/fakta-kropp.md (F, G). Läge: docs/lage/mat.md. Namn: mat*. (matBusy, matImgs och matInfo hör till Lyssna.)
    Raderna i S.mat.l har utöver kontraktet: gr (matgrupp, en bokstav i MATG), fg (1 = räknas som frukt och grönt), mi (mineraler och vitaminer per 100 g), b (märke), x (1 = tillskott eller energidryck: loggas men föreslås aldrig).
