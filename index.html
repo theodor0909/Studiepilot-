@@ -1153,58 +1153,18 @@ main:has(>.view.d-zoom,>.view.d-slide,>.view.d-slide-r){overflow-x:clip}
 .gyhur{margin-top:6px}.gyhur summary{font:600 14px Barlow,sans-serif;text-transform:none;letter-spacing:0;color:var(--mute);padding:11px 0;width:max-content;min-height:44px}
 .gyhur p{font-size:14px;color:var(--mute);padding-bottom:4px}.gyhur a{color:var(--cyan)}
 
-/* lägen */
-.gynav{display:grid;grid-template-columns:repeat(4,1fr);margin:0 0 16px;border-bottom:1px solid var(--line)}
-.gynav button{position:relative;border:0;border-radius:0;background:none;padding:0 2px;min-height:48px;color:var(--mute);font-size:16px;letter-spacing:.03em}
-.gynav button::after{content:"";position:absolute;inset:auto 0 -1px;height:7px;background:var(--skala) bottom/100% 4px no-repeat;opacity:.5}
-.gynav button[aria-selected=true]{color:var(--ink)}
-.gynav button[aria-selected=true]::after{background:linear-gradient(var(--blue),var(--blue)) bottom/100% 3px no-repeat;opacity:1}
-.gynav button:focus-visible{outline-offset:-3px}
 .gypag{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px;padding:8px 8px 8px 14px;border:1px solid var(--blue);border-radius:4px;background:var(--paper)}
 #v-gym .gytoast{margin:0}
 .gytoast:not(:empty){position:fixed;z-index:40;left:calc(50% + var(--app-v)/2);bottom:calc(var(--app-b) + 14px);transform:translateX(-50%);width:max-content;max-width:min(440px,calc(100vw - 24px));display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 14px;border-radius:4px;background:var(--ink);color:var(--bg);font-weight:500;box-shadow:0 12px 30px -12px #000}
 .gytoast button{background:none;border:0;padding:0 6px;color:inherit;text-decoration:underline;text-underline-offset:4px}
 
 /* Träna: dagens pass */
-.gytop,.gytva{display:grid;gap:20px;margin-bottom:28px}
-.gyhero{position:relative;border:1px solid var(--line);border-radius:4px;padding:16px 16px 6px;background:var(--skala) 0 0/100% 5px no-repeat,var(--paper);box-shadow:0 18px 40px -28px #000}
-.gyhero h2{font-size:clamp(30px,9.4vw,60px)!important;line-height:.92!important;margin:4px 0 10px}
-.gyhh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start}
-.gyhh .gykr{width:112px}
-.gyskal{list-style:none;margin:0;padding:0;display:grid;gap:4px;color:var(--ink);font-size:15px;line-height:1.35}
-.gyplan{list-style:none;margin:8px 0 14px;padding:0}
-.gyplan li{display:grid;grid-template-columns:minmax(0,1fr) auto 5.4em;gap:10px;align-items:baseline;padding:6px 0;border-top:1px solid var(--line);font-weight:500}
-.gyplan b{font:600 16px var(--hud);color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
-.gyplan i{font:700 17px var(--hud);color:var(--dat);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.gyalt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
-.gyalt span{color:var(--mute);font-size:15px}
-.gyalt button{padding:0 12px}
-.gyvecka{min-width:0}
-.gyvh{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.gygoal{display:flex;align-items:center;gap:8px;font:500 15px Barlow,sans-serif;text-transform:none;letter-spacing:0;margin:0}
-.gygoal select{min-height:44px;padding:4px 8px;font-weight:600}
-#v-gym .gyvn{font-size:17px;margin:2px 0 8px}
-.gyvn b{font:800 44px/1 var(--hud);font-variant-numeric:tabular-nums;color:var(--dat)}
-.gydag{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-.gydag li{display:grid;place-items:center;align-content:center;gap:1px;height:50px;border:1px solid var(--line);border-radius:3px;font:700 15px var(--hud);color:var(--mute)}
-.gydag li.k{background:var(--dat);border-color:var(--dat);color:var(--pa)}
-.gydag li.nu{outline:2px solid var(--ink);outline-offset:1px}
-#v-gym .gyheat{margin:0 0 10px;gap:3px;grid-template-rows:repeat(7,9px)}
-#v-gym .gyheat i{aspect-ratio:auto;height:9px;border-radius:1px;background:var(--soft)}
-#v-gym .gyheat i.l3{background:var(--dat)}#v-gym .gyheat i.t{outline:1px solid var(--ink);outline-offset:1px}
-#v-gym .gyjamn{color:var(--mute);margin:0}
-.gyrub{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin-bottom:8px}
-.gytpl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
-#v-gym .gytpl button{border-radius:4px;display:grid;gap:3px;align-content:center;text-align:left;min-height:64px;padding:8px 12px;background:var(--paper);text-transform:none}
-.gytpl b{font:700 17px var(--hud);text-transform:uppercase;letter-spacing:.03em}
-.gytpl span{font:400 13.5px/1.25 Barlow,sans-serif;letter-spacing:0;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .gyfall{border-top:1px solid var(--line)}
 .gyfall>summary{min-height:52px;display:flex;align-items:center;gap:10px;padding:0;font-size:16px;list-style:none}
 .gyfall>summary::-webkit-details-marker{display:none}
 .gyfall>summary::after{content:"";margin-left:auto;margin-right:8px;width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-3px,-3px);transition:transform .2s var(--ease)}
 .gyfall[open]>summary::after{transform:rotate(225deg) translate(-2px,-2px)}
 .gyin{padding:0 0 18px}
-.gyhemma{border-top:1px solid var(--line);padding-top:4px}
 .gyai{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gyai select{width:100%}
 #gyAOut{margin-top:12px;white-space:pre-wrap;border:1px solid color-mix(in srgb,var(--cyan) 35%,var(--line));border-radius:3px;background:color-mix(in srgb,var(--cyan) 5%,var(--paper));padding:12px}
 #gyAOut:empty{display:none}
@@ -1285,9 +1245,9 @@ main:has(>.view.d-zoom,>.view.d-slide,>.view.d-slide-r){overflow-x:clip}
 .gyvl .v{grid-column:2;grid-row:1/3;align-self:center;font:800 21px var(--hud);color:var(--ink);font-variant-numeric:tabular-nums}
 .gyvl .s.upp{color:var(--dat)}
 .gytid,.gyrek{list-style:none;margin:0 0 12px;padding:0}
-.gytid li{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:0 12px;padding:9px 0;border-bottom:1px solid var(--line)}
-.gytid time{grid-row:1/3;font:600 15px var(--hud);color:var(--mute);padding-top:2px}.gytid b,.gyrek b{font-weight:600}.gytid span,.gyrek span{color:var(--mute);font-size:15px}
-.gyrek li{padding:7px 0;display:grid}
+.gytid li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:0 12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.gytid .gyb{grid-row:1/3;width:52px}.gytid span{grid-column:2/-1}
+.gytid time{grid-area:1/3;font:600 15px var(--hud);color:var(--mute)}.gytid b,.gyrek b{font-weight:600}.gytid span,.gyrek span{color:var(--mute);font-size:15px}
+.gyrek li{padding:7px 0;display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 12px;align-items:center}.gyrek .gyb{grid-row:1/3}.gyrek b{align-self:end}.gyrek span{align-self:start}
 .gyplat ol{margin:0 0 12px;padding-left:1.3em}.gyplat li{padding:3px 0}
 #gyPickS{width:100%;font:700 20px var(--hud);min-height:52px;margin-bottom:14px}
 #v-gym .gystort{display:flex;align-items:baseline;gap:10px;margin:0 0 6px}.gystort b{flex:none;font:800 64px/.9 var(--hud);font-variant-numeric:tabular-nums}.gystort span{color:var(--mute);font-size:15px}
@@ -1320,10 +1280,6 @@ main:has(>.view.d-zoom,>.view.d-slide,>.view.d-slide-r){overflow-x:clip}
 .gybal div{display:flex;gap:2px;height:14px}.gybal i{background:var(--dat);border-radius:1px}.gybal i.b{background:light-dark(#8f897a,#66738d)}
 .gyst2{list-style:none;margin:0;padding:0}.gyst2 li{display:grid;grid-template-columns:7em 1fr 4.4em;gap:10px;align-items:center;min-height:36px}.gyst2 i{height:14px;background:var(--soft);border-radius:1px}.gyst2 b{display:block;height:100%;background:var(--dat);border-radius:0 3px 3px 0}.gyst2 .num{text-align:right;font:700 16px var(--hud)}
 
-/* Övningar */
-.gyfilt{display:grid;grid-template-columns:1fr 1fr;gap:8px}.gyfilt input{grid-column:1/-1}.gyfilt>*{width:100%;min-width:0}.gyfilt #gyFn{grid-column:1/-1}
-#v-gym .gyant{margin:10px 0 0}
-.gygrp{margin-top:18px}.gygrp h2{display:flex;align-items:center;gap:12px;font-size:24px!important;border-bottom:1px solid var(--line);padding-bottom:4px}.gygrp .gykr{width:52px;height:60px;flex:none;overflow:hidden;align-items:flex-start}.gygrp .gykr svg{flex:none;width:52px}.gygrp .gykr svg{margin-top:-6px}.gygrp.ner .gykr svg{margin-top:-68px}
 .gyadd{width:100%;min-height:48px;border-style:dashed;background:none;margin:12px 0}
 .gyo3{height:min(46vh,360px);border-radius:3px;background:radial-gradient(70% 60% at 50% 50%,color-mix(in srgb,var(--cyan) 9%,transparent),transparent),var(--paper);margin-bottom:8px;touch-action:pan-y}
 .gyos{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;margin-bottom:6px}
@@ -1365,38 +1321,8 @@ main:has(>.view.d-zoom,>.view.d-slide,>.view.d-slide-r){overflow-x:clip}
 .gylive{position:fixed;inset:var(--gyt,0px) 0 auto;width:100%;height:var(--gyh,100dvh);overflow:hidden}
 .gylive[open]{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr)}
 .gyl1{display:flex;flex-direction:column;min-height:0;min-width:0;height:100%}
-.gylt{flex:none;display:flex;align-items:center;gap:4px;padding:calc(env(safe-area-inset-top) + 4px) 8px 4px;border-bottom:1px solid var(--line);background:var(--paper)}
-#v-gym .gylt p{flex:1;margin:0;display:flex;gap:10px;align-items:baseline;min-width:0;white-space:nowrap;overflow:hidden}.gylt b{font:700 18px var(--hud);text-transform:uppercase;letter-spacing:.03em;overflow:hidden;text-overflow:ellipsis}.gylt p span{color:var(--mute);font-size:15px;font-variant-numeric:tabular-nums}
-.gyovb{display:flex;align-items:center;gap:8px;padding:0 12px;font-size:17px;font-variant-numeric:tabular-nums}
-.gylm{flex:1 1 auto;min-height:0;overflow:auto;padding:12px 16px 12px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
-.gylm>*{flex:none}#v-gym .gylm p{margin:0}
-.gyln{display:contents}.gyln h2{position:sticky;top:-12px;z-index:2;background:var(--bg);padding:6px 0 2px;margin:-6px 0 -8px;font-size:clamp(28px,8.4vw,42px)!important;line-height:.95!important;outline:0}.gyln p{color:var(--mute);margin-top:4px!important;font-size:15px}
-.gylk{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.gylk button{padding:0 4px;background:var(--paper)}
-.gyltip{font-size:16px;font-weight:500;color:var(--cyan)}.gyltip.hoj{color:var(--blue)}
-.gyrad{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.gyrad li>*{display:grid;grid-template-columns:34px minmax(0,1fr) minmax(0,1.25fr);gap:8px;align-items:center;width:100%;min-height:44px;padding:0 6px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;text-align:left;font:600 17px var(--hud);letter-spacing:0;text-transform:none;font-variant-numeric:tabular-nums;color:var(--mute)}
-.gyrad .h>*{min-height:26px;font:500 14px Barlow,sans-serif}
-.gyrad .n{display:grid;place-items:center;width:26px;height:26px}.gyrad .k .n{color:var(--dat)}
-.gyrad .d{color:var(--ink);font-weight:700;font-size:18px}.gyrad .d small{margin-left:8px;color:var(--mute);font:500 14px Barlow,sans-serif}
-.gyrad .akt>*{background:color-mix(in srgb,var(--blue) 12%,var(--paper));color:var(--ink)}.gyrad .akt .n{background:var(--blue);color:light-dark(#fff,#0b0d12);border-radius:2px}
-.gyvarm{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;color:var(--mute)}.gyvarm span{flex:none;font-size:15px;margin-right:4px}.gyvarm button{flex:none;display:flex;align-items:center;gap:4px;padding:0 11px;text-transform:none;font-variant-numeric:tabular-nums;font-size:16px;background:var(--paper)}.gyvarm .k{color:var(--dat);opacity:1}
-.gysteg{margin-top:auto;display:grid;gap:8px;padding-top:4px}
-.gyst1{display:grid;grid-template-columns:76px minmax(0,1fr) 76px;border:1px solid var(--line);border-radius:4px;background:var(--skala) 50% 100%/100% 5px no-repeat,var(--paper)}
-.gyst1>button{height:76px;border:0;background:none;display:grid;place-items:center;padding:0;color:var(--ink);touch-action:manipulation;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
-.gyst1>button:active{background:color-mix(in srgb,var(--blue) 25%,transparent)}
-.gyst1 label{display:grid;align-content:center;justify-items:center;margin:0;text-transform:none;letter-spacing:0;min-width:0}
-.gyst1 input{width:100%;height:50px;min-height:0;border:0;background:none;text-align:center;padding:0;font:800 50px/1 var(--hud);font-variant-numeric:tabular-nums;color:var(--ink)}
-.gyst1 label span{font:500 14px Barlow,sans-serif;color:var(--mute);padding-bottom:4px}
-#gyPl:empty{display:none}
-.gypl{display:flex;align-items:center;gap:10px;min-height:34px;font-size:15px;color:var(--mute)}.gypl b{font:700 17px var(--hud);color:var(--ink)}
-.gysk{display:flex;align-items:center;gap:2px;padding-left:12px;background:linear-gradient(var(--mute),var(--mute)) 0 50%/100% 4px no-repeat}.gysk:empty{width:34px}
-.gysk i{display:grid;place-items:center;width:20px;height:34px;border-radius:2px;background:light-dark(#3a4256,#c9d2e3);color:light-dark(#fff,#0b0d12);font:700 13px var(--hud);font-style:normal;letter-spacing:-.02em}
-.gysk [data-p="15"],.gysk [data-p="10"]{height:29px}.gysk [data-p="5"]{height:24px}.gysk [data-p="2.5"],.gysk [data-p="1.25"]{height:20px}.gysk [data-p="1.25"]{width:26px}
-.gylf{flex:none;padding:8px 16px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--paper);display:grid;gap:8px}
 #v-gym .gylf .gystor{min-height:66px;font-size:23px}#v-gym .gylf .gystor span{opacity:.75;font-size:17px;margin-right:4px}
 .gydub{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px}
-.gyv{position:relative;display:flex;align-items:center;gap:8px;padding-bottom:6px}.gyvt{flex:1;display:flex;align-items:baseline;gap:10px}.gyvt span{color:var(--mute);font-size:15px}.gyvt b{font:800 44px/1 var(--hud);font-variant-numeric:tabular-nums}
-.gyv i{position:absolute;inset:auto 0 0;height:4px;background:var(--dat);transform-origin:0 50%;transition:transform .25s linear}
 .gyfr{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}#v-gym .gyfr p{grid-column:1/-1;margin:0;font-size:15px;line-height:1.3}
 #v-gym .gyfr button{display:grid;align-content:center;justify-items:center;gap:1px;padding:4px 0;min-height:64px;text-transform:none;letter-spacing:0;background:var(--bg)}#v-gym .gyfr button b{font:800 26px/1 var(--hud)}#v-gym .gyfr p b{font-weight:700}#v-gym .gyfr button span{font:500 13.5px/1.1 Barlow,sans-serif;min-height:15px}
 #v-gym .gyfr .m{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 16%,var(--paper))}
@@ -1404,14 +1330,11 @@ main:has(>.view.d-zoom,>.view.d-slide,>.view.d-slide-r){overflow-x:clip}
 #v-gym .gylf .gyutan{min-height:44px;border:0;background:none;color:var(--mute);font-size:16px;text-transform:none;letter-spacing:0}
 .gylm .gyseg button{min-height:44px}
 .gyrask{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;margin:0 0 10px}#v-gym .gyrask input{min-height:46px;font-size:17px}
-#gyFs1{grid-column:1/-1}#gyFs1[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+#gyFs1[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .gpmus{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:6px;margin-bottom:12px}
 #v-gym .gpmus button{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:0 10px;min-height:46px;text-transform:none;letter-spacing:0;text-align:left}#v-gym .gpmus b{font:600 15px Barlow,sans-serif}#v-gym .gpmus span{font:500 13.5px Barlow,sans-serif;color:var(--mute);white-space:nowrap}
 #v-gym .gpmus [data-l=f]{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 16%,var(--paper))}#v-gym .gpmus [data-l=f] span{color:var(--ink)}#v-gym .gpmus [data-l="0"] b{color:var(--mute);text-decoration:line-through}
 #gpF h3{margin-top:16px}#gpF .gystor{width:100%;margin:4px 0 8px}#gpF textarea,#gpV textarea{width:100%;font-size:17px;padding:10px}#gyAOut:not(:empty){margin-top:14px}
-.gppass h3{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:18px 0 2px}#v-gym .gppass h3 span{font:500 15px Barlow,sans-serif;color:var(--mute);text-transform:none;letter-spacing:0}
-.gppass ol{list-style:none;margin:0;padding:0}.gppass li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.gppass li>div{display:grid;justify-items:start}
-#v-gym .gppass .gytxt{min-height:44px;padding:0;font:600 18px/1.2 Barlow,sans-serif;text-transform:none;letter-spacing:0;text-align:left;white-space:normal}.gppass span{font-size:15px;font-variant-numeric:tabular-nums}.gppass small{color:var(--mute);font-size:14.5px;line-height:1.35}
 .gylt0{justify-content:center;text-align:center;align-items:center}
 .gylive .gytoast{position:absolute}
 .gylive .gytoast:not(:empty){left:50%;bottom:auto;top:calc(env(safe-area-inset-top) + 60px)}
@@ -1419,34 +1342,164 @@ main:has(>.view.d-zoom,>.view.d-slide,>.view.d-slide-r){overflow-x:clip}
 .gylo{display:none;padding:0 12px calc(16px + env(safe-area-inset-bottom)) 16px;overflow:auto;background:var(--bg)}
 .gylo .gybh{margin:0 -12px 6px -16px}
 .gylo ol{list-style:none;margin:0;padding:0}.gylo li{display:flex;align-items:center;border-bottom:1px solid var(--line)}.gylo .gyik{width:40px}
-.gylog{flex:1;min-width:0;display:grid;gap:1px;text-align:left;min-height:58px;padding:6px 0;border:0;background:none;text-transform:none;letter-spacing:0}.gylog b{font:600 17px/1.2 Barlow,sans-serif}.gylog span{font:400 14px Barlow,sans-serif;color:var(--mute)}
 .gylo .akt b{color:var(--blue)}.gylo .k .gylog span{color:var(--dat)}
 .gylive.ov .gyl1{display:none}.gylive.ov .gylo{display:block}
-.gylive.kb :is(.gyln p,.gylk,.gyrad,.gyvarm,.gyfr p,.gylm .gyseg,.gyv,.gyltip){display:none!important}.gylive.kb .gylf{padding:6px 16px}#v-gym .gylive.kb .gystor{min-height:52px}
-@media(max-height:620px){.gyst1>button{height:60px}.gyst1 input{height:38px;font-size:40px}#v-gym .gylf .gystor{min-height:54px}.gyvt b{font-size:32px}#v-gym .gyfr button{min-height:46px}#v-gym .gyfr button span{display:none}}
-@media(max-width:345px){.gyplan li{grid-template-columns:minmax(0,1fr) auto 4.6em;gap:6px}.gyhh .gykr{width:84px}.gyst1{grid-template-columns:64px minmax(0,1fr) 64px}}
-@media(max-height:480px) and (min-width:600px){.gylive:not(.slut) .gyl1{display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) 300px}.gylt{grid-column:1/-1}.gylive:not(.slut) .gylf{border-top:0;border-left:1px solid var(--line);align-content:end;overflow:auto}.gyv{flex-wrap:wrap}.gyv .gyvt{flex-basis:100%}.gysteg{grid-template-columns:1fr 1fr}.gyst1{grid-template-columns:46px minmax(0,1fr) 46px}#gyPl{grid-row:2;grid-column:1/-1}}
 /* sammanfattning */
 .gysumma{max-width:860px;width:100%;margin:0 auto;box-sizing:border-box}
 .gysumma h2{font-size:clamp(36px,10vw,56px)!important;line-height:.95!important;outline:0;margin-top:8px}
-.gysumma .gytal{margin:0}.gysd{display:grid;gap:12px}.gysd .gykr{width:200px;margin:0 auto}
+.gysumma .gytal{margin:0}.gysd{display:grid;gap:12px}.gysd .gykr{width:168px;margin:0 auto}
 .gyrpe{border:0;padding:0;margin:0}.gyrpe legend{font:700 18px var(--hud);text-transform:uppercase;padding:0;margin-bottom:8px}.gyrpe div{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.gyrpe button{padding:0;font-size:18px}.gyrpe [aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}#v-gym .gyrpe p{max-width:none;display:flex;justify-content:space-between;color:var(--mute);font-size:14px;margin-top:6px}
 
-@media(min-width:600px){.gytal{grid-template-columns:repeat(4,1fr)}.gytal:not(.tre)>div{border-width:0 1px 0 0}.gytal:not(.tre)>div:last-child{border:0}.gyfilt{grid-template-columns:2fr 1fr 1fr 1fr}.gyfilt input,.gyfilt #gyFn{grid-column:auto}.gytal dd{font-size:46px}
+@media(min-width:600px){.gytal{grid-template-columns:repeat(4,1fr)}.gytal:not(.tre)>div{border-width:0 1px 0 0}.gytal:not(.tre)>div:last-child{border:0}.gytal dd{font-size:46px}
  .gysd{grid-template-columns:220px minmax(0,1fr);gap:28px}.gyrpe div{grid-template-columns:repeat(10,1fr)}}
+/* ===== Nya gymmet: bild på varje övning, en sak i taget. ===== */
+/* bilden av övningen står alltid på samma mörka scen, som 3D-vyn */
+.gyb{display:block;width:56px;aspect-ratio:1;flex:none;border-radius:4px;background:var(--u,none) var(--p,0 0)/700% 700% no-repeat,radial-gradient(85% 75% at 50% 38%,#2a3d5e,#111b2e)}
+#v-gym .gyb.sil{display:grid;place-items:center;padding:6px;box-sizing:border-box;--dat:#ffc233;overflow:hidden;background:radial-gradient(85% 75% at 50% 38%,#2a3d5e,#111b2e)}.gyb.sil .gykr{height:100%;width:100%;justify-content:center}.gyb.sil .gykr svg{height:100%;width:auto;flex:none}
+.gyb.sil .ks{fill:#232b3a}.gyb.sil .kn{fill:#2d3748}.gyb.sil .km{fill:color-mix(in oklab,var(--dat) var(--v),#36425a)}
+#v-gym .bi{grid-template-columns:60px minmax(0,1fr) auto;gap:1px 14px;min-height:76px}
+.bi>.gyb{grid-area:1/1/4/2;width:60px;align-self:center}#v-gym .bi>:is(b,span){grid-column:2}#v-gym .bi>b{align-self:end}#v-gym .bi>span{align-self:start}
+#v-gym .bi>.v{grid-column:3;grid-row:2;justify-self:end;align-self:start}.bi .v small{font:600 14px var(--hud);color:var(--mute);margin-left:3px}.bi>.gygn{grid-area:1/3;align-self:end;justify-self:end}
+.gygn{width:74px;height:28px;display:block}.gygn path{fill:none;stroke:var(--dat);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.gygn circle{fill:var(--dat)}
+.gybk{position:relative;padding:0;border:0;background:none;min-height:44px;line-height:0;border-radius:4px;flex:none}
+
+/* flikar: följer med när man skrollar */
+.gynav{position:sticky;top:var(--app-n);z-index:6;display:grid;grid-template-columns:repeat(5,1fr);margin:0 0 14px;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax -1px)}
+.gynav button{position:relative;display:grid;justify-items:center;align-content:center;gap:3px;border:0;border-radius:0;background:none;padding:5px 1px 6px;height:60px;color:var(--mute);font-size:14px;letter-spacing:.01em;text-transform:none}
+.gynav button[aria-selected=true]{color:var(--ink)}.gynav button[aria-selected=true] svg{color:var(--blue)}
+.gynav button::after{content:"";position:absolute;inset:auto 12% -1px;height:3px;background:var(--blue);transform:scaleX(0);transition:transform .22s var(--ease)}
+.gynav button[aria-selected=true]::after{transform:none}
+.gynav button:focus-visible{outline-offset:-3px}
+
+/* Träna */
+#gyV-trana,#gyV-prog{display:grid;gap:26px;grid-template-columns:minmax(0,1fr)}
+.gyvk{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:-12px}
+#v-gym .gyvn{font-size:15px;margin:0;color:var(--mute);white-space:nowrap}.gyvn b{font:800 30px/1 var(--hud);font-variant-numeric:tabular-nums;color:var(--ink);margin-right:2px}
+.gydag{list-style:none;margin:0;padding:0;display:flex;gap:4px}
+.gydag li{display:grid;place-items:center;width:28px;height:30px;border-radius:3px;background:var(--soft);font:700 14px var(--hud);color:var(--mute)}
+.gydag li.k{background:var(--dat);color:var(--pa)}.gydag li.nu{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--ink)}
+.gyhero{position:relative;border:1px solid var(--line);border-radius:6px;padding:18px 16px 16px;background:var(--skala) 0 0/100% 5px no-repeat,var(--paper);box-shadow:0 18px 40px -28px #000;min-width:0}
+.gyhero h2{font-size:clamp(34px,10.5vw,60px)!important;line-height:.9!important;margin:2px 0 8px;overflow-wrap:break-word;hyphens:auto}
+.gyhh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start}.gyhh .gykr{width:104px}
+#v-gym .gymeta{font:600 17px/1.25 var(--hud);color:var(--mute);margin:0 0 8px;font-variant-numeric:tabular-nums}
+.gyskal{list-style:none;margin:0;padding:0;display:grid;gap:3px;font-size:15px;line-height:1.35}
+.gyhero .gystor{margin-top:14px}
+.gyplan{list-style:none;margin:14px -16px 0;padding:0 16px 2px;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:16px;scrollbar-width:none;overscroll-behavior-x:contain}
+.gyplan::-webkit-scrollbar,.gyband::-webkit-scrollbar,.gytpl::-webkit-scrollbar{display:none}
+.gyplan:focus-visible{outline-offset:-2px}
+.gyplan li{flex:none;width:116px;scroll-snap-align:start}
+#v-gym .gyplan button{display:grid;width:100%;height:100%;align-content:start;gap:1px;padding:0 0 4px;border:0;background:none;text-align:left;text-transform:none;letter-spacing:0;white-space:normal}
+.gyplan .gyb{width:116px;margin-bottom:6px}
+.gyplan b{font:600 15.5px/1.2 Barlow,sans-serif;color:var(--ink)}.gyplan span{font:600 15px/1.3 var(--hud);color:var(--mute);font-variant-numeric:tabular-nums}.gyplan em{font:700 17px/1.2 var(--hud);font-style:normal;color:var(--dat);font-variant-numeric:tabular-nums}
+.gyplan button:hover b{color:var(--cyan)}
+.gyalt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 0}.gyalt span{color:var(--mute);font-size:15px}.gyalt button{padding:0 14px}
+.gymat{display:block;height:8px;border-radius:2px;background:var(--soft);margin:12px 0}.gymat b{display:block;height:100%;border-radius:2px;background:var(--dat)}
+.gynx{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:center}.gynx .gyb{width:76px}#v-gym .gynx p{display:grid;margin:0}.gynx b{font:700 21px/1.1 var(--hud);text-transform:uppercase}.gynx span{color:var(--mute);font-size:15px}
+.gyrub{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+#v-gym .gytpl{display:flex;flex-wrap:nowrap;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -2px;padding:2px}
+#v-gym .gytpl button{flex:none;width:124px;display:grid;justify-items:start;align-content:start;gap:2px;padding:12px;min-height:44px;border-radius:5px;background:var(--paper);text-align:left;text-transform:none;letter-spacing:0;white-space:normal}
+.gytpl .gykr{width:74px;margin:0 auto 8px}.gytpl .ny svg{width:74px;height:100px;margin:0 auto 8px;color:var(--blue)}
+.gytpl b{font:700 18px/1.1 var(--hud);text-transform:uppercase;letter-spacing:.02em}.gytpl span{font:400 14px/1.25 Barlow,sans-serif;color:var(--mute)}
+.gysnabb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#v-gym .gysnabb button{display:grid;justify-items:center;align-content:center;gap:5px;min-height:72px;padding:6px 4px;background:var(--paper);text-transform:none;letter-spacing:0;font:600 14px/1.15 Barlow,sans-serif;white-space:normal}
+.gysnabb svg{color:var(--mute)}
+#v-gym .gysen h2{margin-bottom:4px}
+.gyvecka .gygoal{display:flex;align-items:center;gap:8px;font:500 15px Barlow,sans-serif;text-transform:none;letter-spacing:0;margin:0 0 12px}.gygoal select{min-height:44px;padding:4px 8px;font-weight:600}
+#v-gym .gyheat{margin:0 0 10px;gap:3px;grid-template-rows:repeat(7,9px)}#v-gym .gyheat i{aspect-ratio:auto;height:9px;border-radius:1px;background:var(--soft)}
+#v-gym .gyheat i.l3{background:var(--dat)}#v-gym .gyheat i.t{outline:1px solid var(--ink);outline-offset:1px}#v-gym .gyjamn{color:var(--mute);margin:0}
+#v-gym .gyw summary{grid-template-columns:52px minmax(0,1fr) auto;column-gap:12px;min-height:72px}#v-gym .gyw summary .gyb{grid-row:1/3;width:52px}#v-gym .gyw .gywt{grid-column:2}
+
+/* Program */
+.gystr{font-size:clamp(32px,9vw,52px)!important;line-height:.95!important;margin:4px 0 8px;outline:0}
+.gppass{border:1px solid var(--line);border-radius:6px;background:var(--paper);margin-bottom:10px;padding:0 14px}
+.gppass summary{display:grid;grid-template-columns:64px minmax(0,1fr) 20px;gap:0 14px;align-items:center;min-height:96px;padding:8px 0;list-style:none;text-transform:none;letter-spacing:0;cursor:pointer}
+.gppass summary::-webkit-details-marker{display:none}.gppass summary .gykr{grid-row:1/3;width:64px}
+#v-gym .gppass h3{font-size:22px;line-height:1.05;margin:0;align-self:end}.gppass summary>span{grid-column:2;align-self:start;color:var(--mute);font:400 15px Barlow,sans-serif}
+.gppass summary::after{content:"";grid-area:1/3/3/4;justify-self:center;width:9px;height:9px;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s var(--ease)}.gppass[open] summary::after{transform:rotate(225deg)}
+.gppass ol{list-style:none;margin:0;padding:0}.gppass li{display:grid;grid-template-columns:72px minmax(0,1fr) 44px;gap:12px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+.gppass li .gyb{width:72px}.gppass li>div{display:grid;gap:1px}.gppass li b{font:600 17px/1.2 Barlow,sans-serif}.gppass li span{font-size:15px;font-variant-numeric:tabular-nums}.gppass small{color:var(--mute);font-size:14px;line-height:1.35}
+.gppass>.pri{width:100%;margin:6px 0 14px;min-height:52px}
+.gpfr{margin-top:26px}.gpfr .gyfalt{margin:0 0 10px}.gpfr .gyfalt label{margin:0;font:400 15px Barlow,sans-serif;text-transform:none;letter-spacing:0;color:var(--mute)}
+#gpV .gyfall{margin-top:20px}#gyV-prog .gytomt{padding:8px 0 0}
+
+/* Övningar */
+.gysok{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}#v-gym .gysok input{min-height:52px;font-size:17px}.gysok button{display:flex;align-items:center;gap:8px;min-height:52px;padding:0 14px}.gysok [aria-expanded=true]{border-color:var(--ink)}
+.gyfilt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.gyfilt>*{width:100%;min-width:0}
+.gylh{min-height:44px;margin:6px 0 2px}#v-gym .gyant{margin:0 0 0 auto}.gytill{display:flex;align-items:center;gap:4px;padding:0 12px 0 0;border:0;background:none}
+#gyLib>h2{margin:8px 0 10px}#gyLib>.gyplan{margin:0 -2px 26px;padding:0 2px 2px}
+.gymr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px}
+#v-gym .gymr button{position:relative;display:grid;align-content:end;justify-items:start;gap:0;height:112px;padding:10px 12px;border-radius:5px;background:var(--paper);text-align:left;text-transform:none;letter-spacing:0;overflow:hidden}
+.gymr b{font:700 19px/1.05 var(--hud);text-transform:uppercase;letter-spacing:.02em;max-width:62%;hyphens:auto}.gymr button>span{font:500 14px Barlow,sans-serif;color:var(--mute);font-variant-numeric:tabular-nums}
+.gymr .gykr{position:absolute;right:2px;top:-6px;width:92px}.gymr .ner .gykr{top:-104px}
+.gygrp{margin-top:18px}.gygrp h2{display:flex;align-items:center;gap:12px;font-size:24px!important;border-bottom:1px solid var(--line);padding-bottom:4px}.gygrp .gykr{width:52px;height:60px;flex:none;overflow:hidden;align-items:flex-start}.gygrp .gykr svg{flex:none;width:52px;margin-top:-6px}.gygrp.ner .gykr svg{margin-top:-68px}
+
+/* Statistik: del först, period som en lugn rad under */
+#v-gym .gyper{border:0;background:none;padding:0}#v-gym .gyper button{color:var(--mute);border-bottom:2px solid transparent}#v-gym .gyper button.on{background:none;color:var(--ink);border-bottom-color:var(--dat)}
+.gypick{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;margin-bottom:14px}.gypick .gyb{width:72px}.gypick #gyPickS{margin:0;min-width:0}
+
+/* pågående pass */
+.gylt{position:relative;flex:none;display:flex;align-items:center;gap:4px;padding:calc(env(safe-area-inset-top) + 4px) 8px 4px;background:var(--paper)}
+.gyltm{position:relative;flex:1;min-width:0;min-height:48px;display:grid;align-items:center}.gyltm>*{grid-area:1/1}.vilar>p{visibility:hidden}
+#v-gym .gylt p{margin:0;display:grid;min-width:0}.gylt p b{font:700 18px/1.15 var(--hud);text-transform:uppercase;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gylt p span{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
+.gyovb{display:flex;align-items:center;gap:6px;padding:0 10px;font-size:17px;font-variant-numeric:tabular-nums}
+.gyv{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:4px;align-items:center}
+.gyv b{text-align:center;white-space:nowrap;font:800 40px/1 var(--hud);font-variant-numeric:tabular-nums;color:var(--ink)}#v-gym .gyv button{min-width:44px;padding:0 4px;display:grid;place-items:center;font-variant-numeric:tabular-nums;font-size:16px;letter-spacing:0;background:none}
+#gyVb{position:absolute;inset:auto 0 0;height:4px;background:var(--dat);transform-origin:0 50%;transition:transform .25s linear;z-index:1}
+.gyband{flex:none;list-style:none;margin:0;padding:8px 16px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;background:var(--paper);border-bottom:1px solid var(--line)}
+.gyband li{flex:none}#v-gym .gyband button{position:relative;display:block;padding:0;width:56px;height:62px;min-height:0;border:0;background:none;border-radius:4px;overflow:visible}
+.gyband .gyb{width:56px;opacity:.72;transition:opacity .2s}.gyband .akt .gyb{opacity:1;box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--blue)}.gyband .hop .gyb{opacity:.25}
+.gyband em{position:absolute;right:-3px;top:-3px;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--dat);color:var(--pa)}
+.gyband s{position:absolute;inset:auto 0 0;height:3px;border-radius:1px;background:var(--soft)}.gyband .akt s{bottom:-3px}.gyband s b{display:block;height:100%;background:var(--dat);border-radius:1px}
+.gylm{flex:1 1 auto;min-height:0;overflow:auto;padding:14px 16px;display:flex;flex-direction:column;gap:12px;overscroll-behavior:contain}
+.gylm>*{flex:none}#v-gym .gylm p{margin:0}
+.gyln{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:center}.gyln .gyb{width:104px}.gyln em{position:absolute;right:6px;bottom:6px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:rgba(6,9,15,.78);color:#fff}
+#v-gym .gyln h2{font-size:clamp(25px,7.4vw,38px);line-height:.98;outline:0;hyphens:auto}.gyln p{color:var(--mute);margin-top:6px!important;font-size:15px;line-height:1.3}
+.gylk{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#v-gym .gylk button{display:flex;align-items:center;justify-content:center;gap:7px;padding:0 4px;background:none;text-transform:none;letter-spacing:0;font:600 15px Barlow,sans-serif}.gylk svg{color:var(--mute)}
+.gyltip{font-size:16px;font-weight:500;color:var(--cyan)}.gyltip.hoj{color:var(--blue)}
+.gyrad{list-style:none;margin:0;padding:0}
+.gyrad li>*{display:grid;grid-template-columns:30px minmax(0,.9fr) minmax(0,1.35fr) 64px;gap:8px;align-items:center;width:100%;min-height:46px;padding:0 8px;border:0;border-top:1px solid var(--line);border-radius:0;background:none;text-align:left;font:600 17px var(--hud);letter-spacing:0;text-transform:none;font-variant-numeric:tabular-nums;color:var(--mute)}
+.gyrad .h>*{min-height:26px;font:500 14px Barlow,sans-serif;border:0}
+.gyrad .n{display:grid;place-items:center;width:26px;height:26px}.gyrad .k .n{color:var(--dat)}
+.gyrad :is(.f,.d){white-space:nowrap}.gyrad .d{color:var(--ink);font-weight:700;font-size:18px}.gyrad .d small{margin-left:7px;color:var(--mute);font:500 14px Barlow,sans-serif;white-space:nowrap}
+.gyrad .df{display:flex;align-items:center;justify-content:flex-end;gap:2px;font-size:15px;white-space:nowrap}.gyrad .df.upp{color:var(--dat)}
+.gyrad .akt>*{background:color-mix(in srgb,var(--blue) 12%,var(--paper));color:var(--ink);border-radius:4px;border-color:transparent}.gyrad .akt .n{background:var(--blue);color:light-dark(#fff,#0b0d12);border-radius:3px}
+.gyvarm{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;color:var(--mute)}.gyvarm span{flex:none;font-size:15px;margin-right:4px}.gyvarm button{flex:none;display:flex;align-items:center;gap:4px;padding:0 11px;text-transform:none;font-variant-numeric:tabular-nums;font-size:16px;background:var(--paper)}.gyvarm .k{color:var(--dat);opacity:1}
+.gysteg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gyst1{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:5px;background:var(--bg);overflow:hidden}
+.gyst1 label{grid-column:1/-1;display:grid;justify-items:center;margin:0;padding-top:5px;text-transform:none;letter-spacing:0;min-width:0}.gyst1 label span{font:500 14px/1.1 Barlow,sans-serif;color:var(--mute)}
+#v-gym .gyst1 input{width:100%;height:46px;min-height:0;border:0;background:none;text-align:center;padding:0;font:800 46px/1 var(--hud);font-variant-numeric:tabular-nums;color:var(--ink)}
+.gyst1>button{height:50px;border:0;border-top:1px solid var(--line);border-radius:0;background:none;display:grid;place-items:center;padding:0;color:var(--ink);touch-action:manipulation;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.gyst1>button+button{border-left:1px solid var(--line)}
+.gyst1>button:active{background:color-mix(in srgb,var(--blue) 25%,transparent)}
+#gyPl{grid-column:1/-1}#gyPl:empty{display:none}
+#v-gym .gypl{display:flex;align-items:center;gap:10px;min-height:34px;margin:0;font-size:15px;color:var(--mute)}.gypl b{font:700 17px var(--hud);color:var(--ink)}
+.gysk{display:flex;align-items:center;gap:2px;padding-left:12px;background:linear-gradient(var(--mute),var(--mute)) 0 50%/100% 4px no-repeat}.gysk:empty{width:34px}
+.gysk i{display:grid;place-items:center;width:20px;height:34px;border-radius:2px;background:light-dark(#3a4256,#c9d2e3);color:light-dark(#fff,#0b0d12);font:700 13px var(--hud);font-style:normal;letter-spacing:-.02em}
+.gysk [data-p="15"],.gysk [data-p="10"]{height:29px}.gysk [data-p="5"]{height:24px}.gysk [data-p="2.5"],.gysk [data-p="1.25"]{height:20px}.gysk [data-p="1.25"]{width:26px}
+.gylf{flex:none;padding:10px 16px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--paper);display:grid;gap:8px;box-shadow:0 -14px 30px -24px #000}
+.gylog{flex:1;min-width:0;display:grid;grid-template-columns:52px minmax(0,1fr);gap:1px 12px;text-align:left;min-height:68px;padding:6px 0;border:0;background:none;text-transform:none;letter-spacing:0}.gylog .gyb{grid-row:1/3;width:52px;align-self:center}.gylog b{align-self:end;font:600 17px/1.2 Barlow,sans-serif}.gylog span{align-self:start;font:400 14px Barlow,sans-serif;color:var(--mute)}
+@media(prefers-reduced-motion:no-preference){.gyrad .k:nth-last-child(1 of .k) .n svg{animation:gyBock .3s var(--ease)}@keyframes gyBock{from{transform:scale(.3)}}}
+/* tangentbordet uppe: bara siffrorna och knapparna som sparar */
+.gylive.kb :is(.gyband,.gylm,#gyPl,.gyfr p,.gyst1>button){display:none!important}.gylive.kb .gylf{padding:8px 16px;margin-top:auto}#v-gym .gylive.kb .gystor{min-height:52px}
+@media(max-height:700px){.gyln{grid-template-columns:72px minmax(0,1fr)}.gyln .gyb{width:72px}.gylm{padding:10px 16px;gap:8px}.gyst1>button{height:44px}#v-gym .gyst1 input{height:38px;font-size:38px}#v-gym .gylf .gystor{min-height:54px}#v-gym .gyfr button{min-height:52px}}
+@media(max-height:620px){.gyband .gyb{width:44px}#v-gym .gyband button{width:44px;height:50px}.gyband{padding:6px 16px}#v-gym .gyfr button{min-height:44px}#v-gym .gyfr button span{display:none}.gylf{gap:6px;padding-top:8px}}
+@media(max-width:345px){.gyhh .gykr{width:80px}.gydag li{width:24px}.gyv b{font-size:30px}.vilar+.gyovb span{display:none}.gyrad .d small{display:block;margin:0;line-height:1}#v-gym .gyrad li>*{grid-template-columns:26px minmax(0,1fr) minmax(0,1.1fr) 60px;gap:6px;padding:0 5px}.gymr .ner .gykr{top:-86px}.gynav button{font-size:13px}.gymr b{max-width:70%;font-size:17px}.gymr .gykr{width:76px}}
+@media(max-height:480px) and (min-width:600px){.gylive:not(.slut) .gyl1{display:grid;grid-template:auto auto minmax(0,1fr)/minmax(0,1fr) 320px}.gylt{grid-column:1/-1}.gyrad .d small{display:block;margin:0;line-height:1}.gyband{grid-area:2/1}.gylm{grid-area:3/1}.gylive:not(.slut) .gylf{grid-area:2/2/4/3;border-top:0;border-left:1px solid var(--line);align-content:end;overflow:auto}}
+@media(min-width:600px){.gymr{grid-template-columns:repeat(4,minmax(0,1fr))}.gyfilt{grid-template-columns:repeat(4,1fr)}}
 @media(min-width:900px){
- .gynav{grid-template-columns:repeat(4,max-content);gap:6px;margin-bottom:22px}.gynav button{padding:0 20px;font-size:18px}
- #gyV-trana{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:28px 36px;align-items:start}#gyV-trana>*{display:contents}
- .gyhero{grid-area:1/1/3/2}.gytva>:first-child{grid-area:3/1}.gytva>:last-child{grid-area:2/2/4/3}
- .gyhero{padding:24px 28px 12px}.gyhh{gap:32px}.gyhh .gykr{width:190px}.gyhero .gystor{max-width:420px}.gyskal{font-size:17px}
+ .gynav{position:static;background:none;box-shadow:none;clip-path:none;grid-template-columns:repeat(5,max-content);gap:4px;margin-bottom:24px}.gynav button{display:flex;align-items:center;gap:9px;padding:0 18px;font-size:18px;height:56px}
+ #gyV-trana{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:26px 36px;align-items:start;grid-template-rows:auto auto auto 1fr auto}
+ .gyvk{grid-area:1/1;margin-bottom:-8px}.gyhero{grid-area:2/1/5/2;padding:26px 28px 24px}.gyandra{grid-area:5/1;min-width:0}.gysen{grid-area:1/2/3/3}.gysnabb{grid-area:3/2}.gyvecka{grid-area:4/2}
+ .gyhh{gap:32px}.gyhh .gykr{width:180px}.gyhero .gystor{max-width:420px}.gyskal{font-size:17px}.gydag li{width:36px;height:36px}
+ .gyplan{margin:20px -28px 0;padding:0 28px 2px;scroll-padding:28px}.gyplan li,.gyplan .gyb{width:136px}
+ #gyV-prog{max-width:820px}.gyfall>summary{cursor:pointer}
  .gykv{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:36px}.gyks{height:min(66vh,620px)}
  .gysfr{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);max-width:880px}
  .gysg{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 48px}.gysg .bred{grid-column:1/-1}
- .gyvl:not(#gyVL,.gyblad .gyvl,.gyut,.gysn2){grid-template-columns:repeat(3,minmax(0,1fr));column-gap:28px}
+ .gymr{grid-template-columns:repeat(5,minmax(0,1fr))}.gygrp .gyvl{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:28px}
  .gyexh1{display:flex;align-items:end;gap:36px;flex-wrap:wrap}
- .gylive[open]{grid-template-columns:minmax(0,1fr) 360px}.gylive.slut[open]{grid-template-columns:1fr}.gylo{display:block;border-left:1px solid var(--line);padding-top:0}.gyovx,.gyovb{display:none}
- .gylm:not(.gysumma),.gylf{width:100%;max-width:680px;margin:0 auto;box-sizing:border-box}.gylm:not(.gysumma){padding-top:24px}.gylf{border:0;background:none;padding-bottom:24px}.gylt b{font-size:20px}
- .gysteg{margin-top:8px;grid-template-columns:1fr 1fr}#gyPl{grid-row:2;grid-column:1/-1}
+ .gylive[open]{grid-template-columns:minmax(0,1fr) 380px}.gylive.slut[open]{grid-template-columns:1fr}.gylo{display:block;border-left:1px solid var(--line);padding-top:0}.gyovx,.gyovb,.gyband{display:none}
+ .gylm:not(.gysumma),.gylf{width:100%;max-width:680px;margin:0 auto;box-sizing:border-box}.gylm:not(.gysumma){padding-top:28px}.gylf{border:0;background:none;box-shadow:none;padding-bottom:28px}.gylt p b{font-size:20px}
+ .gyln{grid-template-columns:150px minmax(0,1fr)}.gyln .gyb{width:150px}
 }
 
 /* --- profil: agent file --- */
@@ -1487,7 +1540,7 @@ main:has(>.view.d-zoom,>.view.d-slide,>.view.d-slide-r){overflow-x:clip}
 .sheet .seg,.sheet .seg button{border-radius:3px}
 
 /* Mobil: fliken säger redan Gym, dagens pass ska synas direkt. */
-@media(max-width:760px){#v-gym>.top p{display:none}}
+@media(max-width:760px){#v-gym>.top{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 
 /* ===== Holotable: stående hologram-props (skin/holoprops.js) ===== */
 #cityMap .cm-world,#cityMap .cm-props{transform-style:preserve-3d}
@@ -3218,36 +3271,39 @@ body:has(#gyPill:not([hidden])) .mm{bottom:calc(max(16px,env(safe-area-inset-bot
 <section class="view" id="v-gym">
   <div class="top"><div><h1>Gym</h1><p>Träna, se hur kroppen svarar och följ varje siffra. Allt sparas bara åt dig.</p></div></div>
   <div class="gynav" role="tablist" aria-label="Gymmets delar">
-    <button type="button" role="tab" id="gyN-trana" data-lage="trana" aria-controls="gyV-trana">Träna</button><button type="button" role="tab" id="gyN-kropp" data-lage="kropp" aria-controls="gyV-kropp">Kroppen</button><button type="button" role="tab" id="gyN-stat" data-lage="stat" aria-controls="gyV-stat">Statistik</button><button type="button" role="tab" id="gyN-ovn" data-lage="ovn" aria-controls="gyV-ovn">Övningar</button>
+    <button type="button" role="tab" id="gyN-trana" data-lage="trana" aria-controls="gyV-trana"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7v10M3 9.5v5M18 7v10M21 9.5v5M6 12h12"/></svg><span>Träna</span></button><button type="button" role="tab" id="gyN-prog" data-lage="prog" aria-controls="gyV-prog"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="1"/><path d="M8 3v4M16 3v4M4 10h16M8 14h4M8 17h7"/></svg><span>Program</span></button><button type="button" role="tab" id="gyN-ovn" data-lage="ovn" aria-controls="gyV-ovn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Övningar</span></button><button type="button" role="tab" id="gyN-kropp" data-lage="kropp" aria-controls="gyV-kropp"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><path d="M5 10l5-1h4l5 1M10 9v6l-1 6M14 9v6l1 6M10 15h4"/></svg><span>Kroppen</span></button><button type="button" role="tab" id="gyN-stat" data-lage="stat" aria-controls="gyV-stat"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-7M21 20H3"/></svg><span>Statistik</span></button>
   </div>
   <div class="gypag" id="gyPag" hidden></div>
   <p class="gytoast" id="gyMsg" role="status"></p>
   <div id="gyV-trana" role="tabpanel" aria-labelledby="gyN-trana">
-    <div class="gytop">
-      <div class="gyhero" id="gyHero"></div>
-      <div class="gyvecka" id="gyVecka">
-        <div class="gyvh"><h2>Veckan</h2><label for="gyGoal" class="gygoal">Mål <select id="gyGoal"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select> pass</label></div>
-        <div id="gyVk"></div>
-        <div class="heat gyheat" id="gyHeat" role="img" aria-label="Träningsdagar de senaste 16 veckorna"></div>
-        <p class="gyjamn" id="gyWeek"></p>
-        <div class="row"><button type="button" class="gytxt" data-gy="paus" id="gyPaus"></button><button type="button" class="gytxt" data-gy="kanna">Öm, sjuk eller ont?</button></div>
-      </div>
-    </div>
-    <div class="gytva">
-      <div>
-        <div class="gyrub"><h2>Dina pass</h2><button type="button" data-gy="efter">Logga i efterhand</button></div>
-        <div id="gyList"></div>
-      </div>
-      <div>
-        <div class="gyrub"><h2>Välj ett annat pass</h2></div>
-        <div class="gytpl" id="gyTpl" role="group" aria-label="Passmallar"></div>
-        <div id="gyProgI"></div>
-        <details class="gyfall" id="gyAiD"><summary>Bygg ett program för muskeltillväxt</summary><div class="gyin">
-          <p class="mute">Du väljer, appen räknar ut set, reps, RIR och övningar efter forskningen, och Claude anpassar det till dig.</p>
-          <div id="gpF"></div>
-          <div id="gyAOut" class="ai" aria-live="polite"></div>
-        </div></details>
-        <details class="gyfall" id="gyToolD"><summary>Verktyg: vila, skivor, 1RM, uppvärmning</summary><div class="gyin gytools">
+    <div class="gyvk" id="gyVk"></div>
+    <div class="gyhero" id="gyHero"></div>
+    <section class="gyandra" aria-labelledby="gyTplH"><div class="gyrub"><h2 id="gyTplH">Välj ett annat pass</h2></div><div class="gytpl" id="gyTpl" role="group" aria-labelledby="gyTplH" tabindex="-1"></div></section>
+    <div class="gysnabb" role="group" aria-label="Snabbval"><button type="button" data-gy="efter"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><span>Logga i efterhand</span></button><button type="button" data-gy="verktyg"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 13V8.5M9.5 2.5h5"/></svg><span>Vila och räkna</span></button><button type="button" data-gy="kanna"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg><span>Öm, sjuk eller ont</span></button></div>
+    <section class="gysen"><h2>Senaste passen</h2><div id="gyList"></div></section>
+    <details class="gyfall gyvecka" id="gyVecka"><summary>Mål och vanor</summary><div class="gyin">
+      <label for="gyGoal" class="gygoal">Mål <select id="gyGoal"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select> pass</label>
+      <div class="heat gyheat" id="gyHeat" role="img" aria-label="Träningsdagar de senaste 16 veckorna"></div>
+      <p class="gyjamn" id="gyWeek"></p>
+      <label class="gyuni gyhemma"><input type="checkbox" id="gyHemma"> Jag tränar hemma, föreslå hemmapass</label>
+      <button type="button" class="gytxt" data-gy="paus" id="gyPaus"></button>
+    </div></details>
+  </div>
+  <div id="gyV-prog" role="tabpanel" aria-labelledby="gyN-prog" hidden>
+    <div id="gyProgI"></div>
+    <details class="gyfall" id="gyAiD"><summary>Bygg ett nytt program</summary><div class="gyin">
+      <p class="mute">Du väljer. Appen räknar ut set, reps, RIR och övningar efter forskningen på muskeltillväxt, och Claude anpassar det till dig.</p>
+      <div id="gpF"></div>
+      <div id="gyAOut" class="ai" aria-live="polite"></div>
+    </div></details>
+  </div>
+  <div id="gyV-ovn" role="tabpanel" aria-labelledby="gyN-ovn" hidden></div>
+  <div id="gyV-kropp" role="tabpanel" aria-labelledby="gyN-kropp" hidden></div>
+  <div id="gyV-stat" role="tabpanel" aria-labelledby="gyN-stat" hidden></div>
+  <datalist id="gyNames"></datalist><datalist id="gyTypes"><option>Helkropp</option><option>Överkropp</option><option>Underkropp</option><option>Push</option><option>Pull</option><option>Ben</option><option>Armar</option></datalist>
+  <dialog class="gydlg gylive" id="gyLive" aria-label="Pågående pass"></dialog>
+  <dialog class="gydlg gyblad" id="gyFormD" aria-labelledby="gyFormT"><div class="gybh"><h2 id="gyFormT" tabindex="-1">Logga ett pass</h2><button type="button" class="gyik" data-gy="stang" aria-label="Stäng"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="gybb" id="gyForm"></div></dialog>
+  <dialog class="gydlg gyblad" id="gyToolD" aria-labelledby="gyToolT"><div class="gybh"><h2 id="gyToolT" tabindex="-1">Vila och räkna</h2><button type="button" class="gyik" data-gy="stang" aria-label="Stäng"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="gybb gytools">
           <div id="gyRestP"><h3>Vilotimer</h3>
             <div class="gyrt" id="gyRT" role="timer" aria-live="off">0:00</div>
             <div class="row gyrb" role="group" aria-label="Vila"><button type="button" data-rest="60">1 min</button><button type="button" data-rest="90">1,5 min</button><button type="button" data-rest="120">2 min</button><button type="button" data-rest="180">3 min</button><button type="button" id="gyRStop">Stopp</button></div>
@@ -3255,18 +3311,7 @@ body:has(#gyPill:not([hidden])) .mm{bottom:calc(max(16px,env(safe-area-inset-bot
             <label class="gyuni"><input type="checkbox" id="gyAuto"> Starta när jag lägger till ett set i efterhandsloggen</label></div>
           <div><h3>Viktskivor</h3><div class="row"><input id="gyPK" aria-label="Målvikt i kg" type="number" inputmode="decimal" min="0" step="any" placeholder="Målvikt, kg"><select id="gyPB" aria-label="Stångens vikt"><option value="20">Stång 20 kg</option><option value="15">Stång 15 kg</option><option value="10">Stång 10 kg</option></select></div><div id="gyPOut" class="gyout" aria-live="polite"></div></div>
           <div><h3>1RM och procent</h3><div class="row"><input id="gyRK" type="number" inputmode="decimal" min="0" step="any" placeholder="kg" aria-label="Vikt i kg"><span>×</span><input id="gyRR" type="number" inputmode="numeric" min="1" max="15" placeholder="reps" aria-label="Antal reps"></div><div id="gyROut" class="gyout" aria-live="polite"></div></div>
-          <div><h3>Uppvärmning</h3><div class="row"><input id="gyWK" type="number" inputmode="decimal" min="0" step="any" placeholder="Arbetsvikt, kg" aria-label="Arbetsvikt i kg"></div><div id="gyWOut" class="gyout" aria-live="polite"></div></div>
-        </div></details>
-        <label class="gyuni gyhemma"><input type="checkbox" id="gyHemma"> Jag tränar hemma, föreslå hemmapass</label>
-      </div>
-    </div>
-  </div>
-  <div id="gyV-kropp" role="tabpanel" aria-labelledby="gyN-kropp" hidden></div>
-  <div id="gyV-stat" role="tabpanel" aria-labelledby="gyN-stat" hidden></div>
-  <div id="gyV-ovn" role="tabpanel" aria-labelledby="gyN-ovn" hidden></div>
-  <datalist id="gyNames"></datalist><datalist id="gyTypes"><option>Helkropp</option><option>Överkropp</option><option>Underkropp</option><option>Push</option><option>Pull</option><option>Ben</option><option>Armar</option></datalist>
-  <dialog class="gydlg gylive" id="gyLive" aria-label="Pågående pass"></dialog>
-  <dialog class="gydlg gyblad" id="gyFormD" aria-labelledby="gyFormT"><div class="gybh"><h2 id="gyFormT" tabindex="-1">Logga ett pass</h2><button type="button" class="gyik" data-gy="stang" aria-label="Stäng"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="gybb" id="gyForm"></div></dialog>
+          <div><h3>Uppvärmning</h3><div class="row"><input id="gyWK" type="number" inputmode="decimal" min="0" step="any" placeholder="Arbetsvikt, kg" aria-label="Arbetsvikt i kg"></div><div id="gyWOut" class="gyout" aria-live="polite"></div></div></div></dialog>
   <dialog class="gydlg gyblad" id="gySheet" aria-labelledby="gyBladH"></dialog>
   <div class="gypill" id="gyPill" hidden><span>Vila</span><b id="gyPillT">0:00</b><button type="button" id="gyPillX" aria-label="Stoppa vilotimern">Stopp</button></div>
 </section>
@@ -4468,7 +4513,7 @@ function gyForslag(e,ix=gyIx(),skip){const x=gyInfo(e.n),L=gySenast(gyNyckel(e.n
 
 /* ---------- Byggdelar: ikoner, blad (dialog), diagram, kroppen i 2D ---------- */
 const gyI=(d,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-const GYI={kryss:'<path d="M6 6l12 12M18 6L6 18"/>',ner:'<path d="M6 9l6 6 6-6"/>',upp:'<path d="M6 15l6-6 6 6"/>',mer:'<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/>',bock:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',plus:'<path d="M12 5v14M5 12h14"/>',minus:'<path d="M5 12h14"/>',hoger:'<path d="M9 6l6 6-6 6"/>',lista:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',stjarna:'<path d="M12 4l2.4 5 5.6.7-4.1 3.8 1 5.5-4.9-2.7L7.1 19l1-5.5L4 9.7 9.6 9z"/>'};
+const GYI={kryss:'<path d="M6 6l12 12M18 6L6 18"/>',ner:'<path d="M6 9l6 6 6-6"/>',upp:'<path d="M6 15l6-6 6 6"/>',mer:'<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/>',bock:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',plus:'<path d="M12 5v14M5 12h14"/>',minus:'<path d="M5 12h14"/>',hoger:'<path d="M9 6l6 6-6 6"/>',byt:'<path d="M4 9h13l-4-4M20 15H7l4 4"/>',ont:'<path d="M12 3.5L21.5 20h-19z"/><path d="M12 10v4M12 17h.01"/>',spela:'<path d="M8 5.5l11 6.5-11 6.5z"/>',fram:'<path d="M5 6l7 6-7 6zM14 6l6 6-6 6"/>',filter:'<path d="M4 7h16M7 12h10M10 17h4"/>',lista:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',stjarna:'<path d="M12 4l2.4 5 5.6.7-4.1 3.8 1 5.5-4.9-2.7L7.1 19l1-5.5L4 9.7 9.6 9z"/>'};
 const GYQ={e1:['Reynolds 2006','https://www.unm.edu/~rrobergs/478RMStrengthPrediction.pdf'],brus:['Grgic 2020','https://pubmed.ncbi.nlm.nih.gov/32681399/'],set:['Pelland 2026','https://pubmed.ncbi.nlm.nih.gov/41343037/'],vila:['Morán-Navarro 2017','https://pubmed.ncbi.nlm.nih.gov/28965198/'],rir:['Robinson 2024','https://pubmed.ncbi.nlm.nih.gov/38970765/'],bal:['Negrete 2013','https://pmc.ncbi.nlm.nih.gov/articles/PMC3625793/'],vana:['Singh 2024','https://pubmed.ncbi.nlm.nih.gov/39685110/'],rpe:['Foster 2001','https://pubmed.ncbi.nlm.nih.gov/11708692/'],fhm:['Folkhälsomyndigheten 2021','https://www.fohm.se/contentassets/ef15f23c5be6408aacc160accde92722/framja-fysisk-aktivitet-och-minska-stillasittandet-riktlinjer.pdf'],norm:['van den Hoek 2024','https://pubmed.ncbi.nlm.nih.gov/39060209/'],ung:['Dahab och McCambridge 2009','https://pmc.ncbi.nlm.nih.gov/articles/PMC3445252/'],ram:['Steele 2023','https://pubmed.ncbi.nlm.nih.gov/35591809/']};
 const gyHur=(t,k)=>`<details class="gyhur"><summary>Så räknas det</summary><p>${t}${k&&GYQ[k]?` Källa: <a href="${GYQ[k][1]}" target="_blank" rel="noopener">${GYQ[k][0]}</a>.`:' Regeln är vår egen.'}</p></details>`;
 // Blad: ett fönster för detaljer, valt innehåll ritas av anroparen. Webbläsaren sköter fokus och Esc.
@@ -4508,19 +4553,23 @@ const gyKSil=GYSIL.map(p=>`<path class="ks" d="${gyKurva(p)}"/>`).join(''),gyKMu
 // v={grupp:0..1|null}. Färgen är en skala i cyan, null = bara kontur. Döljs för skärmläsare: listan intill säger samma sak.
 function gyKropp2(v,{vald,vy=['fram','bak'],klick}={}){const H=f=>`<g>${f}</g><g transform="translate(160) scale(-1 1)">${f}</g>`;
   return`<div class="gykr${klick?' klick':''}" aria-hidden="true">${vy.map(s=>`<svg viewBox="13 0 134 362">${H(gyKSil)}${gyKMu[s].map(([g,p])=>`<g class="${g==='-'?'kn':'km'+(v[g]==null?' tom':'')+(vald===g?' vald':'')}"${g==='-'?'':` data-g="${g}" style="--v:${Math.round((v[g]||0)*100)}%"`}>${H(p)}</g>`).join('')}</svg>`).join('')}</div>`}
+// Stillbild av 3D-figuren i övningen (7x7 rutor per ark). Egna övningar får muskelsiluetten i stället.
+const GYBI={"filer":["ovn/ovn-0-7b57e75606.webp","ovn/ovn-1-df5f55cdcb.webp","ovn/ovn-2-b53d1f4d35.webp","ovn/ovn-3-61172198fc.webp"],"namn":["Bänkpress","Hantelpress lutande","Armhävningar","Dips","Knäböj","Benpress","Utfall","Bulgarian split squat","Benspark","Marklyft","Rumänska marklyft","Lårcurl","Höftlyft","Vadpress","Chins","Latsdrag","Skivstångsrodd","Sittande rodd","Hantelrodd","Militärpress","Hantelpress axlar","Sidolyft","Face pulls","Bicepscurl","Hammercurl","Triceps pushdown","Skullcrushers","Hängande benlyft","Cable crunch","Plankan","Frontböj","Goblet squat","Hack squat","Step-ups","Sumomarklyft","Good morning","Rygglyft","Glute bridge","Kabelkickback","Höftabduktion maskin","Sittande vadpress","Pullups","Rak-arms pulldown","T-bar rodd","Inverterad rodd","Shrugs","Bänkpress smal","Lutande bänkpress","Hantelpress plan","Bröstpress maskin","Kabelflyes","Pec deck","Arnoldpress","Omvända flyes","Preacher curl","Hantelcurl lutande","Kabelcurl","Triceps overhead","Bänkdips","Ab wheel","Russian twist","Sidoplanka","Dead bug","Pallof press","Hantelflyes","Lutande hantelflyes","Lutande bänkpress i Smith","Golvpress med hantlar","Bröstpress med kabel","Kabelflyes nedifrån","Sittande kabelflyes","Plattpress","Pullover med hantel","Armhävningar på knä","Armhävningar mot bänk","Armhävningar med fötterna högt","Diamantarmhävningar","Pike-armhävningar","Skulderbladsarmhävningar","Sidolyft i kabel","Framåtlyft","Axelpress i maskin","Landminepress","Stående drag","Omvänd pec deck","Omvända kabelflyes","Y-lyft på bänk","Utåtrotation i kabel","Inåtrotation i kabel","Stående hantelpress","Pushpress","Triceps pushdown med rep","Fransk press med hantel","Skullcrushers med hantlar","Triceps kickback","Katanaextension","Tricepsextension tvärs över","Keenan flap","Hantelrodd med bröststöd","Sälrodd","Maskinrodd","Pendlayrodd","Lat prayer","Enarms latsdrag på knä","Latsdrag smalt grepp","Latsdrag underhandsgrepp","Kelso shrugs","Skivstångsshrugs","Enarms kabelrodd","Gorillarodd","Renegaderodd","Skulderbladsdrag i stång","Häng i stång","Marklyft med trapbar","Raka marklyft","Höftsträckning med kabel","Omvända rygglyft","Superman","Fågelhunden","Hantelcurl","Bayesian curl","Spidercurl","Koncentrationscurl","Drag curl","Zottmancurl","Kabelcurl i axelhöjd","Hammercurl tvärs över","Hammercurl med rep","Omvänd curl","Handledscurl","Omvänd handledscurl","Farmers walk","Resväskegång","Knäböj utan vikt","Knäböj i Smith","Landmineknäböj","Sumoknäböj med hantel","Jägarvila","Sissy squat","Omvänd nordic","Bakåtutfall","Gående utfall","Splitböj","Sidoutfall","Enbensknäböj","Sittande lårcurl","Nordic hamstring","Lårcurl på boll","Rumänska marklyft med hantlar","Enbens rumänska marklyft","Enbens höftlyft","Enbens glute bridge","Åsnespark","Höftlyft åt sidan på knä","Höftadduktion i maskin","Knälyft i kabel","Vadpress i benpress","Enbens vadpress","Tålyft mot vägg","Crunch","Situps","Liggande benlyft","Omvänd crunch","Cykelcrunch","Fällkniven","Båten","Hängande knälyft","Knäindrag på boll","Bergsklättrare","Vedhuggaren","Sidoböj med hantel","Kettlebellsving","Kettlebellpress","Thruster med hantlar","Z-press","Frivändning","Upphopp","Jumping jacks","Burpees","Bollslam","Björngång","Nackböj liggande","Nacklyft på mage","Sidosteg med band"]},GYBN=new Map(GYBI.namn.map((n,i)=>[n,i])),GYBAK=['Rygg','Triceps','Baksida lår','Säte','Vader'];
+function gyBild(n,kl=''){const i=GYBN.get(n);if(i!=null)return`<i class="gyb ${kl}" aria-hidden="true" style="--u:url(${GYBI.filer[i/49|0]});--p:${(i%7/6*100).toFixed(2)}% ${((i%49/7|0)/6*100).toFixed(2)}%"></i>`;
+  const g=gyInfo(n).p[0];return`<i class="gyb sil ${kl}" aria-hidden="true">${gyKropp2(g?{[g]:1}:{},{vy:[GYBAK.includes(g)?'bak':'fram']})}</i>`}
 const gySkala=(a,b,t='')=>`<div class="gyskala"><span>${a}</span><i></i><span>${b}</span>${t?`<em>${t}</em>`:''}</div>`;
 
-/* ---------- Lägen: Träna, Kroppen, Statistik, Övningar. Det senaste minns enheten. ---------- */
+/* ---------- Lägen: Träna, Program, Övningar, Kroppen, Statistik. Det senaste minns enheten. ---------- */
 const gyUi=(()=>{try{return JSON.parse(localStorage.getItem('studiepilot.gym'))||{}}catch{return{}}})();
 const gyUiSpar=o=>{Object.assign(gyUi,o);try{localStorage.setItem('studiepilot.gym',JSON.stringify(gyUi))}catch{}};
-const GYV={trana:()=>gyTrana(),kropp:()=>gyKroppV(),stat:()=>gyStat(),ovn:()=>gyOvn()};
+const GYV={trana:()=>gyTrana(),prog:()=>gyProgV(),ovn:()=>gyOvn(),kropp:()=>gyKroppV(),stat:()=>gyStat()};
 function gyVisa(l){if(!GYV[l])l='trana';if(gyUi.lage!==l)gyUiSpar({lage:l});
   $$('#v-gym .gynav button').forEach(b=>{const on=b.dataset.lage===l;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$('#'+b.getAttribute('aria-controls')).hidden=!on});
   if(l!=='kropp')gyKStang();gyPagar();GYV[l]()}
 function gyRender(){gyLaga();$('#gyPB').value=gyStang();gyVisa(gyUi.lage);$('#gyNames').innerHTML=[...new Set([...gyNamesAll(),...gyEgna().map(x=>x.n),...GYB.map(x=>x.n)])].map(n=>`<option value="${esc(n)}">`).join('');
   if($('#gyLive').open){if(S.gymNu)gyLRita();else if(!$('#gyLive .gysumma'))$('#gyLive').close()}prStats()}
 $('#v-gym .gynav').onclick=e=>{const b=e.target.closest('[data-lage]');if(b)gyVisa(b.dataset.lage)};
-$('#v-gym .gynav').onkeydown=e=>{const L=Object.keys(GYV),i=L.indexOf(gyUi.lage),k={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:3}[e.key];if(k==null)return;e.preventDefault();gyVisa(L[(k+4)%4]);$('#gyN-'+gyUi.lage).focus()};
+$('#v-gym .gynav').onkeydown=e=>{const L=Object.keys(GYV),i=L.indexOf(gyUi.lage),k={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:L.length-1}[e.key];if(k==null)return;e.preventDefault();gyVisa(L[(k+L.length)%L.length]);$('#gyN-'+gyUi.lage).focus()};
 // Alla knappar i vyn: data-gy="kommando".
 const GYA={stang:b=>b.closest('dialog').close(),lage:b=>{$('#gySheet').close();gyVisa(b.dataset.l);scrollTo(0,0)}};
 $('#v-gym').addEventListener('click',e=>{const b=e.target.closest('[data-gy]');if(b&&!b.disabled)GYA[b.dataset.gy]?.(b,e);else if(e.target.matches('dialog.gyblad'))e.target.close()});
@@ -4535,23 +4584,25 @@ function gyNamesAll(){return[...gyIx().E.values()].sort((a,b)=>b.pass.length-a.p
 const gyUni=(n,uni)=>!!(uni??[...gyIx().E.values()].filter(o=>o.n.toLowerCase()===n.toLowerCase()).at(-1)?.uni??gyInfo(n).s==='A');
 const gyPlan=ex=>ex.map(([n,st,lo,hi,uni,rir])=>{uni=gyUni(n,uni);const x=gyInfo(n),f=gyForslag({n,uni,rr:[lo,hi]}),van=rir!=null&&S.gym?.prog?.vana&&S.gym.prog.vana!=='N';return{n,uni,st:f?(f.farreSet?Math.max(1,st-1):st):van?st:Math.min(st,2),lo,hi,x,kg:f?.kg||0,f}});
 const gyRr=(lo,hi,x)=>(+lo===+hi?+lo:(+lo||0)+'–'+(+hi||0))+(x?.tid?' s':'');
-function gyPagar(){const s=S.gymNu,o=$('#gyPag');o.hidden=!s||gyUi.lage==='trana'||!gyUi.lage;if(!o.hidden)o.innerHTML=`<span><b>${esc(s.type||'Pass')}</b> pågår, ${gyKlara()} set klara</span><button type="button" class="pri" data-gy="live">Fortsätt passet</button>`}
+function gyPagar(){const s=S.gymNu,o=$('#gyPag');o.hidden=!s||gyUi.lage==='trana'||!gyUi.lage;if(!o.hidden)o.innerHTML=`<span><b>${esc(s.type||'Pass')}</b> pågår, ${gyKlara()} set klara</span><button type="button" class="pri" data-gy="live">Fortsätt</button>`}
 const gyKlara=()=>(S.gymNu?.ex||[]).reduce((a,e)=>a+gySx(e).length,0);
 const gySistT=s=>Math.max(s.start,...s.ex.flatMap(e=>e.sets.map(x=>x.t||0)));
 function gyTrana(){const ix=gyIx(),h=$('#gyHero'),s=S.gymNu;
-  if(s){const gam=Date.now()-gySistT(s)>4*36e5,kvar=s.ex.filter(e=>!e.hop&&gySx(e).length<e.st);h.className='gyhero pagar';
-    h.innerHTML=`<div class="gyhh"><div><h2>${esc(s.type||'Ditt pass')}</h2><ul class="gyskal"><li>${gam?`Passet från ${esc(gyD(dkey(new Date(s.start))))} är inte avslutat. Allt du loggade finns kvar.`:`Pågår sedan ${new Date(s.start).toLocaleTimeString('sv-SE',{hour:'2-digit',minute:'2-digit'})}. ${gyKlara()} set klara.`}</li>${kvar.length?`<li>Kvar: ${esc(gyOch(gyLc(kvar.slice(0,3).map(e=>e.n))))}${kvar.length>3?' med mera':''}.</li>`:''}</ul></div>${gyKropp2(gyPassV(s.ex.map(e=>[e.n,e.st])))}</div>
+  if(s){const gam=Date.now()-gySistT(s)>4*36e5,kvar=s.ex.filter(e=>!e.hop&&gySx(e).length<e.st),tot=s.ex.reduce((a,e)=>a+(e.hop?gySx(e).length:Math.max(e.st,gySx(e).length)),0),nx=s.ex[s.i]&&!gyFardig(s.ex[s.i])?s.ex[s.i]:kvar[0];h.className='gyhero pagar';
+    h.innerHTML=`<h2>${esc(s.type||'Ditt pass')}</h2><p class="gyskal">${gam?`Passet från ${esc(gyD(dkey(new Date(s.start))))} är inte avslutat. Allt du loggade finns kvar.`:`Pågår sedan ${new Date(s.start).toLocaleTimeString('sv-SE',{hour:'2-digit',minute:'2-digit'})}. ${gyKlara()} av ${tot} set klara.`}</p>
+      <i class="gymat" aria-hidden="true"><b style="width:${tot?gyKlara()/tot*100:0}%"></b></i>${nx?`<div class="gynx">${gyBild(nx.n)}<p><span>Nu</span><b>${esc(nx.n)}</b><span>Set ${gySx(nx).length+1} av ${Math.max(nx.st,gySx(nx).length+1)}</span></p></div>`:''}
       <button type="button" class="pri gystor" data-gy="live">Fortsätt passet</button><div class="gyalt">${gyKlara()?'<button type="button" data-gy="avsluta">Avsluta och spara</button>':''}<button type="button" data-gy="avbryt">Avbryt passet</button></div>`}
-  else{const D=gyIdag(ix),v=D.val,vil=D.lage!=='pass';h.className='gyhero'+(vil?' lugn':'');const sist=ix.P.at(-1),V=gyPassV(v.ex);
-    h.innerHTML=`<div class="gyhh"><div><h2>${esc(D.lage==='klart'?'Klart för i dag':D.lage==='vila'?'Vila i dag':v.namn)}</h2><ul class="gyskal">${(D.lage==='klart'?[`${sist.type||'Passet'}: ${gySets(sist.w)} set${sist.rek.length?`, ${sist.rek.length} rekord`:''}. Vila är när kroppen bygger.`]:D.skal).map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>${gyKropp2(D.lage==='klart'?gyVolV(sist.mus,6):vil?{}:V)}</div>`
-      +(vil?`<div class="gyalt"><span>Vill du träna ändå?</span>${[v,...D.andra].map(m=>`<button type="button" data-tpl="${esc(m.namn)}">${esc(m.namn)}</button>`).join('')}</div>`
-      :`<ol class="gyplan">${gyPlan(v.ex).map(e=>`<li><span>${esc(e.n)}</span><b>${e.st} × ${gyRr(e.lo,e.hi,e.x)}</b><i>${e.kg?gyKg(e.kg)+' kg':e.f||e.x.u==='V'?'kroppsvikt':'välj lätt'}</i></li>`).join('')}</ol><button type="button" class="pri gystor" data-tpl="${esc(v.namn)}" id="gyGo">Starta pass</button><div class="gyalt"><span>Eller</span>${D.andra.map(m=>`<button type="button" data-tpl="${esc(m.namn)}">${esc(m.namn)}</button>`).join('')}<button type="button" data-gy="tomt">Eget pass</button></div>${gyHur('Vi väger ihop vila, veckans set och hur länge sedan du körde passet. Det är en uppskattning och ett förslag, välj fritt.')}`)}
-  gyVeckaV(ix);gyList();gyTplR();$('#gyAuto').checked=!!S.gymAuto;$('#gyHemma').checked=!!S.gym.hemma}
+  else{const D=gyIdag(ix),v=D.val,vil=D.lage!=='pass',sist=ix.P.at(-1),V=gyPassV(v.ex),pl=gyPlan(v.ex);h.className='gyhero'+(vil?' lugn':'');
+    const skal=D.lage==='klart'?[`${sist.type||'Passet'}: ${gySets(sist.w)} set${sist.rek.length?`, ${sist.rek.length} rekord`:''}. Vila är när kroppen bygger.`]:D.skal;
+    h.innerHTML=`<div class="gyhh"><div><h2>${esc(D.lage==='klart'?'Klart för i dag':D.lage==='vila'?'Vila i dag':v.namn)}</h2>${vil?'':`<p class="gymeta">${v.ex.length} övningar, ${pl.reduce((a,e)=>a+e.st,0)} set, ca ${gpMin(pl.map(e=>[e.n,e.st,e.lo,e.hi,e.uni]))} min</p>`}<ul class="gyskal">${skal.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>${gyKropp2(D.lage==='klart'?gyVolV(sist.mus,6):vil?{}:V)}</div>`
+      +(vil?`<div class="gyalt"><span>Vill du träna ändå?</span>${[v,...D.andra].slice(0,2).map(m=>`<button type="button" data-tpl="${esc(m.namn)}">${esc(m.namn)}</button>`).join('')}</div>`
+      :`<ol class="gyplan" tabindex="0" aria-label="Övningar i passet">${pl.map(e=>`<li><button type="button" data-gy="ovn" data-n="${esc(e.n)}">${gyBild(e.n)}<b>${esc(e.n)}</b><span>${e.st} × ${gyRr(e.lo,e.hi,e.x)}</span><em>${e.kg?gyKg(e.kg)+' kg':e.f||e.x.u==='V'?'kroppsvikt':'välj lätt'}</em></button></li>`).join('')}</ol><button type="button" class="pri gystor" data-tpl="${esc(v.namn)}" id="gyGo">Starta pass</button>`)}
+  $('#gyV-trana .gyandra').hidden=!!s;gyVeckaV(ix);gyList();gyTplR();$('#gyAuto').checked=!!S.gymAuto;$('#gyHemma').checked=!!S.gym.hemma}
 const gyVolV=(mus,full)=>Object.fromEntries(Object.entries(mus).map(([g,n])=>[g,Math.min(1,.25+.75*n/full)]));
 const gyPassV=ex=>gyVolV(gyMallSet(ex),4);
 $('#gyV-trana').addEventListener('click',e=>{const b=e.target.closest('[data-tpl]');if(b){const t=gyTpls().find(t=>t[0]===b.dataset.tpl);if(t)gyStarta(t[0],t[1])}});
 function gyVeckaV(ix){const goal=gyMal(),v=ix.V.get(ix.mv),n=v?.dagar.size||0,pa=S.gym.paus||[],paus=pa.includes(ix.mv);$('#gyGoal').value=goal;
-  $('#gyVk').innerHTML=`<p class="gyvn"><b>${n}</b> av ${goal} pass${paus?' (paus)':n>=goal?', målet är nått':''}</p><ol class="gydag" aria-label="Veckans dagar">${['M','T','O','T','F','L','S'].map((t,i)=>{const d=addDays(ix.mv,i),k=v?.dagar.has(d);return`<li class="${k?'k':''}${d===ix.tk?' nu':''}"><span aria-hidden="true">${t}</span>${k?gyI(GYI.bock,18):''}<em class="gysr">${['Måndag','Tisdag','Onsdag','Torsdag','Fredag','Lördag','Söndag'][i]}${k?': tränat':''}</em></li>`}).join('')}</ol>`;
+  $('#gyVk').innerHTML=`<p class="gyvn"><b>${n}</b> av ${goal} pass${paus?', paus':n>=goal?', klart':''}</p><ol class="gydag" aria-label="Veckans dagar">${['M','T','O','T','F','L','S'].map((t,i)=>{const d=addDays(ix.mv,i),k=v?.dagar.has(d);return`<li class="${k?'k':''}${d===ix.tk?' nu':''}"><span aria-hidden="true">${t}</span><em class="gysr">${['Måndag','Tisdag','Onsdag','Torsdag','Fredag','Lördag','Söndag'][i]}${k?': tränat':''}</em></li>`}).join('')}</ol>`;
   const dagar=new Set(ix.P.slice(-120).map(p=>p.date)),st=pdate(addDays(ix.mv,-105)),c=[];for(let i=0;i<112;i++){const d=new Date(st);d.setDate(st.getDate()+i);const k=dkey(d);c.push(k>ix.tk?'<i style="visibility:hidden"></i>':`<i class="${dagar.has(k)?'l3':''}${k===ix.tk?' t':''}"></i>`)}$('#gyHeat').innerHTML=c.join('');
   $('#gyWeek').textContent=gyJamn(ix).t;$('#gyPaus').textContent=paus?'Veckan är paus. Ta bort paus':'Paus den här veckan';$('#gyPaus').setAttribute('aria-pressed',paus)}
 // Jämnhet: veckor som nådde målet av de senaste 8 hela veckorna, pausveckor räknas inte (D)
@@ -4566,15 +4617,16 @@ GYA.kanna=()=>{const om=S.gym.om?.date===today()?S.gym.om.g:[];gyBlad('Hur känn
   <h3>Ont?</h3>${GYONT}`)};
 const GYONT=`<p>Ont är inte samma sak som trött. Vid smärta i en led, skarp smärta eller smärta som ökar: låt bli övningen. Prata med idrottslärare, skolsköterska eller ring 1177. Värk som varar mer än en vecka eller blir värre: kontakta vårdcentral.</p><p class="gyakut">Bröstsmärta, svimning, plötslig svaghet eller mycket mörk urin: avbryt. Ring 1177, vid akut fara 112.</p>`;
 GYA.om=b=>{const o=S.gym.om?.date===today()?S.gym.om.g:[],g=b.dataset.g,n=o.includes(g)?o.filter(x=>x!==g):[...o,g];S.gym.om={date:today(),g:n};gySpar();b.setAttribute('aria-pressed',n.includes(g));gyVisa(gyUi.lage)};
-function gyTplR(){const p=gyProgP(),k=([n,ex])=>`<button type="button" data-tpl="${esc(n)}"><b>${esc(n)}</b><span>${esc(ex.slice(0,3).map(e=>e[0]).join(', '))}${ex.length>3?' …':''}</span></button>`;
-  $('#gyTpl').innerHTML=p.map(k).join('')+GYT.map(k).join('');
-  $('#gyProgI').innerHTML=gpVy()}
+function gyTplR(){const k=([n,ex])=>`<button type="button" data-tpl="${esc(n)}">${gyKropp2(gyPassV(ex))}<b>${esc(n)}</b><span>${ex.length} övningar</span></button>`;
+  $('#gyTpl').innerHTML=`<button type="button" class="ny" data-gy="tomt">${gyI(GYI.plus,34)}<b>Eget pass</b><span>Välj själv</span></button>`+[...gyProgP(),...GYT].map(k).join('')}
+function gyProgV(){const har=!!gyProgP().length,d=$('#gyAiD');$('#gyProgI').innerHTML=gpVy();d.querySelector('summary').textContent=har?'Bygg ett nytt program':'Bygg ditt program';if(!har&&!$('#gyAOut').textContent)d.open=true}
+GYA.verktyg=()=>{$('#gyPB').value=gyStang();$('#gyToolD').showModal();$('#gyToolT').focus()};
 GYA.progbort=()=>{const f=S.gym.prog;delete S.gym.prog;gySpar();gyRender();gySag('Programmet är borttaget.',()=>{S.gym.prog=f;gySpar();gyRender()})};
 let gyAll=false;
-function gyList(){const ix=gyIx(),L=[...ix.P].reverse().concat(ix.utan),el=$('#gyList'),show=gyAll?L:L.slice(0,4);
+function gyList(){const ix=gyIx(),L=[...ix.P].reverse().concat(ix.utan),el=$('#gyList'),show=gyAll?L:L.slice(0,3);
   if(!L.length){el.innerHTML='<p class="gytom">Här hamnar dina pass. Har du redan tränat? Tryck på Logga i efterhand.</p>';return}
-  el.innerHTML=show.map(p=>{const rn=gyRekN(p);return`<details class="gyw"><summary><b>${esc(p.type||'Pass')}</b><time>${p.date?esc(new Date(p.date+'T12:00').toLocaleDateString('sv-SE',{weekday:'short',day:'numeric',month:'short',...(p.date.slice(0,4)===ix.tk.slice(0,4)?{}:{year:'numeric'})})):'Utan datum'}</time><span class="gywt">${gySets(p.w)} set${p.min?' · '+gyHm(p.min):''}${p.vol?` · ${nf(p.vol,0)} kg`:''}</span>${rn.length?`<span class="gytag gypr">${rn.length} rekord</span>`:''}</summary><div class="in"><table class="gypt">${p.ex.map(e=>`<tr><th>${esc(e.n)}${e.uni?' <span class="mute">per sida</span>':''}${rn.includes(e.n)?' <span class="gypr2">rekord</span>':''}</th><td>${e.sets.map(s=>`<span>${s.kg?gyKg(s.kg)+'×':''}${s.r}${e.x.tid?' s':''}</span>`).join(' ')}</td></tr>`).join('')}</table>${p.id?`<div class="row"><button type="button" data-gy="igen" data-w="${esc(p.id)}">Kör samma pass igen</button><button type="button" data-gy="redigera" data-w="${esc(p.id)}">Redigera</button><button type="button" data-gy="tabort" data-w="${esc(p.id)}">Ta bort</button></div>`:''}</div></details>`}).join('')
-    +(L.length>4?`<button type="button" data-gy="alla">${gyAll?'Visa färre':`Visa alla ${L.length} pass`}</button>`:'')}
+  el.innerHTML=show.map(p=>{const rn=gyRekN(p);return`<details class="gyw"><summary>${gyBild(p.ex[0]?.n||'')}<b>${esc(p.type||'Pass')}</b><time>${p.date?esc(new Date(p.date+'T12:00').toLocaleDateString('sv-SE',{weekday:'short',day:'numeric',month:'short',...(p.date.slice(0,4)===ix.tk.slice(0,4)?{}:{year:'numeric'})})):'Utan datum'}</time><span class="gywt">${gySets(p.w)} set${p.min?' · '+gyHm(p.min):''}${p.vol?` · ${nf(p.vol,0)} kg`:''}</span>${rn.length?`<span class="gytag gypr">${rn.length} rekord</span>`:''}</summary><div class="in"><table class="gypt">${p.ex.map(e=>`<tr><th>${esc(e.n)}${e.uni?' <span class="mute">per sida</span>':''}${rn.includes(e.n)?' <span class="gypr2">rekord</span>':''}</th><td>${e.sets.map(s=>`<span>${s.kg?gyKg(s.kg)+'×':''}${s.r}${e.x.tid?' s':''}</span>`).join(' ')}</td></tr>`).join('')}</table>${p.id?`<div class="row"><button type="button" data-gy="igen" data-w="${esc(p.id)}">Kör samma pass igen</button><button type="button" data-gy="redigera" data-w="${esc(p.id)}">Redigera</button><button type="button" data-gy="tabort" data-w="${esc(p.id)}">Ta bort</button></div>`:''}</div></details>`}).join('')
+    +(L.length>3?`<button type="button" data-gy="alla">${gyAll?'Visa färre':`Visa alla ${L.length} pass`}</button>`:'')}
 GYA.alla=()=>{gyAll=!gyAll;gyList()};
 const gyFinn=b=>gyW().find(x=>x?.id===b.dataset.w);
 GYA.redigera=b=>{const w=gyFinn(b);if(w)gyFOppna(JSON.parse(JSON.stringify(w)))};
@@ -4628,7 +4680,7 @@ function gySugH(e){if(!e.n.trim())return'';const x=gyInfo(e.n),g=gyForslag(e,gyI
   if(x.t)o.push(`<span class="mute">${esc(x.t)}.</span>`);return o.join('<br>')}
 
 /* ---------- Pågående pass: S.gymNu={id,start,type,i,ex:[{n,uni,rr,st,sets:[{kg,r,rir,t,upp?}],nu?:{kg,r},hop?,ont?}],vila?:{slut,sek}}. Sparas vid varje tryck. ---------- */
-const gyLEl=$('#gyLive');let gyRed=null,gyOv=false,gyLas=null,gyLN=0;// gyRed = index på set som ändras, gyLas = skärmen hålls tänd
+const gyLEl=$('#gyLive');let gyRed=null,gyOv=false,gyLas=null;// gyRed = index på set som ändras, gyLas = skärmen hålls tänd
 function gyLaga(){const s=S.gymNu;if(!s)return;if(typeof s!=='object'||!Array.isArray(s.ex)||!s.start){S.gymNu=null;return}
   s.ex=s.ex.filter(e=>e&&e.n);for(const e of s.ex){if(!Array.isArray(e.sets))e.sets=[];e.st=Math.max(1,+e.st||3);if(!Array.isArray(e.rr))e.rr=gyInfo(e.n).tid?[30,60]:[8,12]}s.i=Math.max(0,Math.min(s.ex.length-1,+s.i||0))}
 const gyLEx=(n,st,lo,hi,uni,rir,vila,_,ss)=>{const p=gyPlan([[n,+st||3,+lo||8,+hi||12,uni,rir]])[0];return{n,uni:p.uni,rr:[p.lo,p.hi],st:p.st,sets:[],...(rir!=null?{mal:+rir}:{}),...(vila>0?{vila:+vila}:{}),...(ss?{ss}:{})}};
@@ -4655,31 +4707,36 @@ function gyPlH(kg){const b=gyStang();if(kg==null)return'';if(kg<b)return`<p clas
 const gyVarm=(kg,bar=gyStang())=>(bar?[[0,10]]:[]).concat([[.4,8],[.6,5],[.8,3]]).map(([p,r])=>({kg:Math.max(bar,r25(kg*p)),r})).filter((x,i,a)=>x.kg>0&&x.kg<kg&&(!i||x.kg>a[i-1].kg));
 const gyRIR=['0','1','2','3','4'],gyRirB=(e,l,gy,nr)=>gyRIR.map(k=>{const m=e.mal!=null?+k===Math.min(4,e.mal):k>0&&k<4;return`<button type="button" data-gy="${gy}" data-v="${k}" class="${m?'m':''}" aria-label="${nr}${k==='4'?'4 eller fler':k} reps kvar${m?', målet':''}"${gy==='rir'?` aria-pressed="${String(l.rir)===k||k==='0'&&l.rir==='F'}"`:''}><b>${k==='4'?'4+':k}</b><span>${k==='0'?'max':m?'mål':k==='4'?'lätt':''}</span></button>`}).join('');
 function gyLRita(){const s=S.gymNu;if(!s)return;const e=gyE(),mid=gyLEl.querySelector('.gylm'),sy=mid&&mid.dataset.i==s.i?mid.scrollTop:0;gyLEl.className='gydlg gylive'+(gyOv?' ov':'');
-  const topp=`<div class="gylt"><button type="button" class="gyik" data-gy="mini" aria-label="Minimera, passet fortsätter">${gyI(GYI.ner)}</button><p><b>${esc(s.type||'Pass')}</b><span id="gyLTid"></span></p><button type="button" class="gyovb" data-gy="ov" aria-expanded="${gyOv}" aria-controls="gyLO">${gyI(GYI.lista,20)}<span>${s.ex.filter(gyFardig).length}/${s.ex.length}</span><em class="gysr">övningar klara, visa hela passet</em></button></div>`;
+  const topp=`<div class="gylt"><button type="button" class="gyik" data-gy="mini" aria-label="Minimera, passet fortsätter">${gyI(GYI.ner)}</button><div class="gyltm"><p><b>${esc(s.type||'Pass')}</b><span id="gyLTid"></span></p><div class="gyv" id="gyV" hidden><button type="button" data-gy="vminus" aria-label="15 sekunder mindre vila">−15</button><b id="gyLV" role="timer" aria-label="Vila kvar" aria-live="off"></b><button type="button" data-gy="vplus" aria-label="15 sekunder mer vila">+15</button><button type="button" data-gy="vskip" aria-label="Hoppa över vilan">${gyI(GYI.fram,20)}</button></div></div><button type="button" class="gyovb" data-gy="ov" aria-expanded="${gyOv}" aria-controls="gyLO">${gyI(GYI.lista,20)}<span>${s.ex.filter(gyFardig).length}/${s.ex.length}</span><em class="gysr">övningar klara, visa hela passet</em></button><i id="gyVb" hidden></i></div>
+    ${s.ex.length>1?`<ol class="gyband" aria-label="Övningarna i passet">${s.ex.map((y,i)=>{const k=gyKl(y).length;return`<li><button type="button" data-gy="gatill" data-i="${i}" class="${i===s.i?'akt':''}${gyFardig(y)?' k':''}${y.hop?' hop':''}"${i===s.i?' aria-current="step"':''} aria-label="${esc(y.n)}, ${y.hop?'överhoppad':`${k} av ${y.st} set`}">${gyBild(y.n)}${gyFardig(y)&&!y.hop?`<em>${gyI(GYI.bock,16)}</em>`:''}<s><b style="width:${Math.min(100,k/y.st*100)}%"></b></s></button></li>`}).join('')}</ol>`:''}`;
   let mitt,fot;
   if(!e){mitt='<div class="gylm gylt0"><h2>Tomt pass</h2><p>Lägg till en övning så är du igång.</p></div>';fot='<button type="button" class="pri gystor" id="gyMain" data-gy="lagg">Lägg till övning</button>'}
   else{const x=gyInfo(e.n),f=gyFs(e),K=gyKl(e),v=gyNuV(e),red=gyRed!=null,klar=gyFardig(e)&&!red,forra=f?.q.sets||[],nx=gyNasta(),tids=x.tid,kgT=(x.u==='V'?'Extravikt':'Vikt')+(e.uni?' per sida':x.u==='H'?' per hantel':'');
     const nr=red?(e.sets[gyRed].upp?'uppvärmning':'set '+(gyKl({sets:e.sets.slice(0,gyRed+1)}).length)):'set '+(K.length+1);
-    const rad=Array.from({length:Math.max(e.st,K.length)},(_,j)=>{const g=K[j],l=forra[j],ti=g?e.sets.indexOf(g):-1,akt=red?ti===gyRed:j===K.length&&!e.hop,t=g?gySetT(g,x):akt&&v.kg!=null?gySetT(v,x):'';
-      return`<li class="${g?'k':''}${akt?' akt':''}">${g?`<button type="button" data-gy="setred" data-j="${ti}" aria-label="Ändra set ${j+1}: ${t}">`:'<div>'}<span class="n">${g?gyI(GYI.bock,16):j+1}</span><span class="f">${l?gySetT(l,x):'–'}</span><span class="d"${akt&&!g?' id="gyRad"':''}>${t}${g?.rir!==''&&g?`<small>${gyRirT(g.rir)} kvar</small>`:''}</span>${g?'</button>':'</div>'}</li>`}).join('');
+    const rad=Array.from({length:Math.max(e.st,K.length)},(_,j)=>{const g=K[j],l=forra[j],ti=g?e.sets.indexOf(g):-1,akt=red?ti===gyRed:j===K.length&&!e.hop,t=g?gySetT(g,x):akt&&v.kg!=null?gySetT(v,x):'',df=g&&l?gySkillnad(g,l,tids):null;
+      return`<li class="${g?'k':''}${akt?' akt':''}">${g?`<button type="button" data-gy="setred" data-j="${ti}" aria-label="Ändra set ${j+1}: ${t}">`:'<div>'}<span class="n">${g?gyI(GYI.bock,16):j+1}</span><span class="f">${l?gySetT(l,x):'–'}</span><span class="d"${akt&&!g?' id="gyRad"':''}>${t}${g?.rir!==''&&g?`<small>${gyRirT(g.rir)} kvar</small>`:''}</span><span class="df${df?.upp?' upp':''}">${df?(df.upp?gyI(GYI.upp,15):'')+df.t:''}</span>${g?'</button>':'</div>'}</li>`}).join('');
     const varm=!K.length&&!red&&(e.varm||x.u==='S'&&gyFler(x)&&s.ex.slice(0,s.i).filter(y=>gyInfo(y.n).p[0]===x.p[0]).length===0)&&v.kg>(x.u==='S'?gyStang():0)&&x.u!=='V'?gyVarm(v.kg,x.u==='S'?gyStang():0):[],vk=e.sets.filter(y=>y.upp).length;
-    mitt=`<div class="gylm" data-i="${s.i}"><div class="gyln"><h2 id="gyLN" tabindex="-1">${esc(e.n)}</h2><p>${e.st} set × ${gyRr(e.rr[0],e.rr[1],x)}${x.p.length?` · ${esc(gyOch(gyLc(x.p)))}`:''}${e.uni?' · en sida i taget':''}${gyPar(e)?` · superset med ${esc(gyPar(e).n.toLowerCase())}`:''}</p></div>
-      <div class="gylk"><button type="button" data-gy="teknik">Teknik</button><button type="button" data-gy="byt"${e.ont?' disabled':''}>Byt</button><button type="button" data-gy="ont">Ont</button><button type="button" data-gy="mer">Mer</button></div>
+    mitt=`<div class="gylm" data-i="${s.i}"><div class="gyln"><button type="button" class="gybk" data-gy="teknik" aria-label="Visa tekniken i 3D">${gyBild(e.n)}<em>${gyI(GYI.spela,18)}</em></button><div><h2 id="gyLN" tabindex="-1">${esc(e.n)}</h2><p>${e.st} × ${gyRr(e.rr[0],e.rr[1],x)}${x.p.length?`, ${esc(gyOch(x.p).toLowerCase())}`:''}${e.uni?', en sida i taget':''}${gyPar(e)?`, superset med ${esc(gyPar(e).n.toLowerCase())}`:''}</p></div></div>
+      <div class="gylk"><button type="button" data-gy="byt"${e.ont?' disabled':''}>${gyI(GYI.byt,20)}Byt</button><button type="button" data-gy="ont">${gyI(GYI.ont,20)}Ont</button><button type="button" data-gy="mer">${gyI(GYI.mer,20)}Mer</button></div>
       ${x.s==='V'||x.s&&!e.uni?`<div class="gyseg" role="group" aria-label="Båda sidor eller en i taget">${[['','Båda samtidigt'],['1','En sida i taget']].map(([k,t])=>`<button type="button" data-gy="uni" data-v="${k}" class="${!!k===!!e.uni?'on':''}" aria-pressed="${!!k===!!e.uni}">${t}</button>`).join('')}</div>`:''}
       <p class="gyltip${f?.skal==='hoj'?' hoj':''}">${esc(e.hop?(e.ont?'Borttagen i dag. Vila den och prata med någon om det inte går över.':'Överhoppad. Du kan ta med den igen under Mer.'):K.length>=e.st?`Alla ${e.st} set klara.`:f?f.text:gyHalv(e,x)!=null?'Första gången en sida i taget. Börja runt halva vikten, med din svagare sida, och gör lika många på den andra.':tids?'Första gången. Sluta innan formen släpper.':x.u==='V'?'Första gången. Gör så många du klarar med bra teknik.':`Första gången. Välj en vikt du klarar ${Math.max(10,e.rr[0])}–15 gånger utan att det tar stopp.`)}</p>
-      <ol class="gyrad"><li class="h" aria-hidden="true"><div><span>Set</span><span>Förra gången</span><span>I dag</span></div></li>${rad}</ol>
+      <ol class="gyrad"><li class="h" aria-hidden="true"><div><span>Set</span><span>Sist</span><span>I dag</span><span></span></div></li>${rad}</ol>
       ${varm.length?`<div class="gyvarm"><span>Värm upp</span>${varm.map((y,j)=>`<button type="button" data-gy="varm" data-kg="${y.kg}" data-r="${y.r}" class="${j<vk?'k':''}" ${j<vk?'disabled':''}>${j<vk?gyI(GYI.bock,16):''}${gyKg(y.kg)}×${y.r}</button>`).join('')}</div>`:''}
-      ${klar?'':`<div class="gysteg"><div class="gyst1" role="group" aria-label="${kgT}"><button type="button" data-st="kg" data-d="-1" aria-label="Mindre vikt">${gyI(GYI.minus,30)}</button><label><input id="gyIkg" inputmode="decimal" autocomplete="off" value="${v.kg==null?'':gyKg(v.kg)}" placeholder="–" aria-label="${kgT} i kg"><span>${kgT}, kg</span></label><button type="button" data-st="kg" data-d="1" aria-label="Mer vikt">${gyI(GYI.plus,30)}</button></div><div id="gyPl">${x.u==='S'?gyPlH(v.kg):''}</div>
-      <div class="gyst1" role="group" aria-label="${tids?'Sekunder':'Reps'}"><button type="button" data-st="r" data-d="-1" aria-label="${tids?'Kortare tid':'Färre reps'}">${gyI(GYI.minus,30)}</button><label><input id="gyIr" inputmode="numeric" autocomplete="off" value="${v.r}" aria-label="${tids?'Sekunder':'Reps'}"><span>${tids?'Sekunder':'Reps'}</span></label><button type="button" data-st="r" data-d="1" aria-label="${tids?'Längre tid':'Fler reps'}">${gyI(GYI.plus,30)}</button></div></div>`}</div>`;
-    const l=red?e.sets[gyRed]:null,NR=nr[0].toUpperCase()+nr.slice(1),fr=!tids&&(red?!l.upp:!klar)?`<div class="gyfr" role="group" aria-labelledby="gyFrT"><p id="gyFrT">${red?'Hur många till hade du orkat? (RIR)':`<b>${NR} klart?</b> Hur många till hade du orkat? (RIR)`}</p>${gyRirB(e,l,red?'rir':'klart',red?'':NR+' klart, ')}</div>`:'';
-    fot=`<div class="gyv" id="gyV" hidden><div class="gyvt"><span>Vila</span><b id="gyLV" role="timer" aria-live="off"></b></div><button type="button" data-gy="vplus">+30 s</button><button type="button" data-gy="vskip">Hoppa över</button><i id="gyVb"></i></div>${fr}`
+      </div>`;
+    const st1=(f,namn,id,mode,val,mi,pl)=>`<div class="gyst1" role="group" aria-label="${namn}"><label><span>${namn}${f==='kg'?', kg':''}</span><input id="${id}" inputmode="${mode}" autocomplete="off" value="${val}" placeholder="–" aria-label="${namn}${f==='kg'?' i kg':''}"></label><button type="button" data-st="${f}" data-d="-1" aria-label="${mi}">${gyI(GYI.minus,28)}</button><button type="button" data-st="${f}" data-d="1" aria-label="${pl}">${gyI(GYI.plus,28)}</button></div>`,
+      steg=klar?'':`<div class="gysteg">${st1('kg',kgT,'gyIkg','decimal',v.kg==null?'':gyKg(v.kg),'Mindre vikt','Mer vikt')}${st1('r',tids?'Sekunder':'Reps','gyIr','numeric',v.r,tids?'Kortare tid':'Färre reps',tids?'Längre tid':'Fler reps')}<div id="gyPl">${x.u==='S'?gyPlH(v.kg):''}</div></div>`;
+    const l=red?e.sets[gyRed]:null,NR=nr[0].toUpperCase()+nr.slice(1),fr=!tids&&(red?!l.upp:!klar)?`<div class="gyfr" role="group" aria-labelledby="gyFrT"><p id="gyFrT">${red?'Reps du hade kvar (RIR):':`<b>${NR} klart?</b> Reps du hade kvar (RIR):`}</p>${gyRirB(e,l,red?'rir':'klart',red?'':NR+' klart, ')}</div>`:'';
+    fot=steg+fr
       +(red?`<div class="gydub"><button type="button" data-gy="setbort">Ta bort</button><button type="button" class="pri gystor" id="gyMain" data-gy="setspar">Spara ${nr}</button></div>`
       :klar?`<div class="gydub"><button type="button" data-gy="extra">${e.hop?'Ta med igen':'Ett set till'}</button>${nx<0?'<button type="button" class="pri gystor" id="gyMain" data-gy="avsluta">Avsluta passet</button>':`<button type="button" class="pri gystor" id="gyMain" data-gy="gatill" data-i="${nx}"><span>Nästa</span> ${esc(s.ex[nx].n)}</button>`}</div>`
       :`<button type="button" class="${fr?'gyutan':'pri gystor'}" id="gyMain" data-gy="klart">${NR} klart${fr?', utan RIR':''}</button>`)}
-  const lo=`<aside class="gylo" id="gyLO" aria-label="Hela passet"><div class="gybh"><h2 tabindex="-1">Hela passet</h2><button type="button" class="gyik gyovx" data-gy="ov" aria-label="Stäng översikten">${gyI(GYI.kryss)}</button></div><ol>${s.ex.map((y,i)=>`<li class="${i===s.i?'akt':''}${gyFardig(y)?' k':''}"><button type="button" class="gylog" data-gy="gatill" data-i="${i}"${i===s.i?' aria-current="step"':''}><b>${esc(y.n)}</b><span>${y.hop?(y.ont?'Borttagen, ont':'Överhoppad'):`${gyKl(y).length} av ${y.st} set`}</span></button><button type="button" class="gyik" data-gy="flytta" data-i="${i}" data-d="-1"${i?'':' disabled'} aria-label="Flytta upp ${esc(y.n)}">${gyI(GYI.upp,20)}</button><button type="button" class="gyik" data-gy="flytta" data-i="${i}" data-d="1"${i<s.ex.length-1?'':' disabled'} aria-label="Flytta ner ${esc(y.n)}">${gyI(GYI.ner,20)}</button><button type="button" class="gyik" data-gy="exbort" data-i="${i}" aria-label="Ta bort ${esc(y.n)}">${gyI(GYI.kryss,18)}</button></li>`).join('')}</ol><button type="button" class="gyadd" data-gy="lagg">Lägg till övning</button><div class="gyfot"><button type="button" data-gy="avsluta">Avsluta passet</button><button type="button" class="gytxt" data-gy="avbryt">Avbryt utan att spara</button></div></aside>`;
+  const lo=`<aside class="gylo" id="gyLO" aria-label="Hela passet"><div class="gybh"><h2 tabindex="-1">Hela passet</h2><button type="button" class="gyik gyovx" data-gy="ov" aria-label="Stäng översikten">${gyI(GYI.kryss)}</button></div><ol>${s.ex.map((y,i)=>`<li class="${i===s.i?'akt':''}${gyFardig(y)?' k':''}"><button type="button" class="gylog" data-gy="gatill" data-i="${i}"${i===s.i?' aria-current="step"':''}>${gyBild(y.n)}<b>${esc(y.n)}</b><span>${y.hop?(y.ont?'Borttagen, ont':'Överhoppad'):`${gyKl(y).length} av ${y.st} set`}</span></button><button type="button" class="gyik" data-gy="flytta" data-i="${i}" data-d="-1"${i?'':' disabled'} aria-label="Flytta upp ${esc(y.n)}">${gyI(GYI.upp,20)}</button><button type="button" class="gyik" data-gy="flytta" data-i="${i}" data-d="1"${i<s.ex.length-1?'':' disabled'} aria-label="Flytta ner ${esc(y.n)}">${gyI(GYI.ner,20)}</button><button type="button" class="gyik" data-gy="exbort" data-i="${i}" aria-label="Ta bort ${esc(y.n)}">${gyI(GYI.kryss,18)}</button></li>`).join('')}</ol><button type="button" class="gyadd" data-gy="lagg">Lägg till övning</button><div class="gyfot"><button type="button" data-gy="avsluta">Avsluta passet</button><button type="button" class="gytxt" data-gy="avbryt">Avbryt utan att spara</button></div></aside>`;
   gyLEl.innerHTML=`<div class="gyl1">${topp}${mitt}<div class="gylf">${fot}</div></div>${lo}<p class="gytoast" id="gyLMsg" role="status"></p>`;const m=gyLEl.querySelector('.gylm');gyRUpd();gyLTick();
-  // Reglagen ska synas utan att man skrollar, även på en låg skärm. Rubriken ligger kvar överst.
-  if(m)m.scrollTop=m.querySelector('.gysteg')&&(!sy||S.gymNu.ex[S.gymNu.i].sets.length!==gyLN)?m.scrollHeight:sy;gyLN=e?.sets.length||0}
+  // Setet du är på ska synas i listan, och övningen du är på i bildremsan.
+  const syn=(q,b)=>{if(!b)return;const r=q.getBoundingClientRect(),k=b.getBoundingClientRect();if(k.bottom>r.bottom-8)q.scrollTop+=k.bottom-r.bottom+8;if(k.left<r.left+16)q.scrollLeft+=k.left-r.left-16;else if(k.right>r.right-16)q.scrollLeft+=k.right-r.right+16};
+  if(m){m.scrollTop=sy;syn(m,m.querySelector('.akt'))}const bd=gyLEl.querySelector('.gyband');if(bd)syn(bd,bd.querySelector('.akt').nextElementSibling||bd.querySelector('.akt'))}
+// Mot samma set förra gången. Mer visas i färg, mindre bara som text: ett sämre set är inget fel.
+const gySkillnad=(g,l,s)=>{const k=Math.round((g.kg-l.kg)*100)/100,r=g.r-l.r;return k?{upp:k>0,t:`${k>0?'+':'−'}${gyKg(Math.abs(k))} kg`}:r?{upp:r>0,t:`${r>0?'+':'−'}${Math.abs(r)} ${s?'s':Math.abs(r)>1?'reps':'rep'}`}:{t:'lika'}};
 const gyFokus=()=>$('#gyMain')?.focus({preventScroll:true});
 function gyLTick(){const o=$('#gyLTid');if(o&&S.gymNu)o.textContent=gyHm(Math.floor((Date.now()-S.gymNu.start)/6e4))||'nyss startat'}
 setInterval(()=>{if(gyLEl.open)gyLTick()},1e4);
@@ -4722,7 +4779,7 @@ GYA.byt=()=>{const e=gyE();gyValj('Byt ut '+e.n,n=>{const s=S.gymNu,i=s.i,ny=gyL
 let gyValjF=null;
 function gyValj(rub,f,lik){gyValjF=f;gyBlad(rub,`<input type="search" id="gyVQ" placeholder="Sök övning eller muskel" aria-label="Sök övning" autocomplete="off"><div id="gyVL" class="gyvl"></div>`,'hog');
   const rita=()=>{const q=$('#gyVQ').value.trim().toLowerCase(),ix=gyIx(),n=x=>ix.E.get(gyNyckel(x.n,false))?.pass.length||ix.E.get(gyNyckel(x.n,true))?.pass.length||0,p=x=>(lik&&x.p[0]===lik.p[0]?1000:0)+Math.min(999,n(x)),L=[...gyEgna(),...GYB].filter(x=>(!lik||x.n!==lik.n)&&(!q||q.split(/\s+/).every(w=>gySokT(x).includes(w)))).sort((a,b)=>p(b)-p(a)||0);
-    const eg=$('#gyVQ').value.trim();$('#gyVL').innerHTML=L.map(x=>`<button type="button" data-n="${esc(x.n)}"><b>${esc(x.n)}</b><span>${esc(gyOch(gyLc(x.p)))}${n(x)?` · ${n(x)} pass`:''}</span></button>`).join('')+(eg.length>1&&!L.some(x=>x.n.toLowerCase()===q)?`<button type="button" data-n="${esc(eg.slice(0,60))}"><b>Lägg till ”${esc(eg)}”</b><span>Egen övning</span></button>`:'')};
+    const eg=$('#gyVQ').value.trim();$('#gyVL').innerHTML=L.map(x=>`<button type="button" class="bi" data-n="${esc(x.n)}">${gyBild(x.n)}<b>${esc(x.n)}</b><span>${esc(gyOch(gyLc(x.p)))}${n(x)?` · ${n(x)} pass`:''}</span></button>`).join('')+(eg.length>1&&!L.some(x=>x.n.toLowerCase()===q)?`<button type="button" data-n="${esc(eg.slice(0,60))}"><b>Lägg till ”${esc(eg)}”</b><span>Egen övning</span></button>`:'')};
   $('#gyVQ').oninput=rita;$('#gyVL').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;$('#gySheet').close();gyValjF?.(b.dataset.n)};rita()}
 GYA.teknik=()=>gyOvnBlad(gyE().n);
 GYA.mer=()=>{const e=gyE(),x=gyInfo(e.n),k=e.n.toLowerCase(),se=S.gym?.steg?.[k]||'',v=S.gym?.vila?.[k]||'';
@@ -4752,7 +4809,7 @@ GYA.avsluta=async()=>{const s=S.gymNu;if(!s)return;if(!gyKlara()){if(!gyLEl.open
 function gySumma(w){const ix=gyIx(),p=ix.P.find(q=>q.w===w),f=ix.P.filter(q=>q!==p&&q.type===p.type&&q.d<=p.d).at(-1),d=(a,b,e)=>a===b?`lika ${e}`:`${nf(Math.abs(a-b),0)} ${e} ${a>b?'mer':'mindre'}`;gyOv=false;
   gyLEl.className='gydlg gylive slut';gyLEl.innerHTML=`<div class="gyl1"><div class="gylm gysumma"><h2 tabindex="-1" id="gySH">${esc(p.type||'Passet')} klart</h2>
     <dl class="gytal"><div><dt>Set</dt><dd>${gySets(w)}</dd></div><div><dt>Lyft</dt><dd>${nf(p.vol,0)}<small>kg</small></dd></div><div><dt>Tid</dt><dd>${w.min}<small>min</small></dd></div><div class="${p.rek.length?'rek':''}"><dt>Rekord</dt><dd>${p.rek.length}</dd></div></dl>
-    <div class="gysd"><div>${gyKropp2(gyVolV(p.mus,6))}</div><div>${p.rek.length?`<h3>Rekord i dag</h3><ul class="gyrek">${[...new Set(p.rek.map(r=>r.o))].map(o=>`<li><b>${esc(gyNamn(o))}</b><span>${p.rek.filter(r=>r.o===o).map(gyRekT).join('<br>')}</span></li>`).join('')}</ul>`:''}
+    <div class="gysd"><div>${gyKropp2(gyVolV(p.mus,6))}</div><div>${p.rek.length?`<h3>Rekord i dag</h3><ul class="gyrek">${[...new Set(p.rek.map(r=>r.o))].map(o=>`<li>${gyBild(o.n)}<b>${esc(gyNamn(o))}</b><span>${p.rek.filter(r=>r.o===o).map(gyRekT).join('<br>')}</span></li>`).join('')}</ul>`:''}
       <h3>Mot förra gången</h3><p>${f?`${esc(gyD(f.date))}: ${d(gySets(w),gySets(f.w),'set')}${p.vol&&f.vol?`, ${d(p.vol,f.vol,'kg lyft')}`:''}${f.min?`, ${d(w.min,f.min,'min')}`:''}.`:`Första gången du kör ${esc(p.type||'passet')}. Nästa gång jämför vi.`}</p>
       <h3>Muskler</h3><p>${Object.entries(p.mus).sort((a,b)=>b[1]-a[1]).map(([g,n])=>`${g} ${nf(n)}`).join(', ')||'–'} set</p></div></div>
     <fieldset class="gyrpe"><legend>Hur jobbigt var passet?</legend><div>${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button type="button" data-gy="rpe" data-v="${n}" data-w="${esc(w.id)}" aria-pressed="${w.rpe===n}">${n}</button>`).join('')}</div><p><span>Mycket lätt</span><span>Allt jag hade</span></p></fieldset></div>
@@ -4767,10 +4824,10 @@ function gyBeep(){gyLjud();try{[0,.25,.5].forEach(t=>{const o=gyAC.createOscilla
 function gyVilaStart(sek,slut=Date.now()+sek*1e3){gyEnd=slut;gyTot=sek;if(S.gymNu)S.gymNu.vila={slut,sek};$('#gyRMsg').textContent=`Vila ${gyMS(sek)}.`;clearInterval(gyTick);gyTick=setInterval(gyRUpd,250);gyRUpd()}
 function gyRest(sek){S.gymRest=sek;gyLjud();gyVilaStart(sek);save()}
 function gyRUpd(){const left=Math.max(0,Math.ceil((gyEnd-Date.now())/1e3)),t=gyMS(left),pa=gyEnd>0&&left>0;$('#gyRT').textContent=t;$('#gyPillT').textContent=t;$('#gyPill').hidden=!pa||location.hash!=='#gym'||gyLEl.open;
-  const v=$('#gyV');if(v){v.hidden=!pa;$('#gyLV').textContent=t;$('#gyVb').style.transform=`scaleX(${gyTot?Math.min(1,left/gyTot):0})`}
+  const v=$('#gyV');if(v){v.hidden=$('#gyVb').hidden=!pa;$('#gyLV').textContent=t;v.parentNode.classList.toggle('vilar',pa);$('#gyVb').style.transform=`scaleX(${gyTot?Math.min(1,left/gyTot):0})`}
   if(gyEnd&&!left){const sen=Math.round((Date.now()-gyEnd)/1e3);gyEnd=0;clearInterval(gyTick);if(S.gymNu?.vila){delete S.gymNu.vila;save()}$('#gyRMsg').textContent='Vilan är slut. Dags för nästa set!';if(sen<5)gyBeep();if(gyLEl.open&&S.gymNu)gySag(sen<60?'Vilan är slut. Dags för nästa set!':`Vilan tog slut för ${Math.round(sen/60)} min sedan. Kör när du är redo.`)}}
 function gyRStop(){gyEnd=0;clearInterval(gyTick);if(S.gymNu?.vila){delete S.gymNu.vila;save()}$('#gyRMsg').textContent='Timern är stoppad.';gyRUpd()}
-GYA.vplus=()=>{const l=Math.max(0,gyEnd-Date.now())+3e4;gyVilaStart(Math.max(gyTot,Math.ceil(l/1e3)),Date.now()+l);save()};GYA.vskip=()=>{gyRStop();gyFokus()};
+const gyVMer=ms=>{const l=gyEnd-Date.now()+ms;if(l<1e3)return GYA.vskip();gyVilaStart(Math.max(gyTot,Math.ceil(l/1e3)),Date.now()+l);save()};GYA.vplus=()=>gyVMer(15e3);GYA.vminus=()=>gyVMer(-15e3);GYA.vskip=()=>{gyRStop();gyFokus()};
 $$('#gyRestP [data-rest]').forEach(b=>b.onclick=()=>gyRest(+b.dataset.rest));$('#gyRStop').onclick=$('#gyPillX').onclick=gyRStop;
 $('#gyAuto').onchange=e=>{S.gymAuto=e.target.checked;save()};
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;if(gyEnd)gyRUpd();gyLTick()});
@@ -4831,7 +4888,7 @@ function gyMusBlad(g){const ix=gyIx(),s=gyMusSnitt(g,ix),nu=ix.V.get(ix.mv)?.mus
   gyBlad(g,`<dl class="gytal tre"><div><dt>Den här veckan</dt><dd>${nf(nu)}<small>set</small></dd></div><div><dt>Snitt 4 veckor</dt><dd>${s==null?'–':nf(s)}<small>set</small></dd></div><div><dt>Läge</dt><dd class="txt">${esc(gyVilaT(vila))}</dd></div></dl>
     <p class="gyrad1">${esc(rad)}</p><h3>Set per vecka</h3><div id="gyMd"></div>
     <h3>Senaste passet</h3><p>${sist?`${esc(gyD(sist.date))}, ${esc(sist.type||'pass')}: ${sist.ex.filter(e=>e.x.p.includes(g)||e.x.i.includes(g)).map(e=>`${esc(e.n)} ${e.arb.length} set`).join(', ')}.`:'Ingen övning för muskeln är loggad än.'}</p>
-    <h3>Övningar som träffar ${g.toLowerCase()}</h3><div class="gyvl">${egna.slice(0,6).map(o=>`<button type="button" data-gy="ovn" data-n="${esc(o.n)}"><b>${esc(gyNamn(o))}</b><span>${o.x.p.includes(g)?'huvudmuskel':'hjälper till'} · ${o.pass.length} pass</span></button>`).join('')+andra.map(x=>`<button type="button" data-gy="ovn" data-n="${esc(x.n)}"><b>${esc(x.n)}</b><span>${GYU[x.u]} · inte provad</span></button>`).join('')}</div>
+    <h3>Övningar som träffar ${g.toLowerCase()}</h3><div class="gyvl">${egna.slice(0,6).map(o=>`<button type="button" class="bi" data-gy="ovn" data-n="${esc(o.n)}">${gyBild(o.n)}<b>${esc(gyNamn(o))}</b><span>${o.x.p.includes(g)?'huvudmuskel':'hjälper till'} · ${o.pass.length} pass</span></button>`).join('')+andra.map(x=>`<button type="button" class="bi" data-gy="ovn" data-n="${esc(x.n)}">${gyBild(x.n)}<b>${esc(x.n)}</b><span>${GYU[x.u]} · inte provad</span></button>`).join('')}</div>
     ${gyHur('Varje arbetsset räknas helt för huvudmuskeln och halvt för hjälpmuskler. Zonerna kommer från studier på vuxna och är riktmärken.','set')}`);
   gyDia($('#gyMd'),{typ:'stapel',h:160,namn:'Set per vecka, '+g,pts:v.map((k,i)=>{const n=ix.V.get(k)?.mus[g]||0;return{x:i,y:n,hal:k===ix.mv,t:`<b>${nf(n)} set</b> veckan från ${esc(gyD(k))}${k===ix.mv?', pågår':''}`}}),xt:i=>gyD(v[i]),tab:{h:['Vecka från','Set'],r:v.map(k=>[gyD(k),nf(ix.V.get(k)?.mus[g]||0)]).reverse()}})}
 GYA.ovn=b=>gyOvnBlad(b.dataset.n);
@@ -4861,18 +4918,22 @@ const GYL={upp:['Ökar tydligt','upp'],oklart:['Ingen säker förändring än','
 const gySer=(o,fr)=>{if(o.ser?.fr===fr)return o.ser;const q=o.pass.filter(p=>p.d>=fr&&p.e);return o.ser={fr,q,t:fkTrend(q.map(p=>({d:p.d,v:p.e.v})))}};// trenden är tung vid många pass, så den sparas på övningen tills registret räknas om
 const gySaknas=q=>{const n=4-q.length,d=q.length?21-(q.at(-1).d-q[0].d):21;return n>0?`${n} pass till${d>0?' och minst tre veckor mellan första och sista':''}, så kan vi visa en trend.`:`Passen måste sträcka sig över minst tre veckor. ${d} dagar till, så kan vi visa en trend.`};
 let gyRekA=false;
+// Liten kurva utan axlar: formen, siffran står bredvid.
+const gyGnista=v=>{v=v.slice(-24);if(v.length<2)return'';const a=Math.min(...v),b=Math.max(...v)-a||1,P=v.map((y,i)=>[(3+i/(v.length-1)*66).toFixed(1),(25-(y-a)/b*20).toFixed(1)]);return`<svg class="gygn" viewBox="0 0 74 28" aria-hidden="true"><path d="M${P.map(p=>p.join(' ')).join('L')}"/><circle cx="${P.at(-1)[0]}" cy="${P.at(-1)[1]}" r="3"/></svg>`};
 function gySOv(ix,el){const fr=gyFran(ix),P=ix.P.filter(p=>p.d>=fr),rek=[...ix.rek.filter(r=>r.d>=fr).reduce((m,r)=>{const k=r.date+r.o.k;m.has(k)?m.get(k).t.push(gyRekT(r)):m.set(k,{o:r.o,date:r.date,t:[gyRekT(r)]});return m},new Map()).values()].reverse(),antRek=ix.rek.filter(r=>r.d>=fr).length,pl=[...ix.E.values()].map(o=>gyPlata(o,ix)).filter(Boolean).sort((a,b)=>b.n-a.n),ut=[...ix.E.values()].map(o=>({o,...gySer(o,fr)})).filter(x=>x.q.length).sort((a,b)=>b.q.length-a.q.length).slice(0,7),visa=gyRekA?rek:rek.slice(0,6);
   el.innerHTML=`<dl class="gytal" id="gyTiles">${[['Pass',P.length,''],['Arbetsset',P.reduce((a,p)=>a+p.n,0),''],['Lyft',nf(P.reduce((a,p)=>a+p.vol,0)/1e3),'ton'],['Rekord',antRek,'']].map(([t,v,e])=>`<div><dt>${t}</dt><dd>${v}${e?`<small>${e}</small>`:''}</dd></div>`).join('')}</dl>
-   <div class="gysg"><section><h2>Veckorapport</h2>${gyRapport(ix)}</section>
-   <section><h2>Styrkan just nu</h2>${ut.length?`<div class="gyvl gyut">${ut.map(x=>`<button type="button" data-gy="till" data-k="${esc(x.o.k)}"><b>${esc(gyNamn(x.o))}</b><span class="v">ca ${nf(x.q.at(-1).e.v,0)} kg</span><span class="s ${x.t?GYL[x.t.lage][1]:''}">${x.t?GYL[x.t.lage][0]+(x.t.lage==='upp'?`, ca ${nf(x.t.vecka)} % i veckan`:''):'För få pass för en trend'}</span></button>`).join('')}</div>`:'<p>Ingen övning med vikt i perioden. Kroppsviktsövningar hittar du under Övning.</p>'}${gyHur('Uppskattat 1RM i senaste passet, och den typiska lutningen mellan alla pass i perioden. Styrkan hoppar ungefär 4 % av sig själv, så små skillnader säger inget.','brus')}</section>
+   <div class="gysg"><section><h2>Arbetsset per vecka</h2><div id="gyC0"></div></section>
+   <section><h2>Styrkan just nu</h2>${ut.length?`<div class="gyvl gyut">${ut.map(x=>`<button type="button" class="bi" data-gy="till" data-k="${esc(x.o.k)}">${gyBild(x.o.n)}<b>${esc(gyNamn(x.o))}</b>${gyGnista(x.q.map(p=>p.e.v))}<span class="v">${nf(x.q.at(-1).e.v,0)}<small>kg</small></span><span class="s ${x.t?GYL[x.t.lage][1]:''}">${x.t?GYL[x.t.lage][0]+(x.t.lage==='upp'?`, ca ${nf(x.t.vecka)} % i veckan`:''):'För få pass för en trend'}</span></button>`).join('')}</div>`:'<p>Ingen övning med vikt i perioden. Kroppsviktsövningar hittar du under Övning.</p>'}${gyHur('Uppskattat 1RM i senaste passet, och den typiska lutningen mellan alla pass i perioden. Styrkan hoppar ungefär 4 % av sig själv, så små skillnader säger inget.','brus')}</section>
    ${pl.length?`<section class="gyplat"><h2>Ingen tydlig ökning på ${pl[0].veckor} veckor</h2>${pl.slice(0,2).map(p=>`<h3>${esc(gyNamn(p.o))}</h3><ol>${p.rad.map(r=>`<li>${esc(r)}</li>`).join('')}</ol>`).join('')}<p class="mute">Prova en sak i taget i fyra veckor. Att det går långsammare med tiden är normalt.</p>${gyHur('Vi letar efter 8 veckor med minst 8 pass utan tydlig ökning och utan nya rep-rekord. Det är en tumregel, inte en diagnos.','ram')}</section>`:''}
-   <section><h2>Rekord</h2>${rek.length?`<ol class="gytid">${visa.map(r=>`<li><time>${esc(gyD(r.date))}</time><b>${esc(gyNamn(r.o))}</b><span>${r.t.join('<br>')}</span></li>`).join('')}</ol>${rek.length>6?`<button type="button" data-gy="rekalla">${gyRekA?'Visa färre':'Visa alla'}</button>`:''}`:'<p>Inga rekord i perioden. Första passet med en övning är startvärdet, sedan räknas varje rep mer.</p>'}${gyHur('Rep-rekord är fler reps än någonsin på samma eller högre vikt. Uppskattat 1RM räknas som rekord först när det är 2,5 % högre än förut, eftersom siffran hoppar av sig själv.','brus')}</section>
-   <section><h2>Ta med dig allt</h2><p>Alla set du loggat, i en fil som öppnas i Excel, Numbers eller Google Kalkylark.</p><button type="button" data-gy="csv">Ladda ner CSV</button><p class="mute" id="gyCsvM" role="status"></p></section></div>`}
+   <section><h2>Veckorapport</h2>${gyRapport(ix)}</section>
+   <section><h2>Rekord</h2>${rek.length?`<ol class="gytid">${visa.map(r=>`<li>${gyBild(r.o.n)}<time>${esc(gyD(r.date))}</time><b>${esc(gyNamn(r.o))}</b><span>${r.t.join('<br>')}</span></li>`).join('')}</ol>${rek.length>6?`<button type="button" data-gy="rekalla">${gyRekA?'Visa färre':'Visa alla'}</button>`:''}`:'<p>Inga rekord i perioden. Första passet med en övning är startvärdet, sedan räknas varje rep mer.</p>'}${gyHur('Rep-rekord är fler reps än någonsin på samma eller högre vikt. Uppskattat 1RM räknas som rekord först när det är 2,5 % högre än förut, eftersom siffran hoppar av sig själv.','brus')}</section>
+   <section><h2>Ta med dig allt</h2><p>Alla set du loggat, i en fil som öppnas i Excel, Numbers eller Google Kalkylark.</p><button type="button" data-gy="csv">Ladda ner CSV</button><p class="mute" id="gyCsvM" role="status"></p></section></div>`;
+  const{h,t}=gyHinkar(ix);gyDia($('#gyC0'),{typ:'stapel',h:180,namn:'Arbetsset per vecka',pts:h.map((x,i)=>{const v=gySnitt(ix,x,v=>v.set);return{x:i,y:v,hal:t==='vecka'&&x.v[0]===ix.mv,t:`<b>${nf(v,0)} set</b> ${esc(x.l)}`}}),xt:i=>h[i].n})}
 GYA.rekalla=()=>{gyRekA=!gyRekA;gyStat()};GYA.till=b=>{gyPick=b.dataset.k;gyUiSpar({sf:'ex'});$('#gySheet').close();gyVisa('stat');scrollTo(0,0)};
 let gyPick='',gySetA=false;
 function gySEx(ix,el){const L=[...ix.E.values()].sort((a,b)=>b.pass.length-a.pass.length||gyFler(b.x)-gyFler(a.x)||a.n.localeCompare(b.n,'sv'));if(!ix.E.has(gyPick))gyPick=L[0].k;const o=ix.E.get(gyPick),fr=gyFran(ix),{q,t}=gySer(o,fr),alla=o.pass.filter(p=>p.d>=fr),x=o.x,kv=q.map(p=>({p,kg:gyKv(p.d)})).filter(y=>y.kg),kvNu=gyKv(gyDn(ix.tk)),medKg=o.pass.some(p=>p.e),enh=x.tid?'s':'reps',s0=q.at(-1);
   const rader=[...alla].reverse(),visa=gySetA?rader:rader.slice(0,10);
-  el.innerHTML=`<label for="gyPickS" class="gysr">Övning</label><select id="gyPickS">${L.map(y=>`<option value="${esc(y.k)}"${y.k===gyPick?' selected':''}>${esc(gyNamn(y))} (${y.pass.length} pass)</option>`).join('')}</select>
+  el.innerHTML=`<div class="gypick">${gyBild(o.n)}<label for="gyPickS" class="gysr">Övning</label><select id="gyPickS">${L.map(y=>`<option value="${esc(y.k)}"${y.k===gyPick?' selected':''}>${esc(gyNamn(y))} (${y.pass.length} pass)</option>`).join('')}</select></div>
    ${medKg?`<div class="gyexh1"><p class="gystort"><b>${s0?nf(s0.e.v,0):'–'}</b><span>kg uppskattat 1RM${s0?', '+esc(gyD(s0.date)):''}${s0?.e.grov?' (grov uppskattning)':''}</span></p><p class="gyrad1">${t?(t.lage==='upp'?`Ökar tydligt, ca ${nf(t.vecka)} % i veckan (± ${nf(t.fel)}).`:t.lage==='ner'?'Lägre än förut. Vanligt efter uppehåll, sjukdom, lite sömn eller ny teknik.':`Ingen säker förändring än. ${q.length<16?'Under de första 8–10 veckorna betyder det oftast att det är för tidigt att säga.':''}`):`För få pass för en trend. ${gySaknas(q)}`}</p></div><div id="gyCh"></div>`:''}
    ${!medKg||x.u==='V'?`<h3>${x.tid?'Längsta tid per pass':'Flest reps i ett set'}</h3><div id="gyCr"></div>`:''}
    ${medKg?gyHur(`Vikten gånger (1 + reps/30), där reps du hade kvar ${o.medRir?'räknas med':'inte räknas med, eftersom de saknas i för många pass'}. Det är en uppskattning som stämmer bäst för set med högst 10 reps. Linjen är den typiska lutningen mellan alla dina pass. Det ljusa bandet visar hur mycket styrkan brukar variera från dag till dag. Ihåliga punkter är grova uppskattningar, och rekord har varm färg.`,'e1'):''}
@@ -4917,13 +4978,20 @@ GYA.csv=()=>saveHtml(`gym-${today()}.csv`,new Blob([gyCsv()],{type:'text/csv;cha
 let gyBred=innerWidth;addEventListener('resize',()=>{if(innerWidth===gyBred)return;gyBred=innerWidth;if(location.hash==='#gym'&&gyUi.lage==='stat')requestAnimationFrame(()=>gyStat())});
 
 /* ---------- Övningar ---------- */
-let gyFm='',gyFu='',gyFn='',gyFs1=false;const gySokT=x=>[x.n,x.en,...x.p,...x.i,GYU[x.u],GYFL[x.l],x.s?'en sida i taget unilateral enarms enbens':''].join(' ').toLowerCase();const GYBAK=['Rygg','Triceps','Baksida lår','Säte','Vader'];
-function gyOvn(){const el=$('#gyV-ovn');if(!$('#gyLQ')){el.innerHTML=`<div class="gyfilt"><input id="gyLQ" type="search" placeholder="Sök övning eller muskel" aria-label="Sök i övningsbiblioteket" autocomplete="off"><select id="gyFm" aria-label="Muskel"><option value="">Alla muskler</option>${[...GYG,...GYGX].map(g=>`<option>${g}</option>`).join('')}</select><select id="gyFu" aria-label="Utrustning"><option value="">All utrustning</option>${Object.entries(GYU).map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</select><select id="gyFn" aria-label="Svårighet"><option value="">Alla nivåer</option>${Object.entries(GYFL).map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</select><button type="button" id="gyFs1" aria-pressed="false">Går en sida i taget</button></div><p class="gyant" id="gyLn" role="status"></p><div id="gyLib"></div><button type="button" class="gyadd" data-gy="egen">Skapa egen övning</button>`;
-    $('#gyLQ').oninput=gyLib;$('#gyFm').onchange=e=>{gyFm=e.target.value;gyLib()};$('#gyFu').onchange=e=>{gyFu=e.target.value;gyLib()};$('#gyFn').onchange=e=>{gyFn=e.target.value;gyLib()};$('#gyFs1').onclick=e=>{gyFs1=!gyFs1;e.currentTarget.setAttribute('aria-pressed',gyFs1);gyLib()}}gyLib()}
+let gyFm='',gyFu='',gyFn='',gyFs1=false;const gySokT=x=>[x.n,x.en,...x.p,...x.i,GYU[x.u],GYFL[x.l],x.s?'en sida i taget unilateral enarms enbens':''].join(' ').toLowerCase();
+let gyAllaO=false,gyFO=false;
+function gyOvn(){const el=$('#gyV-ovn');if(!$('#gyLQ')){el.innerHTML=`<div class="gysok"><input id="gyLQ" type="search" placeholder="Sök bland övningar" aria-label="Sök i övningsbiblioteket" autocomplete="off"><button type="button" id="gyFB" data-gy="filter" aria-expanded="false" aria-controls="gyFi">${gyI(GYI.filter)}<span>Filter</span></button></div><div class="gyfilt" id="gyFi" hidden><select id="gyFm" aria-label="Muskel"><option value="">Alla muskler</option>${[...GYG,...GYGX].map(g=>`<option>${g}</option>`).join('')}</select><select id="gyFu" aria-label="Utrustning"><option value="">All utrustning</option>${Object.entries(GYU).map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</select><select id="gyFn" aria-label="Svårighet"><option value="">Alla nivåer</option>${Object.entries(GYFL).map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</select><button type="button" id="gyFs1" aria-pressed="false">En sida i taget</button></div><div class="gyrub gylh"><button type="button" class="gytill" id="gyLB" data-gy="libb" hidden>${gyI('<path d="M15 6l-6 6 6 6"/>')}Muskler</button><p class="gyant" id="gyLn" role="status"></p></div><div id="gyLib"></div><button type="button" class="gyadd" data-gy="egen">Skapa egen övning</button>`;
+    $('#gyLQ').oninput=gyLib;$('#gyFm').onchange=e=>{gyFm=e.target.value;gyLib()};$('#gyFu').onchange=e=>{gyFu=e.target.value;gyLib()};$('#gyFn').onchange=e=>{gyFn=e.target.value;gyLib()};$('#gyFs1').onclick=()=>{gyFs1=!gyFs1;gyLib()}}gyLib()}
+GYA.filter=()=>{gyFO=!gyFO;gyLib()};GYA.libm=b=>{gyFm=b.dataset.g||'';gyAllaO=!gyFm;gyLib();scrollTo(0,0);$('#gyLB').focus({preventScroll:true})};
+GYA.libb=()=>{gyFm=gyFu=gyFn='';gyFs1=gyAllaO=gyFO=false;$('#gyLQ').value='';gyLib();scrollTo(0,0);$('#gyLQ').focus({preventScroll:true})};
 function gyLib(){const q=$('#gyLQ').value.trim().toLowerCase(),ix=gyIx(),hist=new Map();for(const o of ix.E.values()){const k=o.n.toLowerCase(),h=hist.get(k);if(!h||o.pass.length>h.pass.length)hist.set(k,o)}
-  const okand=[...hist.values()].filter(o=>o.x.ca).map(o=>o.x),L=[...gyEgna(),...GYB,...okand].filter(x=>(!gyFm||x.p.includes(gyFm)||x.i.includes(gyFm))&&(!gyFu||x.u===gyFu)&&(!gyFn||x.l===gyFn)&&(!gyFs1||x.s)&&(!q||q.split(/\s+/).every(w=>gySokT(x).includes(w))));
-  $('#gyLn').textContent=`${L.length} ${L.length===1?'övning':'övningar'}`;
-  $('#gyLib').innerHTML=[...GYG,...GYGX,''].map(g=>{const X=L.filter(x=>(x.p[0]||'')===g);return X.length?`<section class="gygrp${/lår|Säte|Vader/.test(g)?' ner':''}"><h2>${GYG.includes(g)?gyKropp2({[g]:1},{vy:[GYBAK.includes(g)?'bak':'fram']}):''}${g||'Övrigt'}</h2><div class="gyvl">${X.map(x=>{const h=hist.get(x.n.toLowerCase()),e=h?.pass.findLast(p=>p.e)?.e;return`<button type="button" data-gy="ovn" data-n="${esc(x.n)}"><b>${esc(x.n)}</b><span>${x.ca?'Ungefärlig':GYU[x.u]||''}${x.egen?' · egen':''}${x.l&&x.l!=='N'?' · '+GYFL[x.l].toLowerCase():''}${h?` · ${h.pass.length} pass${e?`, ca ${nf(e.v,0)} kg`:''}`:''}</span></button>`}).join('')}</div></section>`:''}).join('')||'<p class="gytom">Ingen övning matchar. Prova ett annat ord, eller skapa en egen.</p>'}
+  const okand=[...hist.values()].filter(o=>o.x.ca).map(o=>o.x),alla=[...gyEgna(),...GYB,...okand],L=alla.filter(x=>(!gyFm||x.p.includes(gyFm)||x.i.includes(gyFm))&&(!gyFu||x.u===gyFu)&&(!gyFn||x.l===gyFn)&&(!gyFs1||x.s)&&(!q||q.split(/\s+/).every(w=>gySokT(x).includes(w)))),lista=!!(q||gyFm||gyFu||gyFn||gyFs1||gyAllaO),nf0=[gyFu,gyFn,gyFs1].filter(Boolean).length;
+  $('#gyFm').value=gyFm;$('#gyFu').value=gyFu;$('#gyFn').value=gyFn;$('#gyFs1').setAttribute('aria-pressed',gyFs1);$('#gyFi').hidden=!gyFO;$('#gyFB').setAttribute('aria-expanded',gyFO);$('#gyFB').querySelector('span').textContent=nf0?`Filter (${nf0})`:'Filter';$('#gyLB').hidden=!lista;
+  $('#gyLn').textContent=`${L.length} ${L.length===1?'övning':'övningar'}`;const vy=g=>gyKropp2({[g]:1},{vy:[GYBAK.includes(g)?'bak':'fram']}),kl=g=>/lår|Säte|Vader/.test(g)?' ner':'';
+  if(!lista){const S0=[...hist.values()].sort((a,b)=>b.pass.at(-1).d-a.pass.at(-1).d||b.pass.length-a.pass.length).slice(0,10),n=g=>alla.filter(x=>x.p[0]===g).length;
+    $('#gyLib').innerHTML=(S0.length?`<h2>Senast använda</h2><ol class="gyplan" tabindex="0" aria-label="Senast använda">${S0.map(o=>`<li><button type="button" data-gy="ovn" data-n="${esc(o.n)}">${gyBild(o.n)}<b>${esc(o.n)}</b><span>${o.pass.length} pass</span></button></li>`).join('')}</ol>`:'')
+      +`<h2>Välj muskel</h2><div class="gymr">${GYG.map(g=>`<button type="button" class="${kl(g)}" data-gy="libm" data-g="${g}">${vy(g)}<b>${g}</b><span>${n(g)}</span></button>`).join('')}</div><div class="gychips">${GYGX.map(g=>`<button type="button" data-gy="libm" data-g="${g}">${g}</button>`).join('')}<button type="button" data-gy="libm">Visa alla</button></div>`;return}
+  $('#gyLib').innerHTML=[...(gyFm?[gyFm]:[]),...[...GYG,...GYGX,''].filter(g=>!gyFm||g!==gyFm)].map(g=>{const X=L.filter(x=>(x.p[0]||'')===g);return X.length?`<section class="gygrp${kl(g)}"><h2>${GYG.includes(g)?vy(g):''}${g||'Övrigt'}</h2><div class="gyvl">${X.map(x=>{const h=hist.get(x.n.toLowerCase()),e=h?.pass.findLast(p=>p.e)?.e;return`<button type="button" class="bi" data-gy="ovn" data-n="${esc(x.n)}">${gyBild(x.n)}<b>${esc(x.n)}</b><span>${x.ca?'Ungefärlig':GYU[x.u]||''}${x.egen?' · egen':''}${x.l&&x.l!=='N'?' · '+GYFL[x.l].toLowerCase():''}${h?` · ${h.pass.length} pass${e?`, ca ${nf(e.v,0)} kg`:''}`:''}</span></button>`}).join('')}</div></section>`:''}).join('')||'<p class="gytom">Ingen övning matchar. Prova ett annat ord, eller skapa en egen.</p>'}
 function gyOvnBlad(n){const x=gyInfo(n),ix=gyIx(),E=[...ix.E.values()].filter(o=>o.n.toLowerCase()===x.n.toLowerCase()).sort((a,b)=>b.pass.length-a.pass.length),o=E[0],s=S.gymNu,iLive=s&&s.ex.some(e=>e.n.toLowerCase()===x.n.toLowerCase()),v={};for(const g of x.i)v[g]=.35;for(const g of x.p)v[g]=1;
   const q=o?.pass.filter(p=>p.e)||[],R=o?o.pass.slice(-4).reverse():[];
   gyBlad(x.n,`<div class="gyo3" id="gyO3" hidden></div><div class="row" id="gyO3k" hidden><button type="button" data-gy="opaus" aria-pressed="false">Pausa</button><button type="button" data-gy="osakta" aria-pressed="false">Långsamt</button></div>
@@ -5116,7 +5184,7 @@ $('#gpF').addEventListener('click',e=>{const m=e.target.closest('[data-gpm]'),c=
 
 /* ---------- Bygga och fråga ---------- */
 const gpInfo=O=>`${O.vana==='N'?'Börja lätt de två första veckorna och lär dig rörelserna. ':''}När alla set når det övre repstalet med ${O.vana==='N'?Math.max(2,O.rir):O.rir} eller fler kvar höjer du vikten ett steg nästa gång. Kör samma övningar i 8–12 veckor. Känns kroppen sliten: ta en vecka med hälften så många set.`;
-function gpSpara(p,O){if(S.gym.prog)S.gym.progf=S.gym.prog;S.gym.prog={namn:p.namn,info:p.info,vana:O.vana,pass:p.pass};gySpar();gyTrana();const d=$('#gpV');if(d)d.open=true}
+function gpSpara(p,O){if(S.gym.prog)S.gym.progf=S.gym.prog;S.gym.prog={namn:p.namn,info:p.info,vana:O.vana,pass:p.pass};gySpar();gpUpp.clear();gpUpp.add(0);gyTrana();gyProgV()}
 const gpRegler=O=>`Regler från forskningen på muskeltillväxt (följ dem):
 - Set per muskel och vecka: huvudmuskel räknas 1, hjälpmuskel 0,5. Håll dig nära målen nedan, aldrig över 18.
 - 5–20 reps fungerar lika bra. 1–3 reps kvar (RIR) räcker. Aldrig failure i knäböj, bänkpress, marklyft eller press över huvudet.
@@ -5150,7 +5218,7 @@ Svara bara med JSON: {"namn":"kort namn","info":"2–3 meningar: hur programmet 
     finally{for(const b of K)b.disabled=false}}
   if(plan.length<O.dagar)anm.push(`Med dina val räcker övningarna till ${plan.length} olika pass. Kör dem om vartannat`);
   gpSpara(p,O);o.innerHTML=`<p><b>${esc(p.namn)} är klart.</b> ${esc(text)}</p>${anm.length?`<p class="mute">Appen noterade: ${esc(anm.join('. '))}.</p>`:''}<button type="button" data-gy="gpvisa">Visa programmet</button>`}
-GYA.gpvisa=()=>{$('#gpV').open=true;$('#gpV').scrollIntoView({block:'start'});$('#gpV>summary').focus({preventScroll:true})};
+GYA.gpvisa=()=>{$('#gyAiD').open=false;scrollTo(0,0);$('#gpV h2').focus({preventScroll:true})};
 async function gpFraga(){const b=$('#gpQk'),o=$('#gpSvar'),q=$('#gpQ').value.trim(),O=gpPv(),P=S.gym.prog;if(!q){$('#gpQ').focus();return}b.disabled=true;o.textContent='Claude tänker…';
   try{const r=await ai(`Du är en noggrann tränare. Eleven frågar om sitt program för muskeltillväxt, eller vill ändra det. ${gySafe}
 ${gpRegler(O)}
@@ -5164,17 +5232,20 @@ Svara på frågan. Är forskningen osäker, säg det. Hitta inte på studier. Ä
     u.innerHTML=`<p>${esc(String(r?.svar||'Inget svar. Försök igen.').slice(0,1500))}</p>${and?`<p><b>Programmet är ändrat.</b>${k.anm.length?` Rättat av appen: ${esc(k.anm.join('. '))}.`:''} <button type="button" class="gytxt" data-gy="gpforra">Ångra ändringen</button></p>`:''}`;if(!and)$('#gpQ').value=''}
   catch(e){$('#gpSvar').textContent=aiErr(e)}finally{if($('#gpQk'))$('#gpQk').disabled=false}}
 GYA.gpfraga=gpFraga;
-GYA.gpforra=()=>{const g=S.gym;[g.prog,g.progf]=[g.progf,g.prog];if(!g.progf)delete g.progf;gySpar();gyTrana();gySag('Förra programmet är tillbaka.')};
-GYA.gpbyt=b=>{const e=S.gym.prog.pass[b.dataset.p]?.ex[b.dataset.i];if(!e)return;gyValj('Byt ut '+e[0],n=>{const g=JSON.stringify(S.gym.prog),y=gpEx(gyInfo(n),e[1],gpPv(),'Du valde den själv.');if(e[8])y[8]=e[8];S.gym.prog.pass[b.dataset.p].ex[b.dataset.i]=y;gySpar();gyTrana();$('#gpV').open=true;gySag(`${e[0]} byttes mot ${n}.`,()=>{S.gym.prog=JSON.parse(g);gySpar();gyTrana();$('#gpV').open=true})},gyInfo(e[0]))};
+GYA.gpforra=()=>{const g=S.gym;[g.prog,g.progf]=[g.progf,g.prog];if(!g.progf)delete g.progf;gySpar();gyTrana();gyProgV();gySag('Förra programmet är tillbaka.')};
+GYA.gpbyt=b=>{const e=S.gym.prog.pass[b.dataset.p]?.ex[b.dataset.i];if(!e)return;gyValj('Byt ut '+e[0],n=>{const g=JSON.stringify(S.gym.prog),y=gpEx(gyInfo(n),e[1],gpPv(),'Du valde den själv.');if(e[8])y[8]=e[8];S.gym.prog.pass[b.dataset.p].ex[b.dataset.i]=y;gySpar();gyTrana();gyProgV();gySag(`${e[0]} byttes mot ${n}.`,()=>{S.gym.prog=JSON.parse(g);gySpar();gyTrana();gyProgV()})},gyInfo(e[0]))};
 
 /* ---------- Visa programmet ---------- */
-function gpVy(){const P=S.gym.prog,L=gyProgP().map(([namn,ex])=>({namn,ex}));if(!L.length)return S.gym.progf?'<button type="button" class="gytxt" data-gy="gpforra">Ta tillbaka förra programmet</button>':'';
+const gpUpp=new Set([0]);// pass som är utfällda, så att de inte stängs när vyn ritas om
+$('#gyProgI').addEventListener('toggle',e=>{const p=e.target.dataset?.pi;if(p!=null)e.target.open?gpUpp.add(+p):gpUpp.delete(+p)},true);
+$('#gyProgI').addEventListener('click',e=>{const b=e.target.closest('[data-tpl]'),t=b&&gyTpls().find(t=>t[0]===b.dataset.tpl);if(t)gyStarta(t[0],t[1])});
+function gpVy(){const P=S.gym.prog,L=gyProgP().map(([namn,ex])=>({namn,ex}));if(!L.length)return`<div class="gytomt"><h2>Ett program som passar dig</h2><p>Säg hur ofta du vill träna och vad som finns på ditt gym, så är det klart på en halv minut. Sedan ligger rätt pass redo varje gång du öppnar Gym.</p>${S.gym.progf?'<button type="button" class="gytxt" data-gy="gpforra">Ta tillbaka förra programmet</button>':''}</div>`;
   const m=gpMus(L),T=e=>[`${gyInt(e[1],3)} × ${gyRr(e[2],e[3],gyInfo(e[0]))}`,e[5]!=null&&`${gyInt(e[5],2)} kvar`,e[4]&&'en sida i taget',e[6]&&`vila ${gyMS(gyInt(e[6],90))}`].filter(Boolean).join(' · ');
-  return`<details class="gyfall" id="gpV"${$('#gpV')?.open?' open':''}><summary>${esc(P.namn||'Ditt program')} <span class="mute">${L.length} pass</span></summary><div class="gyin">
-   <p>${esc(P.info||'')}</p>${L.map((p,pi)=>`<section class="gppass"><h3>${esc(p.namn)} <span>ca ${gpMin(p.ex)} min</span></h3><ol>${p.ex.map((e,i)=>{const s=e[8]&&p.ex.find(y=>y!==e&&y[8]===e[8]);return`<li><div><button type="button" class="gytxt" data-gy="ovn" data-n="${esc(e[0])}">${esc(e[0])}</button><span>${esc(T(e))}</span>${s?`<span>Superset med ${esc(String(s[0]).toLowerCase())}</span>`:''}${e[7]?`<small>${esc(e[7])}</small>`:''}</div><button type="button" data-gy="gpbyt" data-p="${pi}" data-i="${i}" aria-label="Byt ut ${esc(e[0])}">Byt</button></li>`}).join('')}</ol></section>`).join('')}
-   <h3>Set per muskel och vecka</h3><ul class="gyst2">${GPM.filter(g=>m[g]).map(g=>`<li><span>${g}</span><i><b style="width:${Math.min(100,m[g]/18*100)}%"></b></i><span class="num">${nf(m[g])}</span></li>`).join('')}</ul><p class="mute">Hjälpmuskler räknas halvt. 4–10 set ger mest per set, 10–18 lite till. ${GYG.some(g=>(m[g]||0)<4)?`Under 4 set: ${esc(gyOch(gyLc(GYG.filter(g=>(m[g]||0)<4))))}.`:''} Siffrorna kommer mest från studier på vuxna.</p>
-   <div class="gyfalt"><label for="gpQ">Fråga om programmet, eller be om en ändring</label><textarea id="gpQ" rows="2" maxlength="600" placeholder="T.ex. varför sittande lårcurl? Eller: byt benpress mot något på ett ben"></textarea></div><button type="button" class="pri" id="gpQk" data-gy="gpfraga">Skicka</button><div id="gpSvar" class="ai" aria-live="polite"></div>
-   <div class="row">${S.gym.progf?'<button type="button" class="gytxt" data-gy="gpforra">Byt till förra programmet</button>':''}<button type="button" class="gytxt" data-gy="progbort">Ta bort programmet</button></div></div></details>`}
+  return`<div id="gpV"><h2 class="gystr" tabindex="-1">${esc(P.namn||'Ditt program')}</h2><p class="gymeta">${L.length} pass, ${L.reduce((a,p)=>a+p.ex.reduce((b,e)=>b+gyInt(e[1],3),0),0)} set totalt</p><p>${esc(P.info||'')}</p>
+   ${L.map((p,pi)=>`<details class="gppass" data-pi="${pi}"${gpUpp.has(pi)?' open':''}><summary>${gyKropp2(gyPassV(p.ex))}<h3>${esc(p.namn)}</h3><span>${p.ex.length} övningar, ca ${gpMin(p.ex)} min</span></summary><ol>${p.ex.map((e,i)=>{const s=e[8]&&p.ex.find(y=>y!==e&&y[8]===e[8]);return`<li><button type="button" class="gybk" data-gy="ovn" data-n="${esc(e[0])}" aria-label="Visa ${esc(e[0])}">${gyBild(e[0])}</button><div><b>${esc(e[0])}</b><span>${esc(T(e))}</span>${s?`<span>Superset med ${esc(String(s[0]).toLowerCase())}</span>`:''}${e[7]?`<small>${esc(e[7])}</small>`:''}</div><button type="button" class="gyik" data-gy="gpbyt" data-p="${pi}" data-i="${i}" aria-label="Byt ut ${esc(e[0])}">${gyI(GYI.byt)}</button></li>`}).join('')}</ol><button type="button" class="pri" data-tpl="${esc(p.namn)}">Starta ${esc(p.namn)}</button></details>`).join('')}
+   <section class="gpfr"><h2>Fråga eller ändra</h2><div class="gyfalt"><label for="gpQ">Skriv som du pratar, så svarar Claude eller ändrar programmet</label><textarea id="gpQ" rows="2" maxlength="600" placeholder="T.ex. varför sittande lårcurl? Eller: byt benpress mot något på ett ben"></textarea></div><button type="button" id="gpQk" data-gy="gpfraga">Skicka</button><div id="gpSvar" class="ai" aria-live="polite"></div></section>
+   <details class="gyfall"><summary>Set per muskel och vecka</summary><div class="gyin"><ul class="gyst2">${GPM.filter(g=>m[g]).map(g=>`<li><span>${g}</span><i><b style="width:${Math.min(100,m[g]/18*100)}%"></b></i><span class="num">${nf(m[g])}</span></li>`).join('')}</ul><p class="mute">Hjälpmuskler räknas halvt. 4–10 set ger mest per set, 10–18 lite till. ${GYG.some(g=>(m[g]||0)<4)?`Under 4 set: ${esc(gyOch(gyLc(GYG.filter(g=>(m[g]||0)<4))))}.`:''} Siffrorna kommer mest från studier på vuxna.</p></div></details>
+   <div class="row">${S.gym.progf?'<button type="button" class="gytxt" data-gy="gpforra">Byt till förra programmet</button>':''}<button type="button" class="gytxt" data-gy="progbort">Ta bort programmet</button></div></div>`}
 const gyInt=(v,f)=>Number.isFinite(+v)?+v:f;
 gpForm();
 /* ---------- Mat: dagbok, streckkod, foto och tallriken i 3D ----------
