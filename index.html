@@ -1541,6 +1541,8 @@ main:has(>.view.d-zoom,>.view.d-slide,>.view.d-slide-r){overflow-x:clip}
 
 /* Mobil: fliken säger redan Gym, dagens pass ska synas direkt. */
 @media(max-width:760px){#v-gym>.top{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+.gynot{margin:8px 0 0;padding:8px 12px;border:1px dashed var(--line);border-radius:4px;font-size:16px;overflow-wrap:anywhere}#gyMNot{width:100%;min-height:48px;font-size:16px}
+.gynot .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
 /* ===== Holotable: stående hologram-props (skin/holoprops.js) ===== */
 #cityMap .cm-world,#cityMap .cm-props{transform-style:preserve-3d}
@@ -1692,6 +1694,33 @@ html.lt #cityMap .hp-f{border:1.5px solid var(--hc);box-shadow:none}
 #v-idag .cols3 .days{font-family:"Saira Condensed",sans-serif;color:var(--blue);font-size:28px}
 #v-idag .cols3 .bar{height:6px}
 #reflP h2,#reflP h3{color:var(--ink)}
+/* ===== Börja: rutan överst i Idag, knappen på kartan och själva passet (delar/borja.js) ===== */
+#v-idag .bo1{margin-bottom:20px;padding:20px}
+.bo1 h2{font-size:30px}.bo1>p{margin:6px 0 0}
+#boL{display:flex;margin-top:16px}html main #boL button{flex:1;min-height:48px;font-size:17px}#boL [aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.view .bob.bob,.bod .bob.bob{display:block;width:100%;min-height:56px;font-size:20px}#boT{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}#boGo{margin-top:10px}
+.bovr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;color:var(--mute)}#v-idag .bo1 .bovr{margin:16px 0 0}
+.bov{display:inline-flex;gap:4px}.bov i{display:grid;place-items:center;width:28px;height:28px;border:1px solid var(--line);border-radius:3px;font:700 14px/1 "Saira Condensed",sans-serif;color:var(--mute)}.bov i.nu{border-color:var(--ink)}.bov i.k{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0b0d12)}
+.bokv{margin-top:14px;gap:8px}.bokv button{flex:1;min-height:44px}
+.bo1 #errIdag:not([hidden]){justify-content:space-between;margin-top:14px!important;padding-top:14px;border-top:1px solid var(--line)}
+.borem{margin-top:16px;border-top:1px solid var(--line)}.borem summary{display:flex;align-items:center;min-height:48px;font-weight:600;cursor:pointer}.borem p{margin:0 0 10px}.borem form{gap:8px}.borem label{margin:0}.borem :is(input,button),#boRemX{min-height:44px}#boRemV{flex:1 1 150px;min-width:0}#boRemN:empty{display:none}
+#v-idag .stats.bo2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;margin-top:20px}#v-idag .cols3.bo2{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.bomer{margin-top:20px}.bomer>summary{display:flex;align-items:center;min-height:52px;font:700 18px "Saira Condensed",sans-serif;text-transform:uppercase;letter-spacing:.04em;cursor:pointer}.bomer>summary::before{content:"";width:9px;height:9px;margin:0 14px 0 4px;border:solid currentColor;border-width:0 2px 2px 0;rotate:-45deg;transition:rotate .2s var(--ease)}.bomer[open]>summary::before{rotate:45deg}
+.pm{min-width:48px;padding:0;font-size:20px}@media(hover:hover) and (pointer:fine){.pm{display:none}}
+#v-karta #boK.pri{position:absolute;z-index:3;left:50%;translate:-50% 0;bottom:74px;min-height:56px;padding:0 34px;font-size:20px;box-shadow:0 14px 34px -12px #000}
+html.prov #v-karta #boK.pri{display:none}
+.bod{position:fixed;inset:0;width:100%;height:100dvh;overflow-y:auto}.bod[open]{display:flex;flex-direction:column}
+.boh{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 8px) 8px 8px 20px;background:var(--bg)}.bopr{flex:1;display:flex;gap:3px}.bopr i{flex:1;height:6px;border-radius:2px;background:var(--soft)}.bopr i.k{background:var(--blue)}.bopr i.nu{background:var(--mute)}
+.boik{margin-left:auto;display:grid;place-items:center;width:44px;height:44px;min-height:44px;padding:0;border:0;background:none;color:var(--ink)}
+.boi,.bof{width:100%;max-width:640px;margin:0 auto;padding:0 20px;box-sizing:border-box}.boi{flex:1;padding-top:14px;padding-bottom:20px}.boi>p{margin:0}
+.bokt{margin:18px 0 22px;font-size:clamp(21px,5.6vw,28px);line-height:1.4;text-wrap:pretty;overflow-wrap:anywhere}.bouq{font-size:clamp(19px,5vw,24px)}
+.bobak{padding-top:18px;border-top:1px solid var(--line);font-size:clamp(19px,5vw,24px);line-height:1.45;color:var(--blue)}
+.boan{display:flex;align-items:center;gap:8px}.boan input{flex:1;min-width:0;min-height:56px;font-size:22px}.boan .unit:empty{display:none}
+.boop{display:grid;gap:8px}.boop .opt{min-height:54px}.bosv>*{margin-top:12px}.bosv .sol,.bosv .hint{white-space:pre-line}
+.bof{position:sticky;bottom:0;display:grid;gap:8px;padding-top:10px;padding-bottom:calc(env(safe-area-inset-bottom) + 14px);background:var(--bg)}.bof .row{gap:8px;flex-wrap:nowrap}.bod .bof .row button{flex:1;min-height:48px}.bo3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.bod .bo3 button{min-height:60px;padding:0 6px}
+.bosl{display:grid;gap:14px;padding-top:12vh}.bosl h3{font-size:40px}.bosl p{margin:0;font-size:19px;line-height:1.45}
+@media(prefers-reduced-motion:no-preference){.bod[open]{animation:boIn .22s ease-out}@keyframes boIn{from{opacity:0;transform:translateY(14px)}}.bopr i{transition:background .25s}}
+@media(min-width:900px){#v-idag .bo1{display:grid;grid-template-columns:1fr 1fr;gap:10px 40px;align-items:center}#v-idag .bo1>*{grid-column:1/-1;margin:0}#v-idag .bo1>:is(h2,#boTx,#boV){grid-column:1}#v-idag .bo1>:is(#boL,#boGo,.bokv){grid-column:2}.bo1>:is(h2,#boL){grid-row:1}.bo1>:is(#boTx,#boGo){grid-row:2}.bo1>:is(#boV,.bokv){grid-row:3}}
 
 /* ===== 3D-uppgifter: scenen är alltid mörk (samma rum som Kroppen), resten följer temat ===== */
 #v-labb [hidden]{display:none!important}
@@ -2869,38 +2898,35 @@ body:has(#gyPill:not([hidden])) .mm{bottom:calc(max(16px,env(safe-area-inset-bot
 <p id="rwNote" role="status" aria-live="polite"></p>
 <nav class="subnav" id="subnav" aria-label="Underflikar" hidden></nav>
 
-<section class="view" id="v-karta" aria-label="Stadskarta"><div id="cityMap"></div></section>
+<section class="view" id="v-karta" aria-label="Stadskarta"><div id="cityMap"></div><button type="button" class="pri" id="boK">Börja plugga</button></section>
 
 <section class="view" id="v-idag">
-  <div class="top"><div><h1 id="hello">Idag</h1><p>Varje uppgift, kort och studieminut ger poäng. Ett pass varje dag håller igång din streak, och en missad dag bryter den inte.</p></div></div>
-  <div class="panel" id="r5P" style="margin-bottom:20px">
-    <div class="row" style="justify-content:space-between"><h2>5 minuter</h2><div class="row"><button type="button" id="r1Go" title="Bara ett kort, ungefär 30 sekunder">Bara 1 kort</button><button type="button" class="pri" id="r5Go">Starta 5-minutersrunda</button></div></div>
-    <p class="mute" id="r5Info" style="margin:6px 0 0">Fem repetitionskort, de som förfaller först. Inget att välja, bara börja.</p>
+  <div class="top"><div><h1 id="hello">Idag</h1><p>Ett kort räcker för att dagen ska räknas. En missad dag gör inget.</p></div></div>
+  <div class="panel bo1" id="r5P">
+    <h2 id="boH">Börja här</h2>
+    <p class="mute" id="boTx"></p>
+    <div class="seg" id="boL" role="group" aria-label="Hur länge?"><button type="button" data-m="2" aria-pressed="false">2 min</button><button type="button" data-m="10" aria-pressed="true">10 min</button><button type="button" data-m="25" aria-pressed="false">25 min</button></div>
+    <button type="button" class="pri bob" id="boGo">Börja</button>
+    <p class="bovr" id="boV"></p>
+    <div class="row bokv"><button type="button" id="r1Go" title="Bara ett kort, ungefär 30 sekunder">Bara 1 kort</button><button type="button" id="r5Go">Bara kort, 5 st</button></div>
     <p class="mute row" id="errIdag" style="margin:8px 0 0" hidden></p>
-    <div id="exIdagP" role="group" aria-labelledby="exIdagT" style="margin-top:12px" hidden><h3 id="exIdagT">Dagens provplugg</h3><div id="exIdag"></div></div>
     <div id="r5Box" style="margin-top:12px" hidden><div class="flash" id="r5Card" aria-live="polite"></div><div class="row" style="margin-top:12px;justify-content:center" id="r5Btns"></div></div>
     <div id="r5Done" role="group" aria-labelledby="r5DoneT" style="margin-top:12px" hidden><p id="r5DoneT" style="margin:0 0 8px"><b>Rundan är klar.</b> Kör 5 till, eller fortsätt så länge fokus håller.</p>
       <div class="row"><button type="button" class="pri" id="r5More">Ja</button><button type="button" id="r5Flow">Fortsätt plugga utan timer</button><button type="button" id="r5End">Klar</button></div></div>
   </div>
-  <div class="panel" id="apP" style="margin-bottom:20px">
-    <div class="row" style="justify-content:space-between"><h2>Autopilot</h2><button type="button" id="apRun">Kör nu</button></div>
-    <p class="mute" id="apSt" aria-live="polite" style="margin:6px 0 0">Hämtar prov och läxor från kalendern och skolmejlen, gör provlektioner inför proven och lägger upp dagens plan nedanför. Körs av sig själv en gång om dagen.</p>
-    <ul class="list" id="apLog" style="margin-top:8px;display:grid;gap:4px"></ul>
-    <details style="margin-top:8px"><summary>Vad autopiloten får göra</summary>
-      <label class="apc"><input type="checkbox" data-ap="on"> Kör automatiskt varje dag när appen öppnas</label>
-      <label class="apc"><input type="checkbox" data-ap="cal"> Hämta prov, inlämningar och läxor från Google Kalender</label>
-      <label class="apc"><input type="checkbox" data-ap="mail"> Läsa ämnesrad och början av skolmejl i Gmail (senaste 3 veckorna) och hitta prov, läxor och inlämningar</label>
-      <label class="apc"><input type="checkbox" data-ap="block"> Boka provplugg i Google Kalender 7, 3 och 1 dag före varje prov, på en ledig tid före 21.30, med påminnelse</label>
-      <label class="apc"><input type="checkbox" data-ap="lesson"> Skapa en provlektion i Lyssna när ett prov är högst 10 dagar bort</label>
-    </details>
+  <div class="panel" style="margin-top:20px">
+    <div class="row" style="justify-content:space-between"><h2>Dagens plan</h2><span class="mute" id="calSt"></span></div>
+    <div id="exIdagP" role="group" aria-labelledby="exIdagT" style="margin-top:10px" hidden><h3 id="exIdagT">Dagens provplugg</h3><div id="exIdag"></div></div>
+    <div id="nextUp" style="margin-top:6px"></div>
+    <div id="calDay" style="margin-top:12px"></div>
+    <div class="row" style="margin-top:10px"><button id="calBook">Visa min Google Kalender</button><select id="calN" aria-label="Antal pass"><option value="1">1 pass</option><option value="2" selected>2 pass</option><option value="3">3 pass</option></select><select id="calLen" aria-label="Längd per pass"><option value="25">25 min</option><option value="50" selected>50 min</option></select></div>
+    <p class="note" id="calMsg" aria-live="polite"></p>
+    <details class="borem" id="boRemD"><summary>Påminn mig varje dag</summary><p class="mute">En enda påminnelse i din Google Kalender. Koppla den till något du redan gör, så är det lättare att komma igång.</p><form class="row" id="boRem"><label for="boRemV">När</label><input id="boRemV" maxlength="60" placeholder="jag ätit middag" autocomplete="off"><label for="boRemT">kl.</label><input type="time" id="boRemT" value="17:00"><button>Skapa påminnelsen</button></form></details>
+    <p class="row mute" id="boRemK" hidden style="margin:12px 0 0"><span id="boRemT2"></span><button type="button" id="boRemX">Ändra</button></p>
+    <p class="note" id="boRemN" role="status"></p>
   </div>
-  <div class="hero">
-    <div class="panel">
-      <div class="row" style="justify-content:space-between"><h2>Dina senaste 16 veckor</h2><span class="mute" id="streakTxt"></span></div>
-      <div class="heat" id="heat"></div>
-      <div class="row mute" style="margin-top:10px;gap:6px">Mindre <i style="width:14px;height:14px;border-radius:3px;background:var(--soft)"></i><i style="width:14px;height:14px;border-radius:3px;background:color-mix(in srgb,var(--blue) 30%,var(--soft))"></i><i style="width:14px;height:14px;border-radius:3px;background:color-mix(in srgb,var(--blue) 60%,var(--soft))"></i><i style="width:14px;height:14px;border-radius:3px;background:var(--blue)"></i> Mer</div>
-    </div>
-    <div class="stats">
+  <div class="panel" id="reflP" style="margin-top:20px" hidden></div>
+    <div class="stats bo2">
       <div class="panel">
         <h3>Dagens mål</h3>
         <div class="row" style="align-items:baseline;gap:8px;margin-top:6px"><span class="big" id="ptsToday">0</span><span class="mute" id="ptsGoal">av 40 poäng</span></div>
@@ -2915,20 +2941,30 @@ body:has(#gyPill:not([hidden])) .mm{bottom:calc(max(16px,env(safe-area-inset-bot
         <div class="note">Fokusläge: en list med ditt mål och tiden följer med på alla flikar. Efter passet kommer en paus. Lägg mobilen i ett annat rum.</div>
       </div>
     </div>
-  </div>
-  <div class="panel" style="margin-top:20px">
-    <div class="row" style="justify-content:space-between"><h2>Dagens plan</h2><span class="mute" id="calSt"></span></div>
-    <div id="nextUp" style="margin-top:6px"></div>
-    <div id="calDay" style="margin-top:12px"></div>
-    <div class="row" style="margin-top:10px"><button id="calBook">Visa min Google Kalender</button><select id="calN" aria-label="Antal pass"><option value="1">1 pass</option><option value="2" selected>2 pass</option><option value="3">3 pass</option></select><select id="calLen" aria-label="Längd per pass"><option value="25">25 min</option><option value="50" selected>50 min</option></select></div>
-    <p class="note" id="calMsg" aria-live="polite"></p>
-  </div>
-  <div class="panel" id="reflP" style="margin-top:20px" hidden></div>
-  <div class="cols3">
+  <div class="cols3 bo2">
     <div class="panel"><h3>Kommande prov och inlämningar</h3><div id="upNext" style="margin-top:8px"></div><a href="#plan" class="mute">Öppna planeringen</a> · <a href="#prov" class="mute">Provplan och provläge</a></div>
     <div class="panel"><h3>Öva mer på</h3><div id="weak" style="margin-top:8px"></div></div>
-    <div class="panel"><h3>Träffsäkerhet per kurs</h3><div id="acc" style="margin-top:8px"></div></div>
   </div>
+  <details class="bomer" id="idMer"><summary>Statistik och autopilot</summary>
+    <div class="panel" style="margin-bottom:20px">
+      <div class="row" style="justify-content:space-between"><h2>Dina senaste 16 veckor</h2><span class="mute" id="streakTxt"></span></div>
+      <div class="heat" id="heat"></div>
+      <div class="row mute" style="margin-top:10px;gap:6px">Mindre <i style="width:14px;height:14px;border-radius:3px;background:var(--soft)"></i><i style="width:14px;height:14px;border-radius:3px;background:color-mix(in srgb,var(--blue) 30%,var(--soft))"></i><i style="width:14px;height:14px;border-radius:3px;background:color-mix(in srgb,var(--blue) 60%,var(--soft))"></i><i style="width:14px;height:14px;border-radius:3px;background:var(--blue)"></i> Mer</div>
+    </div>
+    <div class="panel" style="margin-bottom:20px"><h3>Träffsäkerhet per kurs</h3><div id="acc" style="margin-top:8px"></div></div>
+  <div class="panel" id="apP" style="margin-bottom:20px">
+    <div class="row" style="justify-content:space-between"><h2>Autopilot</h2><button type="button" id="apRun">Kör nu</button></div>
+    <p class="mute" id="apSt" aria-live="polite" style="margin:6px 0 0">Hämtar prov och läxor från kalendern och skolmejlen, gör provlektioner inför proven och lägger upp dagens plan nedanför. Körs av sig själv en gång om dagen.</p>
+    <ul class="list" id="apLog" style="margin-top:8px;display:grid;gap:4px"></ul>
+    <details style="margin-top:8px"><summary>Vad autopiloten får göra</summary>
+      <label class="apc"><input type="checkbox" data-ap="on"> Kör automatiskt varje dag när appen öppnas</label>
+      <label class="apc"><input type="checkbox" data-ap="cal"> Hämta prov, inlämningar och läxor från Google Kalender</label>
+      <label class="apc"><input type="checkbox" data-ap="mail"> Läsa ämnesrad och början av skolmejl i Gmail (senaste 3 veckorna) och hitta prov, läxor och inlämningar</label>
+      <label class="apc"><input type="checkbox" data-ap="block"> Boka provplugg i Google Kalender 7, 3 och 1 dag före varje prov, på en ledig tid före 21.30, med påminnelse</label>
+      <label class="apc"><input type="checkbox" data-ap="lesson"> Skapa en provlektion i Lyssna när ett prov är högst 10 dagar bort</label>
+    </details>
+  </div>
+  </details>
 </section>
 
 <section class="view" id="v-kurser">
@@ -2947,7 +2983,7 @@ body:has(#gyPill:not([hidden])) .mm{bottom:calc(max(16px,env(safe-area-inset-bot
       <div class="qcard">
         <div class="row" style="justify-content:space-between"><div class="row"><span class="tag" id="qTopic"></span><span class="tag" id="qLvl"></span><span class="tag ex" id="qAi" hidden>AI-fråga, kan innehålla fel</span></div><span class="mute" id="qStat"></span></div>
         <div class="qtext" id="qText"></div>
-        <div class="opts" id="qOpts" hidden></div><form class="ans" id="ansForm"><input id="ans" aria-label="Ditt svar" inputmode="decimal" autocomplete="off" placeholder="Ditt svar"><span class="unit" id="qUnit"></span><button class="pri">Kontrollera</button></form><div class="row" id="confRow" role="group" aria-label="Hur säker är du på ditt svar?" style="margin-top:8px"><span class="mute">Hur säker är du?</span><button type="button" data-c="guess" aria-pressed="false">Gissade</button><button type="button" data-c="mid" aria-pressed="false">Ganska säker</button><button type="button" data-c="sure" aria-pressed="false">Helt säker</button></div>
+        <div class="opts" id="qOpts" hidden></div><form class="ans" id="ansForm"><input id="ans" aria-label="Ditt svar" inputmode="decimal" autocomplete="off" placeholder="Ditt svar"><span class="unit" id="qUnit"></span><button class="pri">Kontrollera</button><button type="button" class="pm" data-pm="ans" aria-label="Byt tecken, plus eller minus">±</button></form><div class="row" id="confRow" role="group" aria-label="Hur säker är du på ditt svar?" style="margin-top:8px"><span class="mute">Hur säker är du?</span><button type="button" data-c="guess" aria-pressed="false">Gissade</button><button type="button" data-c="mid" aria-pressed="false">Ganska säker</button><button type="button" data-c="sure" aria-pressed="false">Helt säker</button></div>
         <div class="verdict" id="verdict"></div>
         <div id="hints"></div>
         <div class="row" style="margin-top:14px">
@@ -3359,6 +3395,8 @@ body:has(#gyPill:not([hidden])) .mm{bottom:calc(max(16px,env(safe-area-inset-bot
     </div>
   </div>
 </section>
+<dialog id="boD" class="gydlg bod" aria-labelledby="boT"><div class="boh"><div class="bopr" id="boPr" role="img"></div><button type="button" class="boik" data-a="stang" aria-label="Stäng passet"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <h2 id="boT" class="vh" tabindex="-1">Pluggpass</h2><div id="boI" class="boi"></div><div id="boF" class="bof"></div></dialog>
 
 <section class="view" id="v-plan">
   <div class="top"><div><h1>Planering</h1><p>Lägg in prov och inlämningar. Nedräkningen syns också på Idag.</p></div></div>
@@ -3370,6 +3408,7 @@ body:has(#gyPill:not([hidden])) .mm{bottom:calc(max(16px,env(safe-area-inset-bot
       <div><label for="evD">Datum</label><input id="evD" type="date" required style="width:100%"></div>
       <button class="pri">Lägg till</button>
       <div><label for="goalIn">Dagens mål (poäng)</label><input id="goalIn" type="number" min="5" max="300" step="5" style="width:100%"></div>
+      <div><label for="vmal">Pluggdagar per vecka</label><select id="vmal" style="width:100%"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></div>
       <label for="noai" class="row" style="color:var(--ink);font-weight:400;font-size:15px;flex-wrap:nowrap"><input type="checkbox" id="noai" style="min-height:0;width:22px;height:22px;flex:none"> Sparläge: stäng av AI så att inga tokens används. Övningar, kort, planering och kladd fungerar ändå.</label>
       <button type="button" id="calImp">Hämta prov från Google Kalender</button><p class="note" id="calImpMsg" style="margin:0" aria-live="polite">Letar efter händelser som heter något med prov, förhör, inlämning eller läxa de närmaste 90 dagarna. Autopiloten gör det här varje dag.</p>
       <label for="evPhoto" style="margin:0">Fota provschema, läxlapp eller skärm</label><input type="file" id="evPhoto" accept="image/*" multiple><p class="note" id="evPhotoMsg" style="margin:0" aria-live="polite">Claude läser av datum och ämnen och lägger in dem här.</p>
@@ -3400,7 +3439,8 @@ body:has(#gyPill:not([hidden])) .mm{bottom:calc(max(16px,env(safe-area-inset-bot
         <div class="xfb" id="exWrapPrev" style="margin-top:10px" hidden></div><label for="exC" style="margin-top:10px">Kurs</label><select id="exC" style="width:100%"></select>
         <div class="row" style="margin-top:10px"><div><label for="exLen">Tid</label><select id="exLen"><option value="30">30 min</option><option value="60" selected>60 min</option><option value="90">90 min</option></select></div>
           <div><label for="exN">Uppgifter</label><select id="exN"><option>5</option><option selected>8</option><option>12</option></select></div></div>
-        <label class="apc" id="exNPl" style="margin-top:8px"><input type="checkbox" id="exNP"> NP-format: delprov A, B och C med totalpoäng</label>
+        <label class="apc" id="exNPl" style="margin-top:8px"><input type="checkbox" id="exNP"> <span>NP-format: delprov <span id="exNPt">A, B och C</span> med totalpoäng</span></label>
+        <p class="mute" id="exGml" style="margin:6px 0 0" hidden>Riktiga gamla prov med facit finns hos <a href="https://www.umu.se/institutionen-for-tillampad-utbildningsvetenskap/np/np-2-4/tidigare-givna-prov/" target="_blank" rel="noopener">Umeå universitet</a>. Gör gärna ett helt med klocka innan det är dags.</p>
         <button type="button" class="pri" id="exStart" style="margin-top:12px;width:100%">Starta provet</button>
         <h3 style="margin-top:20px">Dina provresultat</h3><ul class="list" id="exHist" style="margin-top:6px"></ul>
       </div>
@@ -3664,7 +3704,7 @@ const SIKTE='<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="
 const KEY='studieplugg.v1';
 let S;
 if('serviceWorker' in navigator&&location.protocol==='https:'&&/github\.io$/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
-const fresh=()=>({v:1,t:0,goal:40,log:{},topics:{},cards:{},custom:[],events:[],essays:[],code:{},timer:null,seeded:false,pods:[],pnotes:{},kladd:{},noai:false,voices:{L:'rounded',E:'airy'},locV:'',engine:'claude',podLang:'en',focusMode:false,reward:{on:false,rule:'min10'},errs:[],examPlans:{},examRes:[],exam:null,merit:{or:'TETEP',g:{},ms:0,spc:false},typ:{goal:30,hist:[],rem:null,cache:{},last:{mode:'ord',secs:30,lang:'sv'},st:{c:{},p:{},m:{},o:{}}},vnot:{l:[],del:[]},maps:{l:[],del:[],cur:''},gymNu:null,mat:{l:[],del:[],dag:{},egna:{l:[],del:[]},fav:[],mal:{}},l3:{k:{}}});
+const fresh=()=>({v:1,t:0,goal:40,log:{},topics:{},cards:{},custom:[],events:[],essays:[],code:{},timer:null,seeded:false,pods:[],pnotes:{},kladd:{},noai:false,voices:{L:'rounded',E:'airy'},locV:'',engine:'claude',podLang:'en',focusMode:false,reward:{on:false,rule:'min10'},errs:[],examPlans:{},examRes:[],exam:null,merit:{or:'TETEP',g:{},ms:0,spc:false},typ:{goal:30,hist:[],rem:null,cache:{},last:{mode:'ord',secs:30,lang:'sv'},st:{c:{},p:{},m:{},o:{}}},vnot:{l:[],del:[]},maps:{l:[],del:[],cur:''},gymNu:null,mat:{l:[],del:[],dag:{},egna:{l:[],del:[]},fav:[],mal:{}},l3:{k:{}},boMin:10,vmal:4,rem:null});
 let sparat={};try{sparat=JSON.parse(localStorage.getItem(KEY)||'{}')||{};S=Object.assign(fresh(),sparat)}catch(e){S=fresh()}
 S.seeded=true;
 // Exempelproven som tidigare lades in vid första start tas bort (bara om titeln är oförändrad).
@@ -3694,7 +3734,7 @@ function mergeKey(k,lv,lt,r){const newer=(r.t||0)>(lt||0),base=JSON.parse(JSON.s
     if(k==='log')for(const[d,o]of Object.entries(other)){const b=base[d]||(base[d]={});for(const[f,x]of Object.entries(o))if(typeof x==='number')b[f]=Math.max(b[f]||0,x)}
     const lista=(b,o,f='l')=>{const del=new Set([...(b.del||[]),...(o.del||[])]),by=new Map();for(const x of[...(b[f]||[]),...(o[f]||[])]){if(!x||del.has(x.id))continue;const i=x.id??JSON.stringify(x);if(!by.has(i)||(x.t||0)>(by.get(i).t||0))by.set(i,x)}b[f]=[...by.values()].sort((a,b)=>(a.ts||0)-(b.ts||0));b.del=[...del].slice(-500)};
     // gym: pass per id, senast ändrat vinner. Egna övningar, program och inställningar som bara finns på ena sidan följer med.
-    if(k==='gym'&&Array.isArray(other.w)&&Array.isArray(base?.w)){lista(base,other,'w');const eg=new Set((base.egna||[]).map(x=>x?.n));if(other.egna||base.egna)base.egna=[...(base.egna||[]),...(other.egna||[]).filter(x=>x&&!eg.has(x.n))];for(const f in other)if(!(f in base))base[f]=other[f]}
+    if(k==='gym'&&Array.isArray(other.w)&&Array.isArray(base?.w)){lista(base,other,'w');const eg=new Set((base.egna||[]).map(x=>x?.n));if(other.egna||base.egna)base.egna=[...(base.egna||[]),...(other.egna||[]).filter(x=>x&&!eg.has(x.n))];for(const f in other)if(!(f in base))base[f]=other[f];if(other.not)base.not={...other.not,...base.not}}
     if(k==='maps'||k==='vnot')lista(base,other);
     // mat: rader och egna livsmedel per id, dagssummor (äldre dagar) tas från den sida som räknat flest rader
     if(k==='l3'){const a=base.k||(base.k={});for(const[i,o]of Object.entries(other.k||{}))a[i]=a[i]&&o?{n:Math.max(a[i].n||0,o.n||0),r:a[i].r||o.r?1:0,g:Math.max(a[i].g||0,o.g||0),t:Math.max(a[i].t||0,o.t||0)}:a[i]||o}
@@ -4500,6 +4540,7 @@ function gyIdag(ix=gyIx()){const prog=gyProgP(),tk=ix.tk,vila=gyVila(ix);
     if(ut.length)skal.push(gyOch(gyLc(ut))+` är troligen utvilade.`);if(l)skal.push(`Du har ${nf(gjort[l]||0)} av 8 set för ${l.toLowerCase()} de senaste 7 dagarna.`);
     if(dagar[val.namn]>6)skal.push(`Det var ${dagar[val.namn]} dagar sedan du körde ${val.namn}.`)}
   const alla=[...mallar,...GYT.map(([namn,ex])=>({namn,ex}))].filter((m,i,a)=>a.findIndex(y=>y.namn===m.namn)===i);
+  const pv=exams()[0],pd=pv?daysTo(pv.date):99;if(!nytt&&lage==='pass'&&pd<=7)skal.unshift(`Prov ${pd?pd===1?'i morgon':'om '+pd+' dagar':'i dag'}. Kör gärna kort: "Kort om tid" i passet halverar seten, och styrkan håller i sig.`);
   return{lage,val:val||mallar[0],skal:skal.slice(0,2),andra:alla.filter(m=>m.namn!==(val||mallar[0]).namn).slice(0,2),vila,gjort,nu,idag,nytt}}
 
 /* ---------- Nästa vikt (E4) ---------- */
@@ -4710,6 +4751,8 @@ function gyPlH(kg){const b=gyStang();if(kg==null)return'';if(kg<b)return`<p clas
   return`<p class="gypl"><span class="gysk" aria-hidden="true">${u.map(p=>`<i data-p="${p}">${gyKg(p)}</i>`).join('')}</span><span>${u.length?`Per sida: <b>${u.map(gyKg).join(' + ')}</b>`:`Bara stången, ${b} kg`}${rest>1e-6?`. ${gyKg(rest)} kg går inte jämnt ut`:''}</span></p>`}
 const gyVarm=(kg,bar=gyStang())=>(bar?[[0,10]]:[]).concat([[.4,8],[.6,5],[.8,3]]).map(([p,r])=>({kg:Math.max(bar,r25(kg*p)),r})).filter((x,i,a)=>x.kg>0&&x.kg<kg&&(!i||x.kg>a[i-1].kg));
 const gyRIR=['0','1','2','3','4'],gyRirB=(e,l,gy,nr)=>gyRIR.map(k=>{const m=e.mal!=null?+k===Math.min(4,e.mal):k>0&&k<4;return`<button type="button" data-gy="${gy}" data-v="${k}" class="${m?'m':''}" aria-label="${nr}${k==='4'?'4 eller fler':k} reps kvar${m?', målet':''}"${gy==='rir'?` aria-pressed="${String(l.rir)===k||k==='0'&&l.rir==='F'}"`:''}><b>${k==='4'?'4+':k}</b><span>${k==='0'?'max':m?'mål':k==='4'?'lätt':''}</span></button>`}).join('');
+// Egen rad per övning, till exempel "sits 4, smalt grepp". Ligger i S.gym.not[namn].
+const gyNot=n=>S.gym?.not?.[String(n).toLowerCase()]||'';
 function gyLRita(){const s=S.gymNu;if(!s)return;const e=gyE(),mid=gyLEl.querySelector('.gylm'),sy=mid&&mid.dataset.i==s.i?mid.scrollTop:0;gyLEl.className='gydlg gylive'+(gyOv?' ov':'');
   const topp=`<div class="gylt"><button type="button" class="gyik" data-gy="mini" aria-label="Minimera, passet fortsätter">${gyI(GYI.ner)}</button><div class="gyltm"><p><b>${esc(s.type||'Pass')}</b><span id="gyLTid"></span></p><div class="gyv" id="gyV" hidden><button type="button" data-gy="vminus" aria-label="15 sekunder mindre vila">−15</button><b id="gyLV" role="timer" aria-label="Vila kvar" aria-live="off"></b><button type="button" data-gy="vplus" aria-label="15 sekunder mer vila">+15</button><button type="button" data-gy="vskip" aria-label="Hoppa över vilan">${gyI(GYI.fram,20)}</button></div></div><button type="button" class="gyovb" data-gy="ov" aria-expanded="${gyOv}" aria-controls="gyLO">${gyI(GYI.lista,20)}<span>${s.ex.filter(gyFardig).length}/${s.ex.length}</span><em class="gysr">övningar klara, visa hela passet</em></button><i id="gyVb" hidden></i></div>
     ${s.ex.length>1?`<ol class="gyband" aria-label="Övningarna i passet">${s.ex.map((y,i)=>{const k=gyKl(y).length;return`<li><button type="button" data-gy="gatill" data-i="${i}" class="${i===s.i?'akt':''}${gyFardig(y)?' k':''}${y.hop?' hop':''}"${i===s.i?' aria-current="step"':''} aria-label="${esc(y.n)}, ${y.hop?'överhoppad':`${k} av ${y.st} set`}">${gyBild(y.n)}${gyFardig(y)&&!y.hop?`<em>${gyI(GYI.bock,16)}</em>`:''}<s><b style="width:${Math.min(100,k/y.st*100)}%"></b></s></button></li>`}).join('')}</ol>`:''}`;
@@ -4724,6 +4767,7 @@ function gyLRita(){const s=S.gymNu;if(!s)return;const e=gyE(),mid=gyLEl.querySel
       <div class="gylk"><button type="button" data-gy="byt"${e.ont?' disabled':''}>${gyI(GYI.byt,20)}Byt</button><button type="button" data-gy="ont">${gyI(GYI.ont,20)}Ont</button><button type="button" data-gy="mer">${gyI(GYI.mer,20)}Mer</button></div>
       ${x.s==='V'||x.s&&!e.uni?`<div class="gyseg" role="group" aria-label="Båda sidor eller en i taget">${[['','Båda samtidigt'],['1','En sida i taget']].map(([k,t])=>`<button type="button" data-gy="uni" data-v="${k}" class="${!!k===!!e.uni?'on':''}" aria-pressed="${!!k===!!e.uni}">${t}</button>`).join('')}</div>`:''}
       <p class="gyltip${f?.skal==='hoj'?' hoj':''}">${esc(e.hop?(e.ont?'Borttagen i dag. Vila den och prata med någon om det inte går över.':'Överhoppad. Du kan ta med den igen under Mer.'):K.length>=e.st?`Alla ${e.st} set klara.`:f?f.text:gyHalv(e,x)!=null?'Första gången en sida i taget. Börja runt halva vikten, med din svagare sida, och gör lika många på den andra.':tids?'Första gången. Sluta innan formen släpper.':x.u==='V'?'Första gången. Gör så många du klarar med bra teknik.':`Första gången. Välj en vikt du klarar ${Math.max(10,e.rr[0])}–15 gånger utan att det tar stopp.`)}</p>
+      ${gyNot(e.n)?`<p class="gynot"><span class="vh">Din anteckning: </span>${esc(gyNot(e.n))}</p>`:''}
       <ol class="gyrad"><li class="h" aria-hidden="true"><div><span>Set</span><span>Sist</span><span>I dag</span><span></span></div></li>${rad}</ol>
       ${varm.length?`<div class="gyvarm"><span>Värm upp</span>${varm.map((y,j)=>`<button type="button" data-gy="varm" data-kg="${y.kg}" data-r="${y.r}" class="${j<vk?'k':''}" ${j<vk?'disabled':''}>${j<vk?gyI(GYI.bock,16):''}${gyKg(y.kg)}×${y.r}</button>`).join('')}</div>`:''}
       </div>`;
@@ -4734,7 +4778,7 @@ function gyLRita(){const s=S.gymNu;if(!s)return;const e=gyE(),mid=gyLEl.querySel
       +(red?`<div class="gydub"><button type="button" data-gy="setbort">Ta bort</button><button type="button" class="pri gystor" id="gyMain" data-gy="setspar">Spara ${nr}</button></div>`
       :klar?`<div class="gydub"><button type="button" data-gy="extra">${e.hop?'Ta med igen':'Ett set till'}</button>${nx<0?'<button type="button" class="pri gystor" id="gyMain" data-gy="avsluta">Avsluta passet</button>':`<button type="button" class="pri gystor" id="gyMain" data-gy="gatill" data-i="${nx}"><span>Nästa</span> ${esc(s.ex[nx].n)}</button>`}</div>`
       :`<button type="button" class="${fr?'gyutan':'pri gystor'}" id="gyMain" data-gy="klart">${NR} klart${fr?', utan RIR':''}</button>`)}
-  const lo=`<aside class="gylo" id="gyLO" aria-label="Hela passet"><div class="gybh"><h2 tabindex="-1">Hela passet</h2><button type="button" class="gyik gyovx" data-gy="ov" aria-label="Stäng översikten">${gyI(GYI.kryss)}</button></div><ol>${s.ex.map((y,i)=>`<li class="${i===s.i?'akt':''}${gyFardig(y)?' k':''}"><button type="button" class="gylog" data-gy="gatill" data-i="${i}"${i===s.i?' aria-current="step"':''}>${gyBild(y.n)}<b>${esc(y.n)}</b><span>${y.hop?(y.ont?'Borttagen, ont':'Överhoppad'):`${gyKl(y).length} av ${y.st} set`}</span></button><button type="button" class="gyik" data-gy="flytta" data-i="${i}" data-d="-1"${i?'':' disabled'} aria-label="Flytta upp ${esc(y.n)}">${gyI(GYI.upp,20)}</button><button type="button" class="gyik" data-gy="flytta" data-i="${i}" data-d="1"${i<s.ex.length-1?'':' disabled'} aria-label="Flytta ner ${esc(y.n)}">${gyI(GYI.ner,20)}</button><button type="button" class="gyik" data-gy="exbort" data-i="${i}" aria-label="Ta bort ${esc(y.n)}">${gyI(GYI.kryss,18)}</button></li>`).join('')}</ol><button type="button" class="gyadd" data-gy="lagg">Lägg till övning</button><div class="gyfot"><button type="button" data-gy="avsluta">Avsluta passet</button><button type="button" class="gytxt" data-gy="avbryt">Avbryt utan att spara</button></div></aside>`;
+  const lo=`<aside class="gylo" id="gyLO" aria-label="Hela passet"><div class="gybh"><h2 tabindex="-1">Hela passet</h2><button type="button" class="gyik gyovx" data-gy="ov" aria-label="Stäng översikten">${gyI(GYI.kryss)}</button></div><ol>${s.ex.map((y,i)=>`<li class="${i===s.i?'akt':''}${gyFardig(y)?' k':''}"><button type="button" class="gylog" data-gy="gatill" data-i="${i}"${i===s.i?' aria-current="step"':''}>${gyBild(y.n)}<b>${esc(y.n)}</b><span>${y.hop?(y.ont?'Borttagen, ont':'Överhoppad'):`${gyKl(y).length} av ${y.st} set`}</span></button><button type="button" class="gyik" data-gy="flytta" data-i="${i}" data-d="-1"${i?'':' disabled'} aria-label="Flytta upp ${esc(y.n)}">${gyI(GYI.upp,20)}</button><button type="button" class="gyik" data-gy="flytta" data-i="${i}" data-d="1"${i<s.ex.length-1?'':' disabled'} aria-label="Flytta ner ${esc(y.n)}">${gyI(GYI.ner,20)}</button><button type="button" class="gyik" data-gy="exbort" data-i="${i}" aria-label="Ta bort ${esc(y.n)}">${gyI(GYI.kryss,18)}</button></li>`).join('')}</ol><button type="button" class="gyadd" data-gy="lagg">Lägg till övning</button>${s.ex.some(y=>!gyFardig(y)&&y.st-gyKl(y).length>1)?'<button type="button" class="gyadd" data-gy="kort">Kort om tid? Halvera seten</button>':''}<div class="gyfot"><button type="button" data-gy="avsluta">Avsluta passet</button><button type="button" class="gytxt" data-gy="avbryt">Avbryt utan att spara</button></div></aside>`;
   gyLEl.innerHTML=`<div class="gyl1">${topp}${mitt}<div class="gylf">${fot}</div></div>${lo}<p class="gytoast" id="gyLMsg" role="status"></p>`;const m=gyLEl.querySelector('.gylm');gyRUpd();gyLTick();
   // Setet du är på ska synas i listan, och övningen du är på i bildremsan.
   const syn=(q,b)=>{if(!b)return;const r=q.getBoundingClientRect(),k=b.getBoundingClientRect();if(k.bottom>r.bottom-8)q.scrollTop+=k.bottom-r.bottom+8;if(k.left<r.left+16)q.scrollLeft+=k.left-r.left-16;else if(k.right>r.right-16)q.scrollLeft+=k.right-r.right+16};
@@ -4778,22 +4822,27 @@ GYA.flytta=b=>{const s=S.gymNu,i=+b.dataset.i,j=i+ +b.dataset.d,a=s.ex[s.i];[s.e
 GYA.exbort=b=>{const s=S.gymNu,i=+b.dataset.i,n=s.ex[i].n;gyRed=null;gyBackup(n+' är borttagen ur passet.',()=>{s.ex.splice(i,1);if(s.i>i||s.i>=s.ex.length)s.i=Math.max(0,s.i-1)})};
 function gyLaggTill(n){const s=S.gymNu;if(!s)return;const i=s.ex.length?s.i+1:0;s.ex.splice(i,0,gyLEx(n,3,...(gyInfo(n).tid?[30,60]:gySenast(gyNyckel(n,false)).at(-1)?.rr||[8,12])));if(s.ex.length===1||gyFardig(s.ex[s.i]))s.i=i;gyOv=false;save();gyLRita();gySag(n+' är tillagd.');gyFokus()}
 GYA.lagg=()=>gyValj('Lägg till övning',gyLaggTill);
-GYA.byt=()=>{const e=gyE();gyValj('Byt ut '+e.n,n=>{const s=S.gymNu,i=s.i,ny=gyLEx(n,Math.max(1,e.st-gyKl(e).length),...e.rr);if(gyInfo(n).tid)ny.rr=[30,60];gyBackup(`${e.n} byttes mot ${n}.`,()=>{if(e.sets.length){e.st=Math.max(1,gyKl(e).length);e.hop=gyKl(e).length?undefined:1;s.ex.splice(i+1,0,ny);s.i=i+1}else s.ex[i]=ny})},gyInfo(e.n))};
-// Välj en övning: samma muskel först vid byte.
+GYA.sist=()=>{const s=S.gymNu,e=gyE();$('#gySheet').close();gyRed=null;delete e.nu;gyBackup(e.n+' ligger sist i passet.',()=>{s.ex.push(s.ex.splice(s.i,1)[0]);const n=s.ex.findIndex(y=>!gyFardig(y));s.i=n<0?0:n})};
+// Ont om tid eller prov i veckan: samma vikter, ungefär hälften av seten. Det som är gjort räknas.
+GYA.kort=()=>{gyOv=false;gyBackup('Ungefär hälften av seten är borttagna. Kör samma vikter.',()=>{for(const e of S.gymNu.ex)if(!gyFardig(e))e.st=Math.max(1,gyKl(e).length,Math.ceil(e.st/2))})};
+GYA.byt=()=>{const e=gyE();gyValj('Byt ut '+e.n,n=>{const s=S.gymNu,i=s.i,ny=gyLEx(n,Math.max(1,e.st-gyKl(e).length),...e.rr);if(gyInfo(n).tid)ny.rr=[30,60];gyBackup(`${e.n} byttes mot ${n}.`,()=>{if(e.sets.length){e.st=Math.max(1,gyKl(e).length);e.hop=gyKl(e).length?undefined:1;s.ex.splice(i+1,0,ny);s.i=i+1}else s.ex[i]=ny})},gyInfo(e.n),S.gymNu.ex.some(y=>y!==e&&!gyFardig(y))?'<button type="button" class="gyadd" data-gy="sist">Är den upptagen? Ta den sist</button>':'')};
+// Välj en övning. Vid byte: samma muskel och samma sorts rörelse först, helst med annan utrustning (den vanliga orsaken är att platsen är upptagen).
 let gyValjF=null;
-function gyValj(rub,f,lik){gyValjF=f;gyBlad(rub,`<input type="search" id="gyVQ" placeholder="Sök övning eller muskel" aria-label="Sök övning" autocomplete="off"><div id="gyVL" class="gyvl"></div>`,'hog');
-  const rita=()=>{const q=$('#gyVQ').value.trim().toLowerCase(),ix=gyIx(),n=x=>ix.E.get(gyNyckel(x.n,false))?.pass.length||ix.E.get(gyNyckel(x.n,true))?.pass.length||0,p=x=>(lik&&x.p[0]===lik.p[0]?1000:0)+Math.min(999,n(x)),L=[...gyEgna(),...GYB].filter(x=>(!lik||x.n!==lik.n)&&(!q||q.split(/\s+/).every(w=>gySokT(x).includes(w)))).sort((a,b)=>p(b)-p(a)||0);
-    const eg=$('#gyVQ').value.trim();$('#gyVL').innerHTML=L.map(x=>`<button type="button" class="bi" data-n="${esc(x.n)}">${gyBild(x.n)}<b>${esc(x.n)}</b><span>${esc(gyOch(gyLc(x.p)))}${n(x)?` · ${n(x)} pass`:''}</span></button>`).join('')+(eg.length>1&&!L.some(x=>x.n.toLowerCase()===q)?`<button type="button" data-n="${esc(eg.slice(0,60))}"><b>Lägg till ”${esc(eg)}”</b><span>Egen övning</span></button>`:'')};
+function gyValj(rub,f,lik,topp=''){gyValjF=f;gyBlad(rub,`${topp}<input type="search" id="gyVQ" placeholder="Sök övning eller muskel" aria-label="Sök övning" autocomplete="off"><div id="gyVL" class="gyvl"></div>`,'hog');
+  const rita=()=>{const q=$('#gyVQ').value.trim().toLowerCase(),ix=gyIx(),n=x=>ix.E.get(gyNyckel(x.n,false))?.pass.length||ix.E.get(gyNyckel(x.n,true))?.pass.length||0,p=x=>(lik&&x.p[0]===lik.p[0]?1000+(gyFler(x)===gyFler(lik)?400:0)+(x.u!==lik.u?200:0):0)+Math.min(150,n(x)*10),L=[...gyEgna(),...GYB].filter(x=>(!lik||x.n!==lik.n)&&(!q||q.split(/\s+/).every(w=>gySokT(x).includes(w)))).sort((a,b)=>p(b)-p(a)||0);
+    const eg=$('#gyVQ').value.trim();$('#gyVL').innerHTML=L.map(x=>`<button type="button" class="bi" data-n="${esc(x.n)}">${gyBild(x.n)}<b>${esc(x.n)}</b><span>${esc(gyOch(gyLc(x.p)))}${lik&&GYU[x.u]?' · '+GYU[x.u].toLowerCase():''}${n(x)?` · ${n(x)} pass`:''}</span></button>`).join('')+(eg.length>1&&!L.some(x=>x.n.toLowerCase()===q)?`<button type="button" data-n="${esc(eg.slice(0,60))}"><b>Lägg till ”${esc(eg)}”</b><span>Egen övning</span></button>`:'')};
   $('#gyVQ').oninput=rita;$('#gyVL').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;$('#gySheet').close();gyValjF?.(b.dataset.n)};rita()}
 GYA.teknik=()=>gyOvnBlad(gyE().n);
 GYA.mer=()=>{const e=gyE(),x=gyInfo(e.n),k=e.n.toLowerCase(),se=S.gym?.steg?.[k]||'',v=S.gym?.vila?.[k]||'';
   gyBlad(e.n,`<div class="gymer"><button type="button" data-gy="hoppa">${e.hop?'Ta med övningen igen':'Hoppa över i dag'}</button><button type="button" data-gy="stmin"${e.st<=Math.max(1,gyKl(e).length)?' disabled':''}>Ett set mindre</button><button type="button" data-gy="stplus">Ett set mer</button>${x.u!=='V'&&!gyKl(e).length?'<button type="button" data-gy="varmpa">Visa uppvärmning</button>':''}</div>
+    <div class="gyfalt"><label for="gyMNot">Anteckning till nästa gång</label><input id="gyMNot" maxlength="80" placeholder="Till exempel sits 4, smalt grepp" value="${esc(gyNot(e.n))}"></div>
     <div class="gyfalt"><label for="gyMRr">Reps att sikta på</label><select id="gyMRr">${(x.tid?[[20,40],[30,60],[45,90]]:[[3,5],[5,8],[6,10],[8,12],[10,15],[12,20]]).concat([e.rr].filter(r=>r)).filter((r,i,a)=>a.findIndex(y=>y[0]===r[0]&&y[1]===r[1])===i).map(r=>`<option value="${r}"${r[0]===e.rr[0]&&r[1]===e.rr[1]?' selected':''}>${gyRr(r[0],r[1],x)}</option>`).join('')}</select>
     <label for="gyMV">Vilotid för övningen</label><select id="gyMV"><option value="">Förval, ${gyMS(gyVilSek({...e,n:e.n}))}</option>${[60,75,90,120,150,180,240,300].map(t=>`<option value="${t}"${t===+v?' selected':''}>${gyMS(t)}</option>`).join('')}</select>
     ${x.u==='V'?'':`<label for="gyMS">Minsta viktsteg</label><select id="gyMS"><option value="">Förval, ${gyKg(gySteg(x,gyNuV(e).kg||20))} kg</option>${[.5,1,1.25,2,2.5,4,5,7,10].map(t=>`<option value="${t}"${t===+se?' selected':''}>${gyKg(t)} kg</option>`).join('')}</select>`}
     ${x.u==='S'?`<label for="gyMB">Stångens vikt</label><select id="gyMB">${[20,15,10].map(t=>`<option value="${t}"${t===gyStang()?' selected':''}>${t} kg</option>`).join('')}</select>`:''}</div>
     <label class="gyuni"><input type="checkbox" id="gyMU"${e.uni?' checked':''}> En sida i taget (ett set är båda sidorna)</label><label class="gyuni"><input type="checkbox" id="gyMA"${S.gym?.autoVila!==false?' checked':''}> Starta vilan själv efter varje set</label>`);
   const satt=(f,v)=>{const o=S.gym[f]||(S.gym[f]={});v?o[k]=+v:delete o[k]},klar=()=>{gySpar();gyLRita()};
+  $('#gyMNot').oninput=y=>{(S.gym.not||(S.gym.not={}))[k]=y.target.value.trim();gySpar()};$('#gyMNot').onchange=klar;
   $('#gyMRr').onchange=y=>{e.rr=y.target.value.split(',').map(Number);if(!gyKl(e).length)delete e.nu;klar()};$('#gyMV').onchange=y=>{satt('vila',y.target.value);klar()};if($('#gyMS'))$('#gyMS').onchange=y=>{satt('steg',y.target.value);klar()};if($('#gyMB'))$('#gyMB').onchange=y=>{S.gym.stang=+y.target.value;klar()};
   $('#gyMU').onchange=y=>{e.uni=y.target.checked;delete e.nu;klar()};$('#gyMA').onchange=y=>{S.gym.autoVila=y.target.checked;klar()}};
 GYA.hoppa=()=>{const e=gyE();$('#gySheet').close();if(e.hop){delete e.hop;delete e.ont;save();gyLRita();return}gyBackup(e.n+' är överhoppad.',()=>{e.hop=1;const n=gyNasta();if(n>=0)S.gymNu.i=n})};
@@ -6153,6 +6202,88 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-lb]');if(b
 addEventListener('sp:route',e=>{if(e.detail!=='labb'&&(lb3||$('#lbScen').firstElementChild&&lbSteg))lbStang()});
 console.assert(LB.every(u=>TNAME[u.omr]&&lbAmne(u)),'3D-uppgifter: kurs eller moment saknas',LB.filter(u=>!TNAME[u.omr]||!lbAmne(u)).map(u=>[u.id,CBY[u.kurs]?.subj]));
 console.assert(lbRatt(63.5,63.502)&&!lbRatt(60,63.5)&&lbEnhet(17.64,63.5)&&!lbEnhet(0,5)&&lbRatt(0,0),'lbRatt');
+/* ===== Börja: ett tryck, appen väljer. Blandar kort, uppgifter och gamla fel. Allt sparas direkt, så det går att sluta efter varje sak. =====
+   Bara lokala uppgifter (GEN): passet väntar aldrig på AI. S.boMin = senast valda längd, S.vmal = pluggdagar per vecka. */
+const BOL={2:[2,1],10:[6,3],25:[12,8]};// minuter: [kort, uppgifter]
+let bo=null;
+const boDag=()=>{const t=pdate(today()),m=(t.getDay()+6)%7;return Array.from({length:7},(_,i)=>addDays(today(),i-m))};
+const boVecka=()=>boDag().filter(k=>pts(k)>0).length,boMal=()=>S.vmal||4;
+// Dagar sedan senaste pluggdagen före i dag. Infinity = aldrig pluggat i appen.
+const boBorta=()=>{const tk=today(),k=Object.keys(S.log).filter(k=>k<tk&&pts(k)>0).sort().at(-1);return k?daysTo(tk)-daysTo(k):Infinity};
+const boTillbaka=()=>{const b=boBorta();return b>=3&&b<1/0&&!pts(today())};
+const boLen=()=>boTillbaka()?2:BOL[S.boMin]?S.boMin:10;
+const boOmr=(kurs,omr)=>COURSES.find(c=>c.name===kurs)?.topics.find(t=>t[1]===omr&&GEN[t[0]])?.[0];
+// Områden i turordning: dagens provplugg, gamla fel (en gång i veckan per fel), svaga områden och sedan blandat ur kurserna.
+function boOmraden(n){const tk=today(),ut=[],lagg=(t,x={})=>{if(GEN[t]&&!ut.some(u=>u.t===t))ut.push({t,...x})};
+  for(const e of exams()){const d=S.examPlans?.[e.id]?.days?.find(x=>x.d===tk);if(d&&!d.done)for(const t of[...d.areas].sort(()=>Math.random()-.5).slice(0,Math.max(1,n>>1)))lagg(t,{av:'Inför '+e.title})}
+  const fel=(S.errs||[]).filter(e=>Date.now()-e.ts>6e7&&(!e.igen||daysTo(tk)-daysTo(e.igen)>=7)&&boOmr(e.course,e.area)).slice(-12).sort(()=>Math.random()-.5).slice(0,Math.ceil(n/3));
+  const svag=Object.entries(S.topics).filter(([t,s])=>GEN[t]&&s.r+s.w>=3&&s.r/(s.r+s.w)<.75).sort((a,b)=>a[1].r/(a[1].r+a[1].w)-b[1].r/(b[1].r+b[1].w)).map(x=>x[0]);
+  const prov=ut.length;for(const e of fel)lagg(boOmr(e.course,e.area),{av:'Samma sorts uppgift som du missade förut, med nya tal',e});
+  for(const t of svag.slice(0,Math.ceil(n/3)))lagg(t);
+  const mina=myC().filter(c=>['matte','fysik','teknik'].includes(CBY[c].subj)).flatMap(c=>CBY[c].topics.map(t=>t[0])).filter(t=>GEN[t]),ov=mina.filter(t=>S.topics[t]),resten=(ov.length>=n?ov:mina).sort(()=>Math.random()-.5);
+  for(const t of resten){if(ut.length>=n)break;lagg(t)}
+  const u=ut.slice(0,n);for(let i=0;u.length&&u.length<n;i++)u.push({t:u[i].t,av:u[i].av});return u}
+function boPlan(min){const[k,n]=BOL[min],tk=today(),eg=new Set(S.custom.map(c=>c.id)),d=c=>(S.cards[c.id]?.d||tk)+(eg.has(c.id)?0:1),kort=allCards().filter(due).sort((a,b)=>d(a).localeCompare(d(b))).slice(0,k).map(c=>({kort:c})),upp=boOmraden(n+(k-kort.length>>1)),L=[];
+  // Lätt start: ett kort först. Sedan ligger uppgifterna jämnt utspridda.
+  const tot=kort.length+upp.length;for(let i=0;i<tot;i++)L.push(kort.length&&(!i||!upp.length||kort.length/(kort.length+upp.length)>=k/(k+n))?kort.shift():upp.shift()||kort.shift());return L}
+function boStart(min=boLen()){if(S.exam)return;bo={min,L:boPlan(min),i:0,kort:0,upp:0,ratt:0,nydag:!pts(today())};S.boMin=boTillbaka()?S.boMin:min;save();if(!$('#boD').open)$('#boD').showModal();boVis()}
+function boVis(){const x=bo.L[bo.i];$('#boPr').innerHTML=bo.L.map((_,i)=>`<i class="${i<bo.i?'k':i===bo.i?'nu':''}"></i>`).join('');$('#boPr').setAttribute('aria-label',x?`${bo.i+1} av ${bo.L.length}`:'Klart');$('#boPr').hidden=!bo.L.length;
+  if(!x)return boSlut();x.kort?boKort(x):boUpp(x);$('#boD').scrollTop=0}
+function boNasta(){bo.i++;boVis()}
+function boKort(x){const c=x.kort;$('#boT').textContent='Repetitionskort';
+  $('#boI').innerHTML=`<p class="mute">${esc(cardSrc(c)||'Repetition')}</p><div class="bokt">${esc(c.f)}</div><div class="bosv" aria-live="polite"></div>`;math($('#boI'));
+  $('#boF').innerHTML='<button type="button" class="pri bob" data-a="visa">Visa svar</button>';$('#boF button').focus()}
+function boUpp(x){const l=autoLvl(x.t),p=qPool(x.t,l);x.q??={...pick(p)(),t:x.t,l};if(x.e)x.e.igen=today();const q=x.q;$('#boT').textContent='Uppgift';
+  $('#boI').innerHTML=`<p class="mute">${esc(tN(x.t))}${x.av?'. '+esc(x.av)+'.':''}</p><div class="bokt bouq"></div>${q.opts?`<div class="opts boop">${q.opts.map((_,i)=>`<button type="button" class="opt" data-k="${i}"></button>`).join('')}</div>`:`<form class="boan"><input id="boS" aria-label="Ditt svar" inputmode="decimal" autocomplete="off" placeholder="Ditt svar"><span class="unit">${esc(q.u||'')}</span><button type="button" class="pm" data-pm="boS" aria-label="Byt tecken, plus eller minus">±</button></form>`}<div class="bosv" aria-live="polite"></div>`;
+  $('#boI .bouq').textContent=q.q;q.opts?.forEach((o,i)=>$$('#boI .opt')[i].textContent=o);math($('#boI'));
+  $('#boF').innerHTML=`${q.opts?'':'<button type="button" class="pri bob" data-a="svara">Svara</button>'}<div class="row"><button type="button" data-a="led"${q.h?.length?'':' disabled'}>Ledtråd</button><button type="button" data-a="hoppa">Hoppa över</button></div>`;(q.opts?$('#boI .opt'):$('#boT')).focus({preventScroll:true})}
+const boSag=(c,t)=>{const d=document.createElement('div');d.className=c;d.textContent=t;$('#boI .bosv').append(d);math(d);d.scrollIntoView({block:'nearest'})};
+function boLed(x){const h=x.q.h||[];x.h??=0;if(x.h<h.length)boSag('hint','Ledtråd: '+h[x.h++]);const b=$('#boF [data-a=led]');if(b&&x.h>=h.length)b.disabled=true}
+function boSvar(x,ok,ans){const q=x.q;x.n=(x.n||0)+1;act('kurser');
+  if(x.n===1){lart(x.t,q.l,ok?(x.h?.5:1):0);bo.upp++;if(ok)bo.ratt++;bump('q');if(!ok)errAdd(errInfo(q,ans,null),document.createElement('div'))}
+  if(ok||x.n>1){$$('#boI .opt').forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add('ok')});const f=$('#boS');if(f)f.disabled=true;
+    boSag('verdict'+(ok?' ok':''),ok?pick(['Rätt!','Helt rätt.','Rätt svar!']):'Så här löser man den.');if(!ok||x.n>1)boSag('sol',`${q.s}\nSvar: ${q.opts?q.opts[q.a]:T(q.a)} ${q.u||''}`);
+    $('#boF').innerHTML='<button type="button" class="pri bob" data-a="nasta">Nästa</button>';$('#boF button').focus({preventScroll:true})}
+  else{boSag('verdict no','Inte riktigt. Ta ledtråden och prova en gång till.');boLed(x);const f=$('#boS');if(f){f.select();f.focus()}}}
+const boVeckaH=()=>{const D=boDag(),tk=today();return`<span class="bov" aria-hidden="true">${D.map((k,i)=>`<i class="${pts(k)>0?'k':''}${k===tk?' nu':''}">${'MTOTFLS'[i]}</i>`).join('')}</span><span>${boVecka()} av ${boMal()} pluggdagar den här veckan</span>`};
+function boSlut(){const k=bo.kort,u=bo.upp,nagot=k||u,mal=bo.nydag&&nagot&&boVecka()===boMal();$('#boT').textContent='Passet är klart';
+  const gj=[k?`${k} kort`:'',u?`${u} ${u===1?'uppgift':'uppgifter'}`:''].filter(Boolean).join(' och ');
+  $('#boI').innerHTML=`<div class="bosl"><h3>${nagot?mal?'Veckans mål är nått':'Klart':'Inget gjort den här gången'}</h3><p>${nagot?`Du gjorde ${gj}${bo.ratt?`, ${bo.ratt} av ${u} rätt på första försöket`:''}.`:'Det gör inget. Ett enda kort räcker för att dagen ska räknas.'}</p><p class="bovr">${boVeckaH()}</p></div>`;
+  $('#boF').innerHTML='<button type="button" class="pri bob" data-a="stang">Klar</button><button type="button" class="bob" data-a="igen">En omgång till</button>';$('#boF button').focus()}
+$('#boI').addEventListener('submit',e=>{e.preventDefault();boKlick('svara')});
+$('#boI').onclick=e=>{const b=e.target.closest('.opt'),x=bo?.L[bo.i];if(!b||b.disabled||!x?.q)return;const ok=+b.dataset.k===x.q.a;b.classList.add(ok?'ok':'no');b.disabled=true;boSvar(x,ok,x.q.opts[+b.dataset.k])};
+function boKlick(a,g){const x=bo?.L[bo.i];
+  if(a==='stang')return $('#boD').close();
+  if(a==='igen')return boStart(bo.min);
+  if(a==='nasta'||a==='hoppa')return boNasta();
+  if(a==='visa'){$('#boI .bosv').innerHTML=`<div class="bobak">${esc(x.kort.b)}</div>`;math($('#boI .bosv'));$('#boF').innerHTML='<div class="bo3"><button type="button" class="red" data-a="kort" data-g="1">Kunde inte</button><button type="button" data-a="kort" data-g="2">Svårt</button><button type="button" class="pri" data-a="kort" data-g="3">Kunde</button></div>';$('#boF .pri').focus({preventScroll:true});return}
+  if(a==='kort'){const c=x.kort,pv=S.cards[c.id]&&{...S.cards[c.id]};S.cards[c.id]=fsrs(S.cards[c.id],g,undefined,retFor(c));cardDone(c.id,pv,S.cards[c.id]);queue=[];bo.kort++;act('kort');bump('c');return boNasta()}
+  if(a==='led')return boLed(x);
+  if(a==='svara'&&x?.q&&!x.q.opts&&!$('#boS').disabled){const v=num($('#boS').value);if(isNaN(v)){boSag('verdict no','Skriv ett tal, till exempel 2,5 eller 3/4.');return}boSvar(x,Math.abs(v-x.q.a)<=(x.q.tol??Math.max(.011,Math.abs(x.q.a)*.01)),$('#boS').value)}}
+$('#boD').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)boKlick(b.dataset.a,+b.dataset.g)});
+$('#boD').addEventListener('close',()=>{bo=null;save();route()});
+// Rutan överst i Idag: hälsning, längd och veckan.
+function boIdag(){const b=boBorta(),till=boTillbaka(),len=boLen(),gjort=pts(today())>0;
+  $('#boH').textContent=till?'Välkommen tillbaka':gjort?'Bra, dagen räknas':'Börja här';
+  $('#boTx').textContent=till?'Två minuter räcker. Korten som väntar kommer lite i taget, högst tio gamla om dagen.':gjort?'Kör en omgång till om du vill. Annars är du klar.':'Tryck på knappen, så väljer appen åt dig. Du kan sluta när du vill.';
+  $$('#boL button').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.m===len)));$('#boGo').textContent=`Börja, ${len} min`;$('#boV').innerHTML=boVeckaH();boRemVis()}
+$('#boL').onclick=e=>{const m=+e.target.closest('[data-m]')?.dataset.m;if(!m)return;S.boMin=m;save();$$('#boL button').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.m===m)));$('#boGo').textContent=`Börja, ${m} min`};
+$('#boGo').onclick=()=>boStart(+$('#boL [aria-pressed=true]').dataset.m);$('#boK').onclick=()=>boStart();
+$('#vmal').value=boMal();$('#vmal').onchange=()=>{S.vmal=Math.max(1,Math.min(7,+$('#vmal').value||4));save()};
+/* Daglig påminnelse i kalendern: en enda, knuten till något du redan gör. En webbapp kan inte schemalägga egna notiser på iPhone. */
+const BOREM='Två minuter i Studiepilot';let boRb=false;
+function boRemVis(msg=''){const r=S.rem?.at;$('#boRemD').hidden=!!r;$('#boRemK').hidden=!r;if(r)$('#boRemT2').textContent=`Kalendern påminner dig kl. ${r} varje dag.`;if(msg!==null)$('#boRemN').textContent=msg}
+$('#boRem').addEventListener('submit',async e=>{e.preventDefault();if(boRb)return;const at=$('#boRemT').value||'17:00',nar=$('#boRemV').value.trim().slice(0,60);boRb=true;$('#boRemN').textContent='Skapar påminnelsen…';let msg='';
+  try{const m=await mcpUse();if(!m)msg='Påminnelsen kan bara skapas när appen är öppen i Claude.';else{const[H,M]=at.split(':').map(Number),d=new Date();d.setHours(H,M,0,0);if(d<=Date.now())d.setDate(d.getDate()+1);
+    await m.callTool(CAL,'create_event',{summary:BOREM,startTime:iso(d),endTime:iso(new Date(+d+15*6e4)),recurrenceData:['RRULE:FREQ=DAILY'],overrideReminders:[{method:'popup',minutes:0}],description:`${nar?nar+' öppnar jag':'Öppna'} Studiepilot och ${nar?'trycker':'tryck'} på Börja. Två minuter räcker.`});S.rem={at,t:Date.now()};save()}}
+  catch(x){msg=calErr(x)}boRb=false;boRemVis(msg)});
+$('#boRemX').onclick=()=>{S.rem=null;save();boRemVis('Ta bort den gamla i Google Kalender om du gör en ny.')};
+queueMicrotask(()=>{const sv=[S.log,S.boMin];S.log={[addDays(today(),-5)]:{min:3,q:0,c:0}};S.boMin=25;console.assert(boBorta()===5&&boTillbaka()&&boLen()===2&&boVecka()<=1,'boTillbaka');S.log[today()]={min:1,q:0,c:0};console.assert(!boTillbaka()&&boLen()===25,'boLen');S.log={};console.assert(!boTillbaka(),'boNy');[S.log,S.boMin]=sv;
+  for(const m in BOL){const L=boPlan(+m);console.assert(L.length&&L.every(x=>x.kort||GEN[x.t])&&L.some(x=>x.t),'boPlan',m,L)}dueMemo=null});
+// Telefonens sifferplatta saknar minus.
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pm]');if(!b)return;const f=$('#'+b.dataset.pm);if(f.disabled)return;f.value=/^[-−]/.test(f.value)?f.value.slice(1):'-'+f.value;f.focus()});
+// Be webbläsaren att inte rensa sparade framsteg när telefonen får ont om plats.
+navigator.storage?.persist?.().catch(()=>{});
 var chStat=false;
 function chLadder(){const c=CHc,s=chS(),d=s.done,nd=Object.keys(d).length;
   $('#chLad').innerHTML=`<div class="chlh"><h3>Stegen</h3><button type="button" id="chAutoB" class="${s.auto?'pri':''}" aria-pressed="${!!s.auto}">Auto efter rating</button></div><div class="chl">`
@@ -6222,7 +6353,7 @@ function kShow(x){const d=new Date(x.s),goal=x.t.replace(/^(?:📚\s*)?Studiepas
   kOpen(`<h3><i style="background:${x.c}"></i><span>${esc(x.t)}</span></h3><p class="mute" style="margin:0">${esc(d.toLocaleDateString('sv-SE',{weekday:'long',day:'numeric',month:'long'}))} · ${kTime(x)}${x.loc?'<br>'+esc(x.loc):''}${x.app?'<br>'+esc(x.app)+' som du har lagt in i appen (ändra under Planering).':''}</p>
   <div class="row"><button class="pri" id="kFocus">${SIKTE}Starta fokus på det här</button>${x.link?`<a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="${esc(x.link)}" target="_blank" rel="noopener">Öppna i Google Kalender</a>`:''}<button id="kX">Stäng</button></div>`);
   $('#kFocus').onclick=()=>{kClose();$('#tGoal').value=goal;startTimer(goal)};$('#kX').onclick=kClose}
-function kNew(t){const goal=nextSteps()[0]?.t||'Plugg',d=new Date(t);
+function kNew(t){const goal=nextSteps().find(s=>!s.v)?.t||'Plugg',d=new Date(t);
   kOpen(`<h3>Nytt studiepass</h3><p class="mute" style="margin:0">${esc(d.toLocaleDateString('sv-SE',{weekday:'long',day:'numeric',month:'long'}))} kl. ${hm(t)}</p>
   <label class="mute" for="kT">Vad ska du plugga?</label><input id="kT" maxlength="110" value="${esc(goal)}">
   <div class="row"><select id="kL" aria-label="Längd"><option value="25">25 min</option><option value="50" selected>50 min</option><option value="90">90 min</option></select><button class="pri" id="kSave">Lägg in i Google Kalender</button><button id="kX">Avbryt</button></div><p class="mute" id="kNm" style="margin:0" aria-live="polite"></p>`);
@@ -6251,7 +6382,7 @@ function renderIdag(){
     cells.push(`<i class="${p>=S.goal?'l3':p>=S.goal/2?'l2':p>0?'l1':''}${k===tk?' t':''}" title="${k}: ${p} poäng"></i>`)}
   $('#heat').innerHTML=cells.join('');
   const st=streakN();
-  $('#streakTxt').textContent=st?`${st} dagar i rad`:'Ingen streak än. Börja idag!';
+  $('#streakTxt').textContent=st?`${st} dagar i rad`:'';boIdag();
   const p=pts(tk);$('#ptsToday').textContent=p;$('#ptsGoal').textContent=`av ${S.goal} poäng`;$('#goalBar').style.width=Math.min(100,p/S.goal*100)+'%';
   const up=S.events.filter(e=>daysTo(e.date)>=0).sort((a,b)=>a.date<b.date?-1:1).slice(0,4);
   examSync();exIdag();$('#upNext').innerHTML=up.length?up.map(e=>e.kind==='Prov'?evRow(e).replace(/^<div class="ev">/,`<a class="ev" href="#prov" data-ex="${esc(e.id)}" style="text-decoration:none;color:inherit">`).replace(/<\/div>$/,'</a>'):evRow(e)).join(''):'<p class="mute">Inget inlagt.</p>';
@@ -6308,19 +6439,22 @@ $('#r5Btns').onclick=e=>{const g=+e.target.closest('[data-g]')?.dataset.g;if(isN
 $('#r5Go').onclick=$('#r5More').onclick=()=>r5Start(5);$('#r1Go').onclick=()=>r5Start(1);$('#r5Flow').onclick=()=>{$('#r5Done').hidden=true;startTimer('Fortsätt plugga',true)};$('#r5End').onclick=()=>{$('#r5Done').hidden=true;$('#r5Go').focus()};
 
 /* Dagens plan: vad ska jag göra nu, och Google Kalender */
-const TAB={Matematik:'matte','Fysik nivå 1b':'fysik','Teknik nivå 2':'teknik','Programmering nivå 1':'prog','Svenska nivå 2':'skriv','Engelska nivå 2':'skriv'};
+const TAB={'Programmering nivå 1':'prog','Svenska nivå 2':'skriv','Engelska nivå 2':'skriv'},exH=n=>'#'+(TAB[n]||(exC(n)?'kurs-'+exC(n).id:'kort'));
+{const c=COURSES.find(c=>c.id==='mafc');queueMicrotask(()=>console.assert(exH(c.name)==='#kurs-mafc'&&exH('Matematik')==='#kurs-mafc'&&exH('Svenska nivå 2')==='#skriv'&&exH('Något annat')==='#kort','exH'))}
 function nextSteps(){const o=[],ex=S.events.filter(e=>{const n=daysTo(e.date);return n>=0&&n<=14}).sort((a,b)=>a.date<b.date?-1:1)[0];
-  const pp=S.events.filter(e=>daysTo(e.date)>=0&&S.ap?.done?.[e.id]).map(e=>S.pods.find(x=>x.id===S.ap.done[e.id])).find(p=>p&&!((S.podPos||{})[p.id]>=p.rows.length-2));if(pp)o.push({t:`Provlektion: ${pp.title}`,d:'Autopiloten gjorde den inför provet. Lyssna och tryck Förhör mig efteråt.',h:'#lyssna',ep:pp.id});if(ex){const n=daysTo(ex.date);o.push({t:`${ex.kind} ${n===0?'idag':n===1?'i morgon':'om '+n+' dagar'}: ${ex.title}`,d:ex.kind==='Läxa'?'Gör läxan i ett fokuspass, gärna i dag.':n<=2?'Blanda uppgifter från hela området och testa dig själv. Inget nytt stoff nu.':'Öva lite varje dag fram till dess, det du är minst säker på först.',h:'#'+(TAB[ex.course]||'kort')})}
+  const pp=S.events.filter(e=>daysTo(e.date)>=0&&S.ap?.done?.[e.id]).map(e=>S.pods.find(x=>x.id===S.ap.done[e.id])).find(p=>p&&!((S.podPos||{})[p.id]>=p.rows.length-2)),vag=ROAD.findIndex((x,i)=>!S.road?.[i]&&daysTo(x[0])>=0&&daysTo(x[0])<=14);if(pp)o.push({t:`Provlektion: ${pp.title}`,d:'Autopiloten gjorde den inför provet. Lyssna och tryck Förhör mig efteråt.',h:'#lyssna',ep:pp.id});if(ex){const n=daysTo(ex.date);o.push({x:S.examPlans?.[ex.id]?.days?.some(d=>d.d===today()),t:`${ex.kind} ${n===0?'idag':n===1?'i morgon':'om '+n+' dagar'}: ${ex.title}`,d:ex.kind==='Läxa'?'Gör läxan i ett fokuspass, gärna i dag.':n<=2?'Blanda uppgifter från hela området och testa dig själv. Inget nytt stoff nu.':'Öva lite varje dag fram till dess, det du är minst säker på först.',h:exH(ex.course)})}
+  if(vag>=0)o.push({v:1,t:ROAD[vag][1],d:`Senast ${pdate(ROAD[vag][0]).toLocaleDateString('sv-SE',{day:'numeric',month:'long'})}. Bocka av den i Min väg när det är klart, även om du väljer att avstå.`,h:'#plan'});
   const hv=S.events.filter(e=>['Prov','Inlämning','Redovisning'].includes(e.kind)&&daysTo(e.date)>=0&&daysTo(e.date)<=7);if(hv.length>=3)o.push({t:`Tung vecka: ${hv.length} prov och inlämningar`,d:'Börja med det som är närmast, korta pass varje dag och sov minst 8 timmar. Säg till läraren tidigt om något inte hinns med.',h:'#plan'});
-  if(!(S.ab?.hist||[]).some(x=>x.d===today())){const c=ex&&ALLC.includes(ex.course)?ex.course:'Matematik';o.push({t:`Dagens A-problem: ${c}`,d:'Ett svårt flerstegsproblem bedömt mot A. Försök själv innan du tar ledtrådar.',h:'#aprob',ab:c})}
+  if(!S.noai&&window.claude?.use&&!(S.ab?.hist||[]).some(x=>x.d===today())){const c=ex&&ALLC.includes(ex.course)?ex.course:'Matematik';o.push({t:`Dagens A-problem: ${c}`,d:'Ett svårt flerstegsproblem bedömt mot A. Försök själv innan du tar ledtrådar.',h:'#aprob',ab:c})}
   const dn=allCards().filter(due).length;if(dn)o.push({t:`${dn} kort att repetera`,d:`Ungefär ${Math.max(2,Math.ceil(dn/4))} min. Repetition med uppehåll gör att du minns i veckor.`,h:'#kort'});
   const w=[];for(const [id,s] of Object.entries(S.topics)){const n=s.r+s.w;if(n>=3&&TNAME[id])w.push([s.r/n,id])}w.sort((a,b)=>a[0]-b[0]);
   if(w[0]&&w[0][0]<.75)o.push({t:`Svagast just nu: ${TNAME[w[0][1]][0]}`,d:`${Math.round(w[0][0]*100)} % rätt hittills. Tio uppgifter här ger mest för tiden.`,h:'#kurs-'+TNAME[w[0][1]][1].id,topic:w[0][1]});
   const p=[...S.pods,...BUILTIN].find(x=>{const k=(S.podPos||{})[x.id];return k>0&&k<x.rows.length-1});if(p)o.push({t:`Lyssna klart: ${p.title}`,d:'Du är en bit in i lektionen.',h:'#lyssna',ep:p.id});
   if(o.length<2)o.push({t:'Matte: deriveringsregler',d:'Matten är det som avgör mest för första året på civilingenjör. Ett pass om dagen räcker långt.',h:'#kurs-mafc',topic:'regler'});
   if(o.length<3)o.push({t:'En ny lektion',d:'Lyssna, anteckna och gör kort av anteckningarna efteråt.',h:'#lyssna'});
-  return o.slice(0,3)}
-function renderPlanToday(){const st=nextSteps(),pom=day(today()).pom||0;$('#calSt').textContent=pom?`${pom} fokuspass idag`:'';
+  return o}
+// x: provet visas redan av exIdag. v: ett ärende, inget att plugga på.
+function renderPlanToday(){const st=nextSteps().filter(s=>!s.x).slice(0,3),pom=day(today()).pom||0;$('#calSt').textContent=pom?`${pom} fokuspass idag`:'';
   $('#nextUp').innerHTML=st.map((s,i)=>`<div class="ev" style="grid-template-columns:auto minmax(0,1fr) auto"><span class="tag${i?'':' ex'}">${i?'Sedan':'Först'}</span><span><b>${esc(s.t)}</b><br><span class="mute">${esc(s.d)}</span></span><span class="row" style="gap:6px;flex-wrap:nowrap"><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="${s.h}" data-i="${i}">Gör det</a><button type="button" data-f="${i}" title="Starta ett fokuspass med det här som mål" aria-label="Starta fokuspass"></button></span></div>`).join('');
   const go=s=>{if(s.ab){S.ab={hist:[],...(S.ab||{}),c:s.ab};save()}if(s.topic){cur.topic=s.topic;cur.q=null}if(s.ep)setTimeout(()=>{const p=[...S.pods,...BUILTIN].find(x=>x.id===s.ep);if(p)openEp(p)},0)};
   $$('#nextUp [data-i]').forEach(a=>a.onclick=()=>go(st[+a.dataset.i]));
@@ -6344,7 +6478,7 @@ function renderCal(){const n=+$('#calN').value,len=+$('#calLen').value;$('#calBo
   const li=calToday.map(x=>`<li><b>${x.start.dateTime?hm(+new Date(x.start.dateTime))+'–'+hm(+new Date(x.end?.dateTime||x.start.dateTime)):'Heldag'}</b> ${esc(x.summary||'(utan titel)')}</li>`).join(''),fr=freeSlots(len,calToday,Date.now());
   $('#calDay').innerHTML=`<h3>I din kalender idag</h3><ul class="list" style="margin-top:4px;display:grid;gap:4px">${li||'<li class="mute">Inget inbokat.</li>'}</ul><p class="mute" style="margin:8px 0 0">${fr.length?'Lediga tider för plugg: '+fr.map(([a,b])=>hm(a)+'–'+hm(b)).join(', '):'Inga lediga tider kvar idag.'}</p>`}
 $('#calBook').onclick=async()=>{const b=$('#calBook'),msg=$('#calMsg');if(!calToday){await loadCal();return}
-  const n=+$('#calN').value,len=+$('#calLen').value,goal=nextSteps()[0]?.t||'Plugg',at=[];
+  const n=+$('#calN').value,len=+$('#calLen').value,goal=nextSteps().find(s=>!s.v)?.t||'Plugg',at=[];
   for(const [a,e] of freeSlots(len,calToday,Date.now())){let t=a;while(at.length<n&&t+len*6e4<=e){at.push(t);t+=(len+10)*6e4}}
   if(!at.length){msg.textContent='Hittade ingen ledig tid kvar idag mellan eftermiddagen och 21.30.';return}
   const m=await mcpUse();if(!m)return;b.disabled=true;let ok=0;msg.textContent='Bokar…';
@@ -6437,7 +6571,7 @@ ${evSpec()}`,{json:true,images:imgs});const n=addFound(r.handelser,'foto');rende
 /* Min väg: från researchen, december 2026 */
 const ROAD=[
 ['2027-01-31','Kolla med din SYV att du läser Fysik nivå 2 och Matematik – fortsättning nivå 2 i år 3','Det är kraven för civilingenjör, tillsammans med Kemi nivå 1 som ingår i Teknikprogrammet. Går du inte inriktningen Teknikvetenskap måste du själv välja dem.'],
-['2027-01-14','Anmäl dig till högskoleprovet våren 2027 (ca 7–14 januari, provet ca 10 april)','Ett andra sätt att komma in. Resultatet gäller i flera år, så det är gratis träning. Datum ej bekräftade, kolla studera.nu.'],
+['2027-01-14','Anmäl dig till högskoleprovet våren 2027 (7–14 januari, provet 10 april)','Ett andra sätt att komma in, och resultatet gäller i flera år. Det är frivilligt och kostar 550 kr. Kolla åldersgränsen på studera.nu innan du betalar.'],
 ['2027-03-31','Gå på öppet hus eller skugga en student','T.ex. Chalmersdagen 3 mars 2027, Student på prov i Luleå, skugga en student i Uppsala, Linköping eller på LTH.'],
 ['2027-06-15','Välj tre inriktningar som lockar och läs om dem','Maskin, data, elektro, teknisk fysik, industriell ekonomi, samhällsbyggnad, energi. KTH, Luleå och Umeå har öppen ingång om du inte vill välja direkt.'],
 ['2027-08-24','Anmäl dig till högskoleprovet hösten 2027 (17–24 augusti, provet 24 oktober)','Bekräftat i UHR:s kalender.'],
@@ -6536,6 +6670,32 @@ matematikfortsattningniva2:{
 ()=>{const a=nz(-6,8);return{q:TX`Beräkna \(\int_0^{\pi/2}${cf(a)}\cos x\,dx\).`,a,h:['En primitiv funktion till \\(\\cos x\\) är \\(\\sin x\\).'],s:TX`\(\left[${a}\sin x\right]_0^{\pi/2}=${a}\cdot1-0=${a}\)`}},
 ()=>{const a=nz(-5,6),k=R(1,3);return{q:TX`Beräkna \(\int_0^{\pi/${k}}${cf(a)}\sin ${k>1?k:''}x\,dx\).`,a:2*a/k,tol:.01,h:[TX`En primitiv funktion till \(\sin ${k>1?k:''}x\) är \(-\frac{1}{${k}}\cos ${k>1?k:''}x\).`],s:TX`\(\left[-\frac{${a}}{${k}}\cos ${k>1?k:''}x\right]_0^{\pi/${k}}=\frac{${a}}{${k}}(1+1)=${F(2*a/k)}\)`}},
 ()=>{const k=pick([0.5,1,2,3]),h=R(1,4),v=rd(Math.PI*k*k*h**3/3,2);return{q:TX`Området under \(y=${k===1?'':F(k)}x\) mellan \(x=0\) och \(x=${h}\) roterar kring x-axeln. Beräkna rotationsvolymen med två decimaler.`,a:v,u:'v.e.',tol:.05,h:['Skivmetoden: \\(V=\\pi\\int_a^b y^2\\,dx\\).',TX`\(V=\pi\int_0^{${h}}${F(k*k)}x^2\,dx\)`],s:TX`\(V=\pi\cdot${F(k*k)}\cdot\frac{${h}^3}{3}\approx${F(v)}\)`}}]}};
+const mc=(q,right,wrong,h,s)=>{const o=[right,...wrong].sort(()=>Math.random()-.5);return{q,opts:o,a:o.indexOf(right),h,s}};
+// Områdena i fortsättning 1c som förut bara hade AI-frågor (egna uppgifter, inga är tagna ur riktiga prov).
+const par=(a,p=1)=>poly([[1,p],[-a,0]]);// x - a med rätt tecken
+Object.assign(G2,{mafc:{
+'Rationella uttryck':[
+()=>{const a=R(2,9);return mc(TX`Förenkla \(\frac{x^2-${a*a}}{x-${a}}\).`,TX`\(x+${a}\)`,[TX`\(x-${a}\)`,TX`\(x^2+${a}\)`,TX`\(x\)`],['Använd konjugatregeln på täljaren.',TX`\(x^2-${a*a}=(x+${a})(x-${a})\)`],TX`\(\frac{(x+${a})(x-${a})}{x-${a}}=x+${a}\)`)},
+()=>{const m=R(2,6),t=nz(-6,6),a=nz(-5,5),k=m*t;return{q:TX`Lös ekvationen \(\frac{${k}}{${par(a)}}=${m}\).`,a:a+t,h:['Multiplicera båda leden med nämnaren.',TX`\(${k}=${m}(${par(a)})\)`],s:TX`\(${par(a)}=${t}\Rightarrow x=${a+t}\). Nämnaren är inte noll där, så roten gäller.`}},
+()=>{const a=nz(-5,6);let b;do b=nz(-7,7);while(b===a);return{q:TX`Ekvationen \(\frac{${poly([[1,2],[-(a+b),1],[a*b,0]])}}{${par(a)}}=0\) har bara en lösning. Vilken?`,a:b,h:['Ett bråk är noll när täljaren är noll, men nämnaren får inte vara noll.',TX`Täljaren är noll för \(x=${a}\) och \(x=${b}\). Pröva båda i nämnaren.`],s:TX`\(x=${a}\) gör nämnaren till noll och är en falsk rot. Kvar är \(x=${b}\).`}}],
+'Absolutbelopp':[
+()=>{const a=R(2,9),b=R(a+1,15),c=R(2,9);return{q:TX`Beräkna \(|${a}-${b}|+|-${c}|\).`,a:b-a+c,h:['Räkna ut det som står innanför strecken först.','Absolutbeloppet är avståndet till noll och blir aldrig negativt.'],s:TX`\(|${a-b}|+|-${c}|=${b-a}+${c}=${b-a+c}\)`}},
+()=>{const x1=R(-6,3),d=R(1,5),x2=x1+2*d,s=x1+x2;return{q:TX`Ekvationen \(|${poly([[2,1],[-s,0]])}|=${2*d}\) har två lösningar. Ange den större.`,a:x2,h:['Uttrycket innanför strecken är antingen lika med högerledet eller lika med minus högerledet.',TX`\(${poly([[2,1],[-s,0]])}=${2*d}\) eller \(${poly([[2,1],[-s,0]])}=-${2*d}\)`],s:TX`\(x=${x2}\) eller \(x=${x1}\). Den större är ${x2}.`}},
+()=>{const t=nz(-5,4),a=t+R(1,5),b=a-3*t;return{q:TX`Lös ekvationen \(|${par(a)}|=${poly([[2,1],[b,0]])}\).`,a:t,h:['Dela upp i två fall: uttrycket innanför strecken är positivt eller negativt.','Högerledet får inte bli negativt. Pröva båda svaren i ursprungsekvationen.'],s:TX`Fall 1: \(${par(a)}=${poly([[2,1],[b,0]])}\Rightarrow x=${-(a+b)}\), men då blir högerledet ${-2*(a+b)+b}, så roten är falsk. Fall 2: \(-(${par(a)})=${poly([[2,1],[b,0]])}\Rightarrow x=${t}\), och då blir högerledet ${2*t+b}. Svar: \(x=${t}\).`}}],
+'Polynom och polynomekvationer':[
+()=>{const a=nz(-4,4),b=nz(-5,5),c=R(-6,6),x=pick([-2,-1,2,3]),v=x**3+a*x*x+b*x+c;return{q:TX`\(p(x)=${poly([[1,3],[a,2],[b,1],[c,0]])}\). Beräkna \(p(${x})\).`,a:v,h:['Byt ut varje x mot talet, med parentes om talet är negativt.',TX`\((${x})^3=${x**3}\) och \((${x})^2=${x*x}\)`],s:TX`\(p(${x})=${x**3}${sg(a*x*x)}${sg(b*x)}${sg(c)}=${v}\)`}},
+()=>{const a=R(1,7);let b;do b=nz(-7,7);while(b===a||a+b===0);return{q:TX`Lös ekvationen \(${poly([[1,3],[-(a+b),2],[a*b,1]])}=0\). Ange den största roten.`,a:Math.max(a,b),h:['Bryt ut x.','Nollproduktmetoden ger x = 0 eller en andragradsekvation.'],s:TX`\(x(${poly([[1,2],[-(a+b),1],[a*b,0]])})=0\) ger \(x=0\), \(x=${a}\) och \(x=${b}\). Störst är ${Math.max(a,b)}.`}},
+()=>{const a=R(1,4),b=a+R(1,4);return{q:TX`Lös ekvationen \(${poly([[1,4],[-(a*a+b*b),2],[a*a*b*b,0]])}=0\). Ange den största roten.`,a:b,h:[TX`Sätt \(t=x^2\), så får du en andragradsekvation.`,TX`\(t^2-${a*a+b*b}t+${a*a*b*b}=0\)`],s:TX`\(t=${a*a}\) eller \(t=${b*b}\), alltså \(x=\pm${a}\) eller \(x=\pm${b}\). Störst är ${b}.`}}],
+'Gränsvärden':[
+()=>{const a=nz(-3,4),k=nz(-4,4),m=nz(-6,6);return{q:TX`Bestäm gränsvärdet \(\lim_{x\to${a}}(${poly([[1,2],[k,1],[m,0]])})\).`,a:a*a+k*a+m,h:['Uttrycket är ett polynom, så du kan sätta in värdet direkt.'],s:TX`\(${a*a}${sg(k*a)}${sg(m)}=${a*a+k*a+m}\)`}},
+()=>{const a=R(2,9),k=pick([1,2,3]);return{q:TX`Bestäm gränsvärdet \(\lim_{x\to${a}}\frac{${poly([[k,2],[-k*a*a,0]])}}{${par(a)}}\).`,a:2*a*k,h:['Insättning ger 0/0, så uttrycket måste förkortas först.','Faktorisera täljaren med konjugatregeln.'],s:TX`\(\frac{${k===1?'':k}(x+${a})(x-${a})}{x-${a}}=${k===1?'':k}${k===1?`x+${a}`:`(x+${a})`}\to${2*a*k}\)`}},
+()=>{const p=nz(-5,5),q=nz(-6,6);if(p===q)return{q:TX`Bestäm gränsvärdet \(\lim_{h\to0}\frac{(${Math.abs(p)}+h)^3-${Math.abs(p)**3}}{h}\).`,a:3*p*p,h:[TX`\((a+h)^3=a^3+3a^2h+3ah^2+h^3\)`],s:TX`Kvoten blir \(${3*p*p}+${3*Math.abs(p)}h+h^2\to${3*p*p}\)`};
+ return{q:TX`Gränsvärdet \(\lim_{x\to${p}}\frac{x^2+ax${sg(p*q)}}{${par(p)}}\) existerar. Bestäm konstanten a.`,a:-(p+q),h:['Nämnaren går mot noll. Då måste täljaren också göra det, annars finns inget gränsvärde.',TX`Sätt täljaren lika med noll för \(x=${p}\).`],s:TX`\(${p*p}${sg(p)}a${sg(p*q)}=0\Rightarrow a=${-(p+q)}\)`.replace('1a','a')}}],
+'Trigonometri i enhetscirkeln':[
+()=>{const c=R(5,20),v=pick([20,25,35,40,50,55,65]),sn=Math.random()<.5,f=sn?'\\sin':'\\cos';return{q:TX`En rätvinklig triangel har hypotenusan ${c} cm och en vinkel som är ${v}°. Hur lång är kateten som ligger ${sn?'mitt emot':'intill'} vinkeln? Svara med en decimal.`,a:rd(c*(sn?Math.sin(v*DEG):Math.cos(v*DEG)),1),u:'cm',tol:.1,h:[sn?'Motstående katet och hypotenusa: sinus.':'Närliggande katet och hypotenusa: cosinus.'],s:TX`\(${c}\cdot${f} ${v}°\approx${F(rd(c*(sn?Math.sin(v*DEG):Math.cos(v*DEG)),1))}\) cm`}},
+()=>{const a=R(4,12),b=R(5,14),C=pick([35,50,65,80,110,125]),c=Math.sqrt(a*a+b*b-2*a*b*Math.cos(C*DEG));return{q:`I en triangel är två sidor ${a} cm och ${b} cm, och vinkeln mellan dem är ${C}°. Hur lång är den tredje sidan? Svara med en decimal.`,a:rd(c,1),u:'cm',tol:.1,h:['Två sidor och vinkeln mellan dem: cosinussatsen.',TX`\(c^2=${a}^2+${b}^2-2\cdot${a}\cdot${b}\cdot\cos ${C}°\)`],s:TX`\(c^2\approx${F(rd(c*c,1))}\Rightarrow c\approx${F(rd(c,1))}\) cm`}},
+()=>{const A=pick([30,35,40]),a=R(6,10),b=a+R(1,3),B=180-Math.asin(b*Math.sin(A*DEG)/a)/DEG;return{q:`I triangeln ABC är vinkeln A = ${A}°, sidan a = ${a} cm och sidan b = ${b} cm. Sinussatsen ger två möjliga vinklar B. Hur stor är den trubbiga? Svara med en decimal.`,a:rd(B,1),u:'°',tol:.15,h:['Räkna först ut den spetsiga vinkeln med sinussatsen.','sin v = sin(180° − v)'],s:TX`\(\sin B=\frac{${b}\cdot\sin ${A}°}{${a}}\approx${F(b*Math.sin(A*DEG)/a)}\). Räknaren ger \(${F(rd(180-B,1))}°\), och den trubbiga är \(180°-${F(rd(180-B,1))}°=${F(rd(B,1))}°\).`}}]
+}});
 for(const [cid,m] of Object.entries(G2))for(const [tid,n] of (CBY[cid]?.topics||[]))if(m[n])GEN[tid]=m[n];
 // självtest: varje ny generator ger en fråga och ett ändligt svar
 // Svår nivå = provlika problemlösningsuppgifter: en situation i text, flera steg, eleven väljer metod själv.
@@ -6670,12 +6830,39 @@ Object.assign(PROV2.matematikfortsattningniva2,{'Trigonometriska funktioners ege
 ()=>{const D=R(4,8),A=pick([1.5,2,2.5,3]),t=pick([0,1,3,6,9]),v=rd(D+A*Math.sin(30*t*DEG),2);return{E:1,q:TX`Vattendjupet i en hamn är \(d(t)=${D}+${F(A)}\sin(30t)°\), där t är timmar efter midnatt. Hur djupt är det klockan ${t}.00? Svara med två decimaler.`,a:v,u:'m',tol:.01,h:[`Sätt in t = ${t}: vinkeln blir ${30*t}°.`],s:TX`\(d(${t})=${D}+${F(A)}\sin ${30*t}°\approx${F(v)}\) m`}}],
 'Trigonometriska identiteter':[...PROV2.matematikfortsattningniva2['Trigonometriska identiteter'],
 ()=>{const[a,b,c]=pick([[3,4,5],[5,12,13],[8,15,17]]);return{E:1,q:TX`Vinkeln v är spetsig och \(\sin v=${F(rd(a/c,4))}\). Beräkna \(\cos v\) med trigonometriska ettan. Svara med fyra decimaler.`,a:rd(b/c,4),tol:.0002,h:[TX`\(\cos v=\sqrt{1-\sin^2v}\) eftersom v är spetsig.`],s:TX`\(\cos v=\sqrt{1-${F(rd(a/c,4))}^2}\approx${F(rd(b/c,4))}\)`}}]});
+PROV2.mafc={
+'Rationella uttryck':[
+()=>{const a=nz(-8,8);let b;do b=nz(-8,8);while(b===a);return{E:1,q:TX`För vilket värde på x är uttrycket \(\frac{${par(b)}}{${par(a)}}\) inte definierat?`,a,h:['Det går inte att dela med noll.'],s:TX`\(${par(a)}=0\Rightarrow x=${a}\)`}},
+()=>{const k=R(3,7),a=nz(-5,5);return{q:TX`Lös ekvationen \(\frac{x}{${par(a)}}=\frac{${k}}{${k-1}}\).`,a:k*a,h:['Multiplicera korsvis.',TX`\(${k-1}x=${k}(${par(a)})\)`],s:TX`\(${k-1}x=${k}x${sg(-k*a)}\Rightarrow x=${k*a}\)`}},
+()=>{const a=R(2,6),p=R(1,6);return{q:TX`Uttrycket \(\frac{${a}}{x-${p}}-\frac{${a}}{x+${p}}\) kan skrivas som \(\frac{k}{x^2-${p*p}}\). Bestäm k.`,a:2*a*p,h:['Förläng så att bråken får samma nämnare.',TX`\((x-${p})(x+${p})=x^2-${p*p}\)`],s:TX`\(${a}(x+${p})-${a}(x-${p})=${2*a*p}\)`}},
+()=>{const p=nz(-4,5),t=nz(-5,5);return p+t===0?{A:1,q:TX`För vilket värde på a kan \(\frac{x^2-a}{${par(p)}}\) förkortas till ett polynom?`,a:p*p,h:['Täljaren måste vara noll när nämnaren är det.'],s:TX`\(${p*p}-a=0\Rightarrow a=${p*p}\)`}:{A:1,q:TX`För vilket värde på a kan \(\frac{x^2+ax${sg(p*t)}}{${par(p)}}\) förkortas till ett polynom?`,a:-(p+t),h:['Nämnaren måste vara en faktor i täljaren.',TX`Då är täljaren noll för \(x=${p}\).`],s:TX`Täljaren ska vara \((${par(p)})(${par(t)})=${poly([[1,2],[-(p+t),1],[p*t,0]])}\), så \(a=${-(p+t)}\).`}},
+()=>{const a=nz(-5,6),c=pick([2,3,4,5]);return{A:1,q:TX`Hur många lösningar har ekvationen \(\frac{x}{${par(a)}}=\frac{${a}}{${par(a)}}+${c}\)?`,a:0,h:['Multiplicera med nämnaren och lös ekvationen.','Pröva sedan om roten går att sätta in.'],s:TX`\(${par(a)}=${c}(${par(a)})\Rightarrow x=${a}\). Där är nämnaren noll, så roten är falsk. Ekvationen har 0 lösningar.`}}],
+'Absolutbelopp':[
+()=>{const a=R(2,9),b=R(1,6);return{E:1,...mc(`Vilken ekvation säger att avståndet mellan x och ${a} på tallinjen är ${b}?`,TX`\(|x-${a}|=${b}\)`,[TX`\(|x+${a}|=${b}\)`,TX`\(|x|=${a+b}\)`,TX`\(|x-${b}|=${a+b+1}\)`],['Avståndet mellan två tal är absolutbeloppet av skillnaden.'],TX`\(|x-${a}|\) är avståndet mellan x och ${a}.`)}},
+()=>{const a=R(-4,6),n=R(2,7);return{q:TX`Hur många heltal uppfyller olikheten \(|${par(a)}|<${n}\)?`,a:2*n-1,h:[TX`Talen ligger närmare ${a} än ${n} steg.`],s:TX`\(${a-n}<x<${a+n}\) ger heltalen från ${a-n+1} till ${a+n-1}, alltså ${2*n-1} stycken.`}},
+()=>{const a=R(-6,2),d=R(1,5),b=a+2*d;return{A:1,q:TX`Lös ekvationen \(|${par(a)}|=|${par(b)}|\).`,a:a+d,h:[TX`Tolka beloppen som avstånd till ${a} och till ${b}.`],s:TX`x ligger lika långt från båda talen, alltså mitt emellan: \(\frac{${a}+(${b})}{2}=${a+d}\).`}}],
+'Polynom och polynomekvationer':[
+()=>{const m=R(2,4),n=R(2,5),a=R(1,6);return{E:1,q:TX`Vilken grad har polynomet \((x^${m}+${a})(x^${n}-x)\)?`,a:m+n,h:['Titta bara på termerna med högst exponent.'],s:TX`\(x^${m}\cdot x^${n}=x^{${m+n}}\), så graden är ${m+n}.`}},
+()=>{const r=nz(-3,4),s=nz(-6,6),k=s-r*r;return k===0?{q:TX`Polynomet \(p(x)=x^3+c\) har nollstället \(x=${r}\). Bestäm c.`,a:-(r**3),h:[TX`\(p(${r})=0\)`],s:TX`\(${r**3}+c=0\Rightarrow c=${-(r**3)}\)`}:{q:TX`Polynomet \(p(x)=x^3+kx${sg(-r*s)}\) har nollstället \(x=${r}\). Bestäm k.`,a:k,h:['Ett nollställe är ett x där polynomet är noll.',TX`\(p(${r})=0\)`],s:TX`\(${r**3}+${r<0?`(${r})`:r}k${sg(-r*s)}=0\Rightarrow k=${k}\)`}},
+()=>{const a=R(1,3),b=R(1,3),c=b+R(1,3),k=pick([-2,-1,1,2]),d=k*a*b*c;return{A:1,q:TX`En tredjegradskurva \(y=k(x+${a})(x-${b})(x-${c})\) skär y-axeln i punkten \((0,\,${d})\). Bestäm k.`,a:k,h:['Sätt in x = 0.'],s:TX`\(k\cdot${a}\cdot(-${b})\cdot(-${c})=${a*b*c}k=${d}\Rightarrow k=${k}\)`}},
+()=>{const a=R(2,5),h=R(1,3),V=a*a*(a+h);return{A:1,q:`En låda har kvadratisk botten med sidan x dm. Höjden är ${h} dm längre än sidan, och volymen är ${V} dm³. Bestäm x.`,a,u:'dm',h:[TX`\(x^2(x+${h})=${V}\)`,'Pröva små heltal. Motivera sedan varför det bara finns en positiv lösning.'],s:TX`\(${a}^2\cdot${a+h}=${V}\), så \(x=${a}\). Volymen växer hela tiden när x växer, så det finns bara en positiv lösning.`}}],
+'Gränsvärden':[
+()=>{const c=R(2,5),t=nz(-4,5),b=nz(-9,9),d=nz(-9,9);return{q:TX`Bestäm gränsvärdet \(\lim_{x\to\infty}\frac{${poly([[c*t,1],[b,0]])}}{${poly([[c,1],[d,0]])}}\).`,a:t,h:['Dela täljare och nämnare med x.','Tal delat med x går mot noll när x växer.'],s:TX`\(\frac{${c*t}${sg(b)}/x}{${c}${sg(d)}/x}\to\frac{${c*t}}{${c}}=${t}\)`}},
+()=>{const a=R(2,9),b=R(2,20);return{E:1,q:TX`Vilket värde närmar sig \(${a}+\frac{${b}}{x}\) när x blir mycket stort?`,a,h:[TX`Vad händer med \(\frac{${b}}{x}\) när x växer?`],s:TX`\(\frac{${b}}{x}\to0\), så uttrycket går mot ${a}.`}},
+()=>{const a=nz(-4,5);let b;do b=nz(-6,6);while(b===a);return{q:TX`Bestäm gränsvärdet \(\lim_{x\to${a}}\frac{${poly([[1,2],[-(a+b),1],[a*b,0]])}}{${par(a)}}\).`,a:a-b,h:['Insättning ger 0/0. Faktorisera täljaren.',TX`Ett nollställe är \(x=${a}\).`],s:TX`\(\frac{(${par(a)})(${par(b)})}{${par(a)}}=${par(b)}\to${a-b}\)`}},
+()=>{const a=R(2,9);return{A:1,q:TX`Bestäm gränsvärdet \(\lim_{x\to${a*a}}\frac{x-${a*a}}{\sqrt{x}-${a}}\).`,a:2*a,h:[TX`Skriv \(x-${a*a}\) med konjugatregeln: \(x=(\sqrt{x})^2\).`],s:TX`\(\frac{(\sqrt{x}+${a})(\sqrt{x}-${a})}{\sqrt{x}-${a}}=\sqrt{x}+${a}\to${2*a}\)`}}],
+'Trigonometri i enhetscirkeln':[
+()=>{const v=R(10,80);return{q:TX`Lös ekvationen \(\sin v=\sin ${v}°\) för \(90°<v<180°\).`,a:180-v,u:'°',h:['Rita enhetscirkeln. Vilken annan vinkel har samma y-koordinat?'],s:TX`\(v=180°-${v}°=${180-v}°\)`}},
+()=>{const[v,c,w]=pick([[120,'-\\frac12',['\\frac12','-\\frac{\\sqrt3}2','\\frac{\\sqrt3}2']],[150,'-\\frac{\\sqrt3}2',['\\frac{\\sqrt3}2','-\\frac12','\\frac12']],[180,'-1',['1','0','-\\frac12']],[60,'\\frac12',['-\\frac12','\\frac{\\sqrt3}2','-\\frac{\\sqrt3}2']]]),m=x=>`\\(${x}\\)`;return{E:1,...mc(TX`Vilken x-koordinat har punkten på enhetscirkeln som hör till vinkeln ${v}°?`,m(c),w.map(m),['x-koordinaten är cos v.'],TX`\(\cos ${v}°=${c}\)`)}},
+()=>{const a=R(4,12),b=R(5,14),C=pick([30,40,55,70,100,130]),t=a*b*Math.sin(C*DEG)/2;return{q:`En triangel har två sidor som är ${a} cm och ${b} cm. Vinkeln mellan dem är ${C}°. Beräkna arean. Svara med en decimal.`,a:rd(t,1),u:'cm²',tol:.1,h:['Areasatsen: halva produkten av sidorna gånger sinus för vinkeln mellan dem.'],s:TX`\(\frac{${a}\cdot${b}\cdot\sin ${C}°}{2}\approx${F(rd(t,1))}\) cm²`}},
+()=>{const A=pick([35,40,50,62]),B=pick([48,55,70,75]),b=R(6,15),a=b*Math.sin(A*DEG)/Math.sin(B*DEG);return{q:`I triangeln ABC är A = ${A}°, B = ${B}° och sidan b = ${b} cm. Hur lång är sidan a? Svara med en decimal.`,a:rd(a,1),u:'cm',tol:.1,h:['Du vet en sida och vinkeln mitt emot: sinussatsen.',TX`\(\frac{a}{\sin ${A}°}=\frac{${b}}{\sin ${B}°}\)`],s:TX`\(a=\frac{${b}\cdot\sin ${A}°}{\sin ${B}°}\approx${F(rd(a,1))}\) cm`}},
+()=>{const[a,b,c]=pick([[5,7,10],[4,6,9],[6,8,12],[7,8,13],[5,9,11]]),C=Math.acos((a*a+b*b-c*c)/(2*a*b))/DEG;return{A:1,q:`En triangel har sidorna ${a} cm, ${b} cm och ${c} cm. Hur stor är den största vinkeln? Svara med en decimal.`,a:rd(C,1),u:'°',tol:.15,h:['Den största vinkeln ligger mitt emot den längsta sidan.',TX`\(\cos C=\frac{${a}^2+${b}^2-${c}^2}{2\cdot${a}\cdot${b}}\)`],s:TX`\(\cos C=\frac{${a*a+b*b-c*c}}{${2*a*b}}\Rightarrow C\approx${F(rd(C,1))}°\)`}},
+()=>{const a=R(6,12),b=R(6,12),v=pick([30,35,40,50]),t=rd(a*b*Math.sin(v*DEG)/2,1),C=180-Math.asin(2*t/(a*b))/DEG;return{A:1,q:`En trubbvinklig triangel har arean ${T(t)} cm². Två sidor är ${a} cm och ${b} cm, och den trubbiga vinkeln ligger mellan dem. Hur stor är den? Svara i hela grader.`,a:Math.round(C),u:'°',tol:1,h:['Areasatsen ger sinus för vinkeln.','Räknaren ger den spetsiga vinkeln. Vilken trubbig vinkel har samma sinus?'],s:TX`\(\sin C=\frac{2\cdot${F(t)}}{${a}\cdot${b}}\Rightarrow C=180°-${v}°=${180-v}°\)`}}]};
 for(const [cid,m] of Object.entries(PROV2))for(const [tid,n] of (CBY[cid]?.topics||[]))if(m[n])PROV[tid]=m[n];
 for(const [k,gs] of Object.entries(PROV))gs.forEach((g,i)=>{for(let j=0;j<40;j++){const q=g();console.assert(GEN[k]&&q.q&&Number.isFinite(q.a)&&q.s&&!/undefined|NaN/.test(q.q+q.s+(q.h||[]).join()),'PROV',k,i,q)}});
 // Lätt = E-nivå, Medel = C-nivå, Svår = A-nivå (C-uppgifter om området saknar A).
 const PA={},PC={},PE={};for(const [k,gs] of Object.entries(PROV))for(const g of gs){const r=g();((r.A?PA:r.E?PE:PC)[k]??=[]).push(g)}
 /* ---------- fler medeluppgifter: varje mall är en egen problemtyp, inte samma fråga med nya tal ---------- */
-const mc=(q,right,wrong,h,s)=>{const o=[right,...wrong].sort(()=>Math.random()-.5);return{q,opts:o,a:o.indexOf(right),h,s}};
 const lin=(k,m)=>(k===1?'':k===-1?'−':T(k))+'x'+(m?(m<0?' − '+T(-m):' + '+T(m)):'');
 const PM={
 andra:[
@@ -7252,15 +7439,19 @@ function renderTopics(){
 const EB=[-1,0,1.2],eP=(th,l)=>1/(1+Math.exp(-(th-EB[l])));
 function elo(id){S.elo=S.elo||{};if(!S.elo[id]){const s=S.topics[id],n=s?s.r+s.w:0,a=n?Math.min(.95,Math.max(.05,s.r/n)):.73;S.elo[id]={th:Math.max(-3,Math.min(3,EB[0]+Math.log(a/(1-a)))),n:Math.min(n,20),st:0}}return S.elo[id]}
 function eloUpd(id,l,sc){const e=elo(id),u=1/(1+.05*e.n);e.th=Math.max(-4,Math.min(4,e.th+u*(sc-eP(e.th,l))));e.n++;e.st=sc===1&&l>=1?e.st+1:sc===1?e.st:0;if(e.st>=3)e.ok=1}
+// sc: 1 rätt, 0,5 rätt efter ledtråd, 0 fel. Anroparen sparar (bump).
+function lart(id,l,sc){const s=S.topics[id]||{r:0,w:0};sc>0?s.r++:s.w++;S.topics[id]=s;eloUpd(id,l,sc);planTick(id)}
 function autoLvl(id){const th=elo(id).th;let b=0;for(const l of [1,2])if(Math.abs(eP(th,l)-.78)<Math.abs(eP(th,b)-.78))b=l;return b}
 {const sv=S.elo;S.elo={};S.elo.zz={th:0,n:0,st:0};console.assert(autoLvl('zz')===0,'elo0');for(let i=0;i<8;i++)eloUpd('zz',1,1);console.assert(autoLvl('zz')>=1&&S.elo.zz.ok===1,'elo-up',S.elo.zz);S.elo=sv}
+// Alla mallar för nivån: provlika och momentets egen. Finns bara en, tas den från nivån intill med.
+function qPool(t,lt){const base=lt===2?[...(PA[t]||[]),...(PS[t]||[])]:lt===1?[...(PC[t]||[]),...(PM[t]||[])]:[...(PE[t]||[]),...(PL[t]||[])],p0=[...base,lt===2&&PS[t]?null:GEN[t][lt]].filter(Boolean);return p0.length>1?p0:[...p0,GEN[t][lt?lt-1:1]].filter(Boolean)}
 function newQ(q){const id=cur.topic,l=cur.lvl==='a'?autoLvl(id):+cur.lvl;cur.hint=0;
   if(!q&&!GEN[id]){cur.q={l,q:'Skapar en uppgift åt dig…',a:NaN,h:[],s:'',wait:true};cur.answered=true;showQ();aiQ();return}
   // Alla mallar för nivån (provlika + momentets egen), aldrig samma mall två gånger i rad.
-  // Var tredje uppgift blandas in från ett annat moment i kursen som du redan övat på (blandad övning).
-  if(!q){cur.n=(cur.n||0)+1;const c=CBY[cur.course],mix=(setOn()||cur.n%(S.elo?.[id]?.ok?2:3)===0)&&c?c.topics.map(x=>x[0]).filter(x=>x!==id&&GEN[x]&&S.topics[x]):[],t=mix.length?pick(mix):id,
-      lt=t===id||cur.lvl!=='a'?l:autoLvl(t),base=lt===2?[...(PA[t]||[]),...(PS[t]||[])]:lt===1?[...(PC[t]||[]),...(PM[t]||[])]:[...(PE[t]||[]),...(PL[t]||[])],p0=[...(base||[]),lt===2&&PS[t]?null:GEN[t][lt]].filter(Boolean),pool=p0.length>1?p0:[...p0,GEN[t][lt?lt-1:1]].filter(Boolean),rc=pool.length>1?(cur.rc||[]).slice(-Math.max(1,Math.min(6,pool.length-2))):[],g=pick(pool.filter(x=>!rc.includes(x)));
-    cur.rc=[...rc,g];q=Object.assign({l:lt,pv:!!base?.includes(g)&&!PM[t]?.includes(g)&&!PL[t]?.includes(g)},g(),t!==id?{t}:{})}
+  // Var tredje uppgift (varannan i ett set) kommer från ett annat moment i kursen som du redan övat på (blandad övning).
+  if(!q){cur.n=(cur.n||0)+1;const c=CBY[cur.course],mix=cur.n%(setOn()||S.elo?.[id]?.ok?2:3)===0&&c?c.topics.map(x=>x[0]).filter(x=>x!==id&&GEN[x]&&S.topics[x]):[],t=mix.length?pick(mix):id,
+      lt=t===id||cur.lvl!=='a'?l:autoLvl(t),pool=qPool(t,lt),rc=pool.length>1?(cur.rc||[]).slice(-Math.max(1,Math.min(6,pool.length-2))):[],g=pick(pool.filter(x=>!rc.includes(x)));
+    cur.rc=[...rc,g];q=Object.assign({l:lt,pv:!![PE,PC,PA][lt][t]?.includes(g)||!!PS[t]?.includes(g)},g(),t!==id?{t}:{})}
   cur.q=q;cur.answered=false;showQ()}
 
 /* ---------- Formelsamling (per moment; samma beteckningar som uppgifterna) ---------- */
@@ -7288,6 +7479,11 @@ tryck:[['Tryck',String.raw`\(p=\frac FA\)`],['Densitet',String.raw`\(\rho=\frac 
 varme:[['Uppvärmning',String.raw`\(E=cm\Delta T\)`],['Smältning',String.raw`\(E=l_s m\)`],['Förångning',String.raw`\(E=l_å m\)`],['Blandning',String.raw`\(m_1(T_1-T)=m_2(T-T_2)\)`],['Kelvin',String.raw`\(T=t+273{,}15\)`],['Vatten',String.raw`\(c=4{,}18\ \text{kJ/(kg}\cdot\text{K)}\)`]],
 moment:[['Moment',String.raw`\(M=F\cdot l\) (l vinkelrätt mot kraften)`],['Momentjämvikt',String.raw`\(F_1l_1=F_2l_2\)`],['Jämvikt',String.raw`\(\sum F=0,\ \sum M=0\)`]],
 spanning:[['Normalspänning',String.raw`\(\sigma=\frac FA\)`],['Enhet',String.raw`\(1\ \text{N/mm}^2=1\ \text{MPa}\)`],['Rund stång',String.raw`\(A=\frac{\pi d^2}{4}\)`],['Töjning',String.raw`\(\varepsilon=\frac{\Delta L}{L_0}\)`],['Hookes lag',String.raw`\(\sigma=E\varepsilon\)`]],
+'mafc-0':[['Konjugatregeln',String.raw`\((a+b)(a-b)=a^2-b^2\)`],['Förkorta',String.raw`\(\frac{a\cdot c}{b\cdot c}=\frac ab,\ c\neq0\)`],['Falsk rot','En rot som gör nämnaren till noll gäller inte.']],
+'mafc-1':[['Definition',String.raw`\(|a|=a\) om \(a\ge0\), annars \(|a|=-a\)`],['Avstånd på tallinjen',String.raw`\(|a-b|\)`],['Ekvation',String.raw`\(|u|=c\ \Rightarrow\ u=c\) eller \(u=-c\)`]],
+'mafc-2':[['Nollproduktmetoden',String.raw`\(a\cdot b=0\ \Rightarrow\ a=0\) eller \(b=0\)`],['Substitution',String.raw`\(x^4+px^2+q=0:\ t=x^2\)`]],
+'mafc-3':[['Gränsvärde av bråk',String.raw`\(\frac00\): förkorta först, sätt sedan in`],['När x växer',String.raw`\(\frac kx\to0\)`]],
+'mafc-9':[['Sinussatsen',String.raw`\(\frac{a}{\sin A}=\frac{b}{\sin B}\)`],['Cosinussatsen',String.raw`\(c^2=a^2+b^2-2ab\cos C\)`],['Areasatsen',String.raw`\(T=\frac{ab\sin C}{2}\)`],['Samma sinus',String.raw`\(\sin v=\sin(180°-v)\)`],['Enhetscirkeln',String.raw`\(x=\cos v,\ y=\sin v\)`]],
 utvx:[['Utväxling',String.raw`\(i=\frac{z_2}{z_1}\)`],['Varvtal',String.raw`\(n_1z_1=n_2z_2\)`],['Utgående moment',String.raw`\(M_2=M_1\cdot i\cdot\eta\)`]]};
 const fmTxt=f=>{const A=String.raw`(\{[^{}]*\}|\s*[A-Za-z0-9])`,un=a=>{a=a.trim();return a[0]==='{'?a.slice(1,-1):a},wr=a=>/^[\w.,'²]+$/.test(a)?a:'('+a+')',G={Delta:'Δ',pi:'π',rho:'ρ',sigma:'σ',varepsilon:'ε',eta:'η',mu:'μ',sum:'Σ',int:'∫',cdot:'·',pm:'±',Rightarrow:'⇒',to:'→',neq:'≠',ge:'≥',le:'≤',approx:'≈',infty:'∞'};
   let s=f.replace(/\\[()]|\\displaystyle\s*/g,'').replace(/\\text\{([^{}]*)\}/g,'$1').replace(/\\(left|right|big|Big)\b/g,'').replace(/\{,\}/g,',').replace(/\\[, ]/g,' ').replace(/\\([A-Za-z]+)/g,(m,w)=>G[w]??m);
@@ -7334,7 +7530,7 @@ function setDone(){const r=cur.set;cur.set=[];const n=r.filter(x=>x.ok).length;$
     $('#hints').append(d);math(d);if(!x.ok){errAdd(errInfo(x.q,x.ans,x.conf),d);socr(x.q,x.ans,d)}});
   const b=document.createElement('button');b.className='pri';b.textContent='Nytt set';b.style.marginTop='12px';b.onclick=()=>newQ();$('#hints').append(b);$('#solBtn').disabled=true}
 function grade(ok,ans=''){if(cur.q.wait)return;act('kurser');const first=!cur.answered;
-  if(first){cur.answered=true;const id=cur.q?.t||cur.topic,s=S.topics[id]||{r:0,w:0};ok?s.r++:s.w++;S.topics[id]=s;eloUpd(id,cur.q.l||0,ok?(cur.hint?.5:1):0);bump('q');renderTopics()}
+  if(first){cur.answered=true;lart(cur.q?.t||cur.topic,cur.q.l||0,ok?(cur.hint?.5:1):0);bump('q');renderTopics()}
   if(setOn()){if(!first)return;cur.set.push({q:cur.q,ans,ok,conf:cur.conf});$('#verdict').textContent=`Svar sparat, ${cur.set.length} av ${SETN}`;$('#verdict').className='verdict';
     if(cur.set.length>=SETN)setDone();else setTimeout(()=>{if(cur.answered)newQ()},600);return}
   $('#solBtn').disabled=false;
@@ -7342,8 +7538,9 @@ function grade(ok,ans=''){if(cur.q.wait)return;act('kurser');const first=!cur.an
   if(!ok&&first){errAdd(errInfo(cur.q,ans,cur.conf));socr(cur.q,ans,$('#hints'));if(cur.conf==='sure')addBox('hint','Du var helt säker men det blev fel. Leta efter var tanken svek innan du tittar på lösningen.')}}
 function addBox(cls,txt){const d=document.createElement('div');d.className=cls;d.textContent=txt;$('#hints').append(d);math(d)}
 $('#hintBtn').onclick=()=>{const h=cur.q.h||[];if(cur.hint<h.length)addBox('hint',`Ledtråd ${cur.hint+1}: `+h[cur.hint++]);if(cur.hint>=h.length)$('#hintBtn').disabled=true};
-$('#solBtn').onclick=()=>{if(cur.q.wait)return;act('kurser');addBox('sol','Lösning: '+cur.q.s+`\nSvar: ${cur.q.opts?cur.q.opts[cur.q.a]:T(cur.q.a)} ${cur.q.u||''}`);if(!cur.answered){cur.answered=true;const id=cur.q?.t||cur.topic,s=S.topics[id]||{r:0,w:0};s.w++;S.topics[id]=s;eloUpd(id,cur.q.l||0,0);bump('q');renderTopics()}};
-$('#nextBtn').onclick=()=>{if(setOn()&&!cur.answered&&!cur.q?.wait){grade(false,'(hoppade över)');return}newQ()};
+$('#solBtn').onclick=()=>{if(cur.q.wait)return;act('kurser');addBox('sol','Lösning: '+cur.q.s+`\nSvar: ${cur.q.opts?cur.q.opts[cur.q.a]:T(cur.q.a)} ${cur.q.u||''}`);if(!cur.answered){cur.answered=true;lart(cur.q?.t||cur.topic,cur.q.l||0,0);bump('q');renderTopics()}};
+// En överhoppad uppgift räknas inte: inget fel, inget kort, ingen sänkt nivå.
+$('#nextBtn').onclick=()=>{const hop=!cur.answered&&!cur.q?.wait;newQ();if(hop)$('#verdict').textContent='Hoppade över. Det räknas inte som fel.'};
 $('#confRow').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;cur.conf=b.dataset.c;$$('#confRow button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
 $('#setTg').onclick=()=>{S.setMode=!setOn();save();cur.set=[];$('#hints').innerHTML='';newQ()};
 $$('#lvlSeg button').forEach(b=>b.onclick=()=>{cur.lvl=b.dataset.l;renderTopics();newQ()});
@@ -8071,12 +8268,12 @@ function fsrs(c,g,tk=today(),o=retFor(null)){c=c||{};if(c.st==null&&c.b>0){c.st=
 /* ---------- Repetera ---------- */
 let deck='all',queue=[],showBack=false,errKo=false;
 const allCards=()=>{const a=[];for(const [k,[n,cs]] of Object.entries(DECKS))cs.forEach((c,i)=>a.push({id:k+'-'+i,deck:k,f:c[0],b:c[1]}));S.custom.forEach(c=>a.push(c));return a};
-// Dagens kö med strypning: kort som ska tas i dag kommer alltid, men av förfallna kort (backlogg) och nya kort släpps högst 10 var in per dag.
+// Dagens kö med strypning: kort som ska tas i dag kommer alltid, men av förfallna kort (backlogg) och nya kort släpps högst 10 var in per dag. Egna nya kort går före de inbyggda.
 // Backloggen sorteras på fallande sannolikhet att minnas (R), så de som fortfarande går att rädda kommer först. Pausade kort (glömda 4+ ggr) är inte med.
 const BACKN=10,NEWN=10;let dueMemo=null;
 function dueSet(){const tk=today(),key=tk+'|'+S.t;if(dueMemo&&dueMemo.key===key)return dueMemo.set;const d=day(tk),set=new Set(),back=[],nw=[];
   for(const c of allCards()){const s=S.cards[c.id];if(!s){nw.push(c.id);continue}if(s.p||!s.d||s.d>tk)continue;if(s.d===tk)set.add(c.id);else back.push([c.id,s.st?fR(Math.max(0,-daysTo(s.ls||s.d)),s.st):0])}
-  back.sort((a,b)=>b[1]-a[1]).slice(0,Math.max(0,BACKN-(d.bo||0))).forEach(([id])=>set.add(id));nw.slice(0,Math.max(0,NEWN-(d.nw||0))).forEach(id=>set.add(id));
+  back.sort((a,b)=>b[1]-a[1]).slice(0,Math.max(0,BACKN-(d.bo||0))).forEach(([id])=>set.add(id));const eg=new Set(S.custom.map(c=>c.id));nw.sort((a,b)=>eg.has(b)-eg.has(a)).slice(0,Math.max(0,NEWN-(d.nw||0))).forEach(id=>set.add(id));
   dueMemo={key,set,back:back.length};S.dueN=set.size;return set}
 const due=c=>dueSet().has(c.id);window.SPDue=()=>dueSet().size;// samma tal på kartans skylt och i notisen (skin når inte S)
 // Efter varje betyg: räkna hur många backlogg-/nya kort som tagits i dag, och pausa kort som glömts 4 gånger (leech).
@@ -8175,11 +8372,20 @@ function planDays(from,n,areas){const mix=n>=3?2:Math.min(n,1),k=n-mix,A=areas.l
 function examPlan(ev,sel){const c=exC(ev.course),all=c?c.topics.map(t=>t[0]):[],old=S.examPlans[ev.id];sel=(sel||old?.sel||all).filter(t=>all.includes(t));if(!sel.length)sel=all;
   return S.examPlans[ev.id]={made:Date.now(),date:ev.date,course:ev.course,sel,moved:!!old&&old.date!==ev.date,days:planDays(today(),Math.max(0,daysTo(ev.date)),sel)}}
 // Nytt prov får en plan. Flyttat prov eller bytt kurs ger en ny plan från i dag (samma delområden om de finns i kursen).
-function examSync(){S.examPlans=S.examPlans||{};let n=0;for(const e of exams()){const p=S.examPlans[e.id];if(!p||p.date!==e.date||p.course!==e.course){examPlan(e);n++}}if(n)save()}
+function examSync(){S.examPlans=S.examPlans||{};let n=0;for(const e of exams()){const p=S.examPlans[e.id];if(!p||p.date!==e.date||p.course!==e.course){examPlan(e);n++}if(planFlytta(S.examPlans[e.id],today()))n++}if(n)save()}
+// Dagens del bockas av efter PLN svarade uppgifter i området. Missade delområden flyttas till dagarna som är kvar (bara dagar sedan avbockningen började gälla, p.tr).
+const PLN=4;
+function planTick(id){const tk=today();for(const p of Object.values(S.examPlans||{})){const d=p.days?.find(x=>x.d===tk);if(!d||d.done)continue;
+  if(d.kind==='mix'?exC(p.course)?.topics.some(t=>t[0]===id):d.areas.includes(id)){d.n=(d.n||0)+1;if(d.n>=PLN)d.done=1}}}
+function planFlytta(p,tk){if(!p.tr){p.tr=tk;return false}const miss=p.days.filter(d=>d.d<tk&&d.d>=p.tr&&d.kind==='omr'&&!d.done&&!d.fl);if(!miss.length)return false;miss.forEach(d=>d.fl=1);
+  const kvar=p.days.filter(d=>d.d>=tk&&d.kind==='omr'&&!d.done),A=[...new Set([...miss,...kvar].flatMap(d=>d.areas))],k=kvar.length;
+  kvar.forEach((d,i)=>{d.areas=A.length>=k?A.slice(Math.floor(i*A.length/k),Math.floor((i+1)*A.length/k)):[A[i%A.length]]});return true}
+{const p={tr:'2026-01-01',days:planDays('2026-01-01',6,['a','b','c','d'])};p.days[0].done=1;planFlytta(p,'2026-01-03');const q={days:planDays('2026-01-01',5,['a'])};
+  console.assert(p.days[1].fl&&!p.days[0].fl&&p.days.slice(2,4).flatMap(d=>d.areas).join()==='b,c,d'&&p.days[4].areas.length===4&&!planFlytta(p,'2026-01-03')&&!planFlytta(q,'2026-01-04')&&q.tr==='2026-01-04','planFlytta',p,q)}
 function exIdag(){const tk=today(),L=exams().map(e=>[e,S.examPlans?.[e.id]?.days?.find(d=>d.d===tk)]).filter(x=>x[1]);$('#exIdagP').hidden=!L.length;
   $('#exIdag').innerHTML=L.map(([e,d])=>{const n=daysTo(e.date),mix=d.kind==='mix',id=esc(e.id);
-    return`<div class="ev" style="grid-template-columns:auto minmax(0,1fr)"><span class="tag">${mix?'Blandat':'Delområde'}</span><span><b>${esc(e.title)}</b> <span class="mute">· ${esc(e.course)} · ${n===1?'i morgon':'om '+n+' dagar'}</span><br><span class="mute">${mix?'Blandade uppgifter från hela kursen och dina fel från felloggen.':'Idag: '+esc(d.areas.map(tN).join(', ')||'repetera kursen')}</span></span>
-    <span class="row" style="grid-column:1/-1;gap:6px">${mix?`<button type="button" class="pri" data-k="mix" data-id="${id}">Blandade uppgifter</button><button type="button" data-k="err" data-id="${id}">Felloggskort</button>`:`<button type="button" class="pri" data-k="go" data-id="${id}">Öva på det</button>`}<a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="#prov" data-k="plan" data-id="${id}">Hela planen</a></span></div>`}).join('')}
+    return`<div class="ev" style="grid-template-columns:auto minmax(0,1fr)"><span class="tag">${d.done?'Klart':mix?'Blandat':'Delområde'}</span><span><b>${esc(e.title)}</b> <span class="mute">· ${esc(e.course)} · ${n===1?'i morgon':'om '+n+' dagar'}</span><br><span class="mute">${d.done?'Dagens del är klar. Resten av planen kommer i morgon.':(mix?'Blandade uppgifter från hela kursen och dina fel från felloggen.':'Idag: '+esc(d.areas.map(tN).join(', ')||'repetera kursen'))+(d.n?` · ${d.n} av ${PLN} gjorda`:'')}</span></span>
+    <span class="row" style="grid-column:1/-1;gap:6px">${mix?`<button type="button" class="pri" data-k="mix" data-id="${id}">Blandade uppgifter</button><button type="button" data-k="err" data-id="${id}">Felloggskort</button>`:`<button type="button"${d.done?'':' class="pri"'} data-k="go" data-id="${id}">${d.done?'Öva mer':'Öva på det'}</button>`}<a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="#prov" data-k="plan" data-id="${id}">Hela planen</a></span></div>`}).join('')}
 let exSel=null,exCid=null,exLast=null,exT=0,exImg={},exPicI=0,exBusy=false;
 const EXK=(k,i)=>`studieplugg.prov.${k}.${i}`;// fotona ligger i egna nycklar, inte i S
 const exCs=()=>COURSES.filter(c=>['matte','fysik'].includes(c.subj)&&c.topics.some(t=>GEN[t[0]]));
@@ -8196,24 +8402,30 @@ function exBuild(cid,n,areas){const c=CBY[cid],all=c.topics.map(t=>t[0]).filter(
     let q;for(let j=0;j<6;j++){q=pick(p)();if(!out.some(x=>x.q===q.q))break}
     out.push({t,l:L,q:q.q,a:q.a,u:q.u||'',tol:q.tol??null,opts:q.opts||null,s:q.s||'',ans:''})}
   return out}
-// NP-format Gy25 (Ma nivå 1b VT26): A bara svar utan digitala verktyg, B utan digitala verktyg med en längre uppgift, C redovisning med funktionsräknare. Formelblad i alla delar.
-const NPD={A:'Delprov A · bara svar, inga digitala verktyg',B:'Delprov B · inga digitala verktyg',C:'Delprov C · redovisa lösningen, funktionsräknare och formelblad'};
-// Kravgränser från Ma nivå 1b VT26 (61 p), omräknade till provets maxpoäng. Indikativt.
-const npNiva=(p,m)=>{const f=m?p/m:0;return f>=49/61?'A':f>=41/61?'B':f>=33/61?'C':f>=25/61?'D':f>=16/61?'E':'F'};
-function npBuild(items){const C=items.filter(x=>x.l==='C'),A=items.filter(x=>x.l==='A'),hb=Math.ceil(C.length/2);
-  const out=[...items.filter(x=>x.l==='E').map(x=>({...x,del:'A',p:1})),...C.slice(0,hb).map(x=>({...x,del:'B',p:1})),...A.slice(0,1).map(x=>({...x,del:'B',p:3})),...C.slice(hb).map(x=>({...x,del:'C',p:2})),...A.slice(1).map(x=>({...x,del:'C',p:3}))];return out}
-{const n=npBuild(exBuild('ma1c',8));console.assert(n.length===8&&['A','B','C'].every(d=>n.some(x=>x.del===d))&&n.map(x=>x.del).join('')===[...n.map(x=>x.del)].sort().join('')&&npNiva(16,61)==='E'&&npNiva(15,61)==='F'&&npNiva(49,61)==='A'&&npNiva(10,20)==='D','npBuild',n)}
+// NP-format Gy25 (SKOLFS 2026:4). Nivå 1: A bara svar och B, båda utan digitala verktyg, sedan C med funktionsräknare. Nivå 2 och fortsättning: B och C utan
+// digitala verktyg, D1 och D2 med. Gränser ur två frisläppta prov [max,E,D,C,B,A], omräknade till provets maxpoäng. Indikativt.
+const NPD={n1:{A:'Delprov A · bara svar, inga digitala verktyg',B:'Delprov B · inga digitala verktyg',C:'Delprov C · redovisa lösningen, funktionsräknare och formelblad'},
+  f:{B:'Delprov B · bara svar, inga digitala verktyg',C:'Delprov C · redovisa lösningen, inga digitala verktyg',D1:'Delprov D1 · bara svar, digitala verktyg tillåtna',D2:'Delprov D2 · redovisa lösningen, digitala verktyg tillåtna'}},
+  NPG={n1:[61,16,25,33,41,49],f:[59,15,23,31,39,47]},NPK={n1:'Matematik nivå 1b VT26',f:'ett frisläppt prov i Matematik fortsättning nivå 1c'};
+const npF=cid=>/^ma1/.test(cid)?'n1':'f',npX=np=>np==='f'?'f':'n1',npKort=(d,np)=>d==='A'||d==='D1'||d==='B'&&np==='f';// kort svar: ingen redovisning
+const npNiva=(p,m,np)=>{const g=NPG[npX(np)],f=m?p/m:0;return'ABCDE'.split('').find((_,i)=>f>=g[5-i]/g[0]-1e-9)||'F'};
+function npBuild(items,np){const E=items.filter(x=>x.l==='E'),C=items.filter(x=>x.l==='C'),A=items.filter(x=>x.l==='A'),hb=Math.ceil(C.length/2),s=(l,del,p)=>l.map(x=>({...x,del,p}));
+  if(np==='f'){const he=Math.ceil(E.length/2);return[...s(E.slice(0,he),'B',1),...s(C.slice(0,hb),'C',2),...s(A.slice(0,1),'C',3),...s(E.slice(he),'D1',1),...s(C.slice(hb),'D2',2),...s(A.slice(1),'D2',3)]}
+  return[...s(E,'A',1),...s(C.slice(0,hb),'B',1),...s(A.slice(0,1),'B',3),...s(C.slice(hb),'C',2),...s(A.slice(1),'C',3)]}
+{for(const [c,np] of [['ma1c','n1'],['mafc','f']]){const n=npBuild(exBuild(c,8),np),d=n.map(x=>x.del);console.assert(n.length===8&&Object.keys(NPD[np]).every(k=>d.includes(k))&&d.join()===[...d].sort().join(),'npBuild',np,n)}
+ console.assert(npNiva(16,61)==='E'&&npNiva(15,61)==='F'&&npNiva(49,61)==='A'&&npNiva(10,20)==='D'&&npNiva(47,59,'f')==='A'&&npNiva(14,59,'f')==='F'&&npNiva(31,59,'f')==='C'&&npF('mafc')==='f'&&npF('ma1c')==='n1','npNiva')}
 {const b=exBuild('fy1b',8),m=exBuild('mafc',5);console.assert(b.length===8&&b.filter(x=>x.l==='A').length===2&&b.filter(x=>x.l==='C').length===3&&m.filter(x=>x.l==='A').length===1&&[...b,...m].every(x=>x.q&&Number.isFinite(x.a)),'exBuild',b,m)}
 // Indikativ nivå, förenklat som på nationella provet: E-delen ger E, C-delen C, A-delen A. Uppgifter som inte är bedömda räknas inte.
 function exLv(r){for(const L of ['E','C','A']){const l=r.items.filter(x=>x.level===L&&x.ok!==null);r.levels[L]=l.length?rd(l.filter(x=>x.ok).length/l.length,2):null}
   const f=L=>r.levels[L]??0;r.niva=f('E')<.5?'F':f('C')<.5?'E':f('A')<.5?'C':'A';
-  if(r.np){r.max=r.items.reduce((s,x)=>s+(x.p||0),0);r.pts=r.items.reduce((s,x)=>s+(x.ok?x.p||0:0),0);r.niva=npNiva(r.pts,r.max)}return r}
+  if(r.np){r.max=r.items.reduce((s,x)=>s+(x.p||0),0);r.pts=r.items.reduce((s,x)=>s+(x.ok?x.p||0:0),0);r.niva=npNiva(r.pts,r.max,r.np)}return r}
 console.assert(exLv({items:[{level:'E',ok:true},{level:'E',ok:true},{level:'C',ok:true},{level:'C',ok:false},{level:'A',ok:null}],levels:{}}).niva==='C'&&exLv({items:[{level:'E',ok:false}],levels:{}}).niva==='F','exLv');
+const exLart=it=>{if(it.ok!==null&&it.ans&&it.t&&!it.lr){it.lr=1;lart(it.t,'ECA'.indexOf(it.level),it.ok?1:0)}};
 const exErr=(r,it)=>errAdd({course:r.course,area:tN(it.t||''),q:it.q,ans:it.ans||'(inget svar)',right:it.right+(it.s?'. Lösning: '+it.s:''),src:'prov'});
 function exResH(r,ri){const n=r.items.filter(x=>x.ok).length,P=L=>{const l=r.items.filter(x=>x.level===L),d=l.filter(x=>x.ok!==null);return l.length?`<div><h3>${L}-delen</h3><p style="margin:4px 0 0">${d.filter(x=>x.ok).length} av ${l.length} rätt${d.length<l.length?`, ${l.length-d.length} inte bedömda`:''}</p></div>`:''};
   return`<div class="panel" style="margin-bottom:20px"><h2>Resultat: ${esc(r.course)}</h2>
-  <div class="row" style="align-items:flex-start;gap:18px;flex-wrap:nowrap;margin-top:10px"><div class="grade" role="img" aria-label="Indikativ nivå ${esc(r.niva)}">${esc(r.niva)}</div><div><p style="margin:4px 0">${r.np?`${r.pts} av ${r.max} poäng`:`${n} av ${r.items.length} rätt`} på ${Math.max(1,Math.round(r.sec/60))} min${r.auto?'. Tiden tog slut, så provet lämnades in automatiskt':''}.</p><p class="note">${r.np?'Indikativ nivå från totalpoängen. Gränserna kommer från nationella provet i Matematik nivå 1b VT26 (E 16, D 25, C 33, B 41, A 49 av 61) och är omräknade till det här provet. Här räknas varje uppgift som rätt eller fel; på riktiga provet kan du få delpoäng.':'Indikativ nivå: E-delen avgör E, C-delen C och A-delen A.'} Din lärare sätter betyget. Felen ligger i felloggen och blir repetitionskort.</p></div></div>
-  <div class="cols3" style="margin-top:12px">${r.np?['A','B','C'].map(D=>{const l=r.items.filter(x=>x.del===D);return l.length?`<div><h3>Delprov ${D}</h3><p style="margin:4px 0 0">${l.reduce((s,x)=>s+(x.ok?x.p:0),0)} av ${l.reduce((s,x)=>s+x.p,0)} poäng</p></div>`:''}).join(''):['E','C','A'].map(P).join('')}</div>
+  <div class="row" style="align-items:flex-start;gap:18px;flex-wrap:nowrap;margin-top:10px"><div class="grade" role="img" aria-label="Indikativ nivå ${esc(r.niva)}">${esc(r.niva)}</div><div><p style="margin:4px 0">${r.np?`${r.pts} av ${r.max} poäng`:`${n} av ${r.items.length} rätt`} på ${Math.max(1,Math.round(r.sec/60))} min${r.auto?'. Tiden tog slut, så provet lämnades in automatiskt':''}.</p><p class="note">${r.np?`Indikativ nivå från totalpoängen. Gränserna kommer från ${NPK[npX(r.np)]} (${['E','D','C','B','A'].map((x,i)=>x+' '+NPG[npX(r.np)][i+1]).join(', ')} av ${NPG[npX(r.np)][0]}) och är omräknade till det här provet. Här räknas varje uppgift som rätt eller fel; på riktiga provet kan du få delpoäng.`:'Indikativ nivå: E-delen avgör E, C-delen C och A-delen A.'} Din lärare sätter betyget. Felen ligger i felloggen och blir repetitionskort.</p></div></div>
+  <div class="cols3" style="margin-top:12px">${r.np?Object.keys(NPD[npX(r.np)]).map(D=>{const l=r.items.filter(x=>x.del===D);return l.length?`<div><h3>Delprov ${D}</h3><p style="margin:4px 0 0">${l.reduce((s,x)=>s+(x.ok?x.p:0),0)} av ${l.reduce((s,x)=>s+x.p,0)} poäng</p></div>`:''}).join(''):['E','C','A'].map(P).join('')}</div>
   ${r.wrap?`<div class="xfb" style="margin-top:12px"><b>Din reflektion</b><p style="margin:4px 0 0">Funkade: ${esc(r.wrap.ok)||'–'}<br>Brast: ${esc(r.wrap.bad)||'–'}<br>Nästa gång: ${esc(r.wrap.next)||'–'}</p></div>`:`<form class="xfb exWrap" data-r="${ri}" style="margin-top:12px"><b>30 sekunder: hur gick det?</b><p class="mute" style="margin:4px 0 8px">Det du skriver visas igen före nästa prov i ${esc(r.course)}.</p><label>Vad fungerade?<input name="ok" maxlength="200"></label><label>Vad brast?<input name="bad" maxlength="200"></label><label>Vad gör du annorlunda nästa gång?<input name="next" maxlength="200"></label><div class="row" style="margin-top:8px"><button class="pri">Spara reflektionen</button></div></form>`}${exBusy?'<p class="mute" role="status">Claude bedömer dina fotade uträkningar…</p>':''}
   ${r.items.map((it,i)=>`<div class="xfb ${it.ok===null?'half':it.ok?'ok':'no'}"><b>Uppgift ${i+1} · ${it.del?`Delprov ${it.del} · ${it.p} p`:it.level+'-nivå'} · ${it.ok===null?'Inte bedömd':it.ok?'Rätt':'Fel'}</b><p style="margin:4px 0">${esc(it.q)}</p><p class="mute" style="margin:0">Ditt svar: ${esc(it.ans)||'–'} · Rätt: ${esc(it.right)}</p>${it.ai?`<p style="margin:4px 0 0">${esc(it.ai)}</p>`:''}${it.s&&it.ok!==true?`<p style="margin:4px 0 0">Lösning: ${esc(it.s)}</p>`:''}
    ${it.ok===null?`<div class="row" role="group" aria-label="Bedöm själv uppgift ${i+1}" style="margin-top:6px"><span class="mute">Jämför med facit:</span><button type="button" data-r="${ri}" data-self="${i}" data-ok="1">Jag hade rätt</button><button type="button" data-r="${ri}" data-self="${i}" data-ok="0">Jag hade fel</button></div>`:''}</div>`).join('')}</div>`}
@@ -8223,17 +8435,17 @@ function renderProv(){const run=!!S.exam;document.documentElement.classList.togg
   $('#exEv').innerHTML=L.map(e=>`<option value="${esc(e.id)}"${e.id===exSel?' selected':''}>${esc(e.title)} · ${esc(e.course)} · ${esc(dName(e.date))}</option>`).join('');
   const ev=L.find(e=>e.id===exSel),p=ev&&S.examPlans[ev.id],c=ev&&exC(ev.course),tk=today();
   if(ev){const n=p.days.length;$('#exPlanMsg').textContent=(p.moved?'Provet har flyttats, så planen är omgjord från i dag. ':'')+(!c?'Kursen saknar delområden i appen, så planen blir repetition. ':'')+(n>=3?`${n} dagar kvar. De två sista dagarna är blandade uppgifter och felloggen.`:n?`Bara ${n} ${n===1?'dag':'dagar'} kvar, så planen är komprimerad.`:'Provet är i dag. Lycka till!');
-    $('#exDays').innerHTML=p.days.map(d=>`<li${d.d<tk?' class="mute"':''}${d.d===tk?' aria-current="date"':''}><b>${esc(dName(d.d))}</b> ${d.kind==='mix'?'Blandat och fellogg':esc(d.areas.map(tN).join(', ')||'Repetera kursen')}${d.d===tk?' <span class="tag">Idag</span>':''}</li>`).join('');
+    $('#exDays').innerHTML=p.days.map(d=>`<li${d.d<tk?' class="mute"':''}${d.d===tk?' aria-current="date"':''}><b>${esc(dName(d.d))}</b> ${d.kind==='mix'?'Blandat och fellogg':esc(d.areas.map(tN).join(', ')||'Repetera kursen')}${d.done?' <span class="tag">Klart</span>':d.fl?' <span class="tag">Flyttat</span>':d.d===tk?' <span class="tag">Idag</span>':''}</li>`).join('');
     $('#exAreas').innerHTML=c?c.topics.map(([id,nm])=>`<label class="apc"><input type="checkbox" value="${esc(id)}"${p.sel.includes(id)?' checked':''}> ${esc(nm)}</label>`).join(''):'<p class="mute">Inga delområden för den här kursen.</p>'}
   const cs=exCs(),pre=[CBY[exCid],c,CBY[cur.course]].find(x=>x&&cs.includes(x))||cs[0];
   $('#exC').innerHTML=cs.map(x=>`<option value="${x.id}"${x===pre?' selected':''}>${esc(x.name)}</option>`).join('');
   $('#exHist').innerHTML=(S.examRes||[]).slice(-6).reverse().map(r=>`<li><span class="abg">${esc(r.niva||'–')}</span> ${esc(r.course)}<br><span class="mute">${esc(new Date(r.ts).toLocaleDateString('sv-SE',{day:'numeric',month:'short'}))} · ${r.items.filter(x=>x.ok).length} av ${r.items.length} rätt</span></li>`).join('')||'<li class="mute">Inga ännu.</li>';
   wrapPrev();npVis();const ri=exLast??(S.examRes||[]).length-1,r=(S.examRes||[])[ri];$('#exRes').innerHTML=r&&(exLast!=null||r.items.some(x=>x.ok===null))?exResH(r,ri):'';math($('#exRes'))}
 function exRunR(){const x=S.exam;$('#exHead').textContent=`${x.course} · ${x.items.length} uppgifter${x.np?' · NP-format':''}`;
-  $('#exItems').innerHTML=x.items.map((it,i)=>`${it.del&&it.del!==x.items[i-1]?.del?`<h2 style="margin-top:22px">${NPD[it.del]}</h2>`:''}<div class="qcard" style="margin-top:14px"><div class="row" style="justify-content:space-between"><b>Uppgift ${i+1}</b><span class="tag">${it.del?it.p+' p':it.l+'-nivå'}</span></div><div class="qtext">${esc(it.q)}</div>
+  $('#exItems').innerHTML=x.items.map((it,i)=>`${it.del&&it.del!==x.items[i-1]?.del?`<h2 style="margin-top:22px">${NPD[npX(x.np)][it.del]}</h2>`:''}<div class="qcard" style="margin-top:14px"><div class="row" style="justify-content:space-between"><b>Uppgift ${i+1}</b><span class="tag">${it.del?it.p+' p':it.l+'-nivå'}</span></div><div class="qtext">${esc(it.q)}</div>
     ${it.opts?`<div role="radiogroup" aria-label="Svar på uppgift ${i+1}">${it.opts.map((o,k)=>`<label class="apc"><input type="radio" name="exo${i}" data-a="${i}" value="${k}"${String(k)===it.ans?' checked':''}> <span>${esc(o)}</span></label>`).join('')}</div>`
     :`<div class="row" style="flex-wrap:nowrap"><input data-a="${i}" aria-label="Svar på uppgift ${i+1}" inputmode="decimal" autocomplete="off" placeholder="Ditt svar" value="${esc(it.ans)}" style="flex:1"><span class="unit">${esc(it.u)}</span></div>`}
-    ${it.del==='A'?'':`<div class="row" style="margin-top:8px"><button type="button" data-pic="${i}">Fota uträkning</button><span class="mute" data-pn="${i}">${exImg[EXK(x.start,i)]||lg(EXK(x.start,i))?'Foto bifogat':''}</span></div>`}</div>`).join('');
+    ${npKort(it.del,x.np)?'':`<div class="row" style="margin-top:8px"><button type="button" data-pic="${i}">Fota uträkning</button><span class="mute" data-pn="${i}">${exImg[EXK(x.start,i)]||lg(EXK(x.start,i))?'Foto bifogat':''}</span></div>`}</div>`).join('');
   math($('#exItems'));exTick();if(!exT&&S.exam)exT=setInterval(exTick,1e3)}
 function exTick(){const x=S.exam;if(!x){clearInterval(exT);exT=0;return}const left=Math.max(0,Math.ceil((x.end-Date.now())/1e3));$('#exTime').textContent=`${Math.floor(left/60)}:${pad(left%60)}`;
   // Varning läses upp vid 10, 5 och 1 minut kvar, inte varje sekund.
@@ -8243,8 +8455,8 @@ function exSubmit(auto){const x=S.exam;if(!x)return;clearInterval(exT);exT=0;S.e
   const items=x.items.map((it,i)=>{const has=String(it.ans??'').trim()!=='',img=!has&&!!(exImg[EXK(x.start,i)]||lg(EXK(x.start,i)));let ok=false;
     if(has&&it.opts)ok=+it.ans===it.a;else if(has)ok=Math.abs(num(it.ans)-it.a)<=(it.tol??Math.max(.011,Math.abs(it.a)*.01));
     return{q:it.q,ans:has?(it.opts?it.opts[+it.ans]:it.ans):img?'(uträkning på bild)':'',right:`${it.opts?it.opts[it.a]:T(it.a)} ${it.u||''}`.trim(),level:it.l,ok:img?null:ok,t:it.t,s:it.s,img,del:it.del,p:it.p}});
-  const r=exLv({ts:Date.now(),course:x.course,cid:x.cid,k:x.start,sec:Math.min(x.sec,Math.round((Date.now()-x.start)/1e3)),auto:!!auto,items,np:!!x.np,levels:{}});
-  S.examRes=[...(S.examRes||[]),r];exLast=S.examRes.length-1;items.forEach(it=>{if(it.ok===false)exErr(r,it)});act('prov');bump('q',items.filter(it=>it.ans).length);
+  const r=exLv({ts:Date.now(),course:x.course,cid:x.cid,k:x.start,sec:Math.min(x.sec,Math.round((Date.now()-x.start)/1e3)),auto:!!auto,items,np:x.np||false,levels:{}});
+  S.examRes=[...(S.examRes||[]),r];exLast=S.examRes.length-1;items.forEach(it=>{if(it.ok===false)exErr(r,it);exLart(it)});act('prov');bump('q',items.filter(it=>it.ans).length);
   if(items.some(it=>it.ok===null)&&!S.noai&&window.claude?.use)exAI(r);renderProv();scrollTo(0,0)}
 // Efter inlämning: fotade uträkningar utan svar bedöms av AI om det finns, annars med självbedömning mot facit.
 async function exAI(r){exBusy=true;for(const [i,it] of r.items.entries()){const src=it.ok===null&&(exImg[EXK(r.k,i)]||lg(EXK(r.k,i)));if(!src)continue;
@@ -8252,11 +8464,11 @@ async function exAI(r){exBusy=true;for(const [i,it] of r.items.entries()){const 
 Uppgift: ${it.q}
 Korrekt svar: ${it.right}${it.s?'\nLösning: '+it.s:''}
 Avgör om elevens metod och slutsvar är rätt. Svara bara med JSON: {"lasbar":true,"ratt":true eller false,"kommentar":"1-2 meningar till eleven med du"}`,{json:true,tier:'complex',images:[img]});
-    if(j&&j.lasbar!==false&&typeof j.ratt==='boolean'&&it.ok===null){it.ok=j.ratt;it.ai=cut(String(j.kommentar||''),400);if(!it.ok)exErr(r,it)}}catch(e){break}}
+    if(j&&j.lasbar!==false&&typeof j.ratt==='boolean'&&it.ok===null){it.ok=j.ratt;it.ai=cut(String(j.kommentar||''),400);if(!it.ok)exErr(r,it);exLart(it)}}catch(e){break}}
   exBusy=false;exLv(r);save();if(location.hash==='#prov'&&!S.exam)renderProv()}
 $('#exEv').onchange=()=>{exSel=$('#exEv').value;renderProv()};
 $('#exC').onchange=()=>{exCid=$('#exC').value;wrapPrev();npVis()};
-const npVis=()=>{$('#exNPl').hidden=CBY[$('#exC').value]?.subj!=='matte'},npOn=()=>!$('#exNPl').hidden&&$('#exNP').checked;
+const npVis=()=>{const c=$('#exC').value,m=CBY[c]?.subj==='matte';$('#exNPl').hidden=$('#exGml').hidden=!m;if(m)$('#exNPt').textContent=Object.keys(NPD[npF(c)]).join(', ').replace(/, (\w+)$/,' och $1')},npOn=()=>!$('#exNPl').hidden&&$('#exNP').checked;
 function wrapPrev(){const n=CBY[$('#exC').value]?.name,w=[...(S.examRes||[])].reverse().find(r=>r.course===n&&r.wrap)?.wrap,b=$('#exWrapPrev');b.hidden=!w;
   if(w)b.innerHTML=`<b>Från ditt förra prov i ${esc(n)}</b><p style="margin:4px 0 0">Funkade: ${esc(w.ok)||'–'}<br>Brast: ${esc(w.bad)||'–'}<br>Nästa gång: ${esc(w.next)||'–'}</p>`}
 $('#exRes').addEventListener('submit',e=>{const f=e.target.closest('.exWrap');if(!f)return;e.preventDefault();const r=S.examRes[+f.dataset.r];if(!r)return;
@@ -8265,7 +8477,7 @@ $('#provBtn').onclick=()=>{exCid=cur.course};
 $('#exRe').onclick=()=>{const ev=S.events.find(e=>e.id===exSel);if(!ev)return;const sel=$$('#exAreas input:checked').map(x=>x.value);examPlan(ev,sel.length?sel:null);save();renderProv();$('#exPlanMsg').textContent='Planen är omgjord från i dag.'};
 $('#exStart').onclick=()=>{const cid=$('#exC').value,len=+$('#exLen').value,ev=S.events.find(e=>e.id===exSel),p=ev&&exC(ev.course)?.id===cid?S.examPlans[ev.id]:null,now=Date.now();if(!CBY[cid])return;
   try{Object.keys(localStorage).filter(k=>k.startsWith('studieplugg.prov.')).forEach(k=>localStorage.removeItem(k))}catch(e){}
-  exImg={};exLast=null;S.exam={cid,course:CBY[cid].name,start:now,end:now+len*6e4,sec:len*60,warn:0,np:npOn(),items:(npOn()?npBuild:x=>x)(exBuild(cid,+$('#exN').value,p?.sel))};
+  exImg={};exLast=null;S.exam={cid,course:CBY[cid].name,start:now,end:now+len*6e4,sec:len*60,warn:0,np:npOn()&&npF(cid),items:(npOn()?x=>npBuild(x,npF(cid)):x=>x)(exBuild(cid,+$('#exN').value,p?.sel))};
   cur.course=cid;cur.topic=S.exam.items[0].t;cur.q=null;$('#exWarn').textContent='';act('prov');renderProv();scrollTo(0,0)};
 $('#exItems').oninput=e=>{const i=e.target.dataset.a;if(i==null||!S.exam||(e.target.type==='radio'&&!e.target.checked))return;S.exam.items[+i].ans=e.target.value;save()};
 $('#exItems').onchange=e=>{if(e.target.dataset.a!=null&&S.exam)act('prov')};
@@ -8276,7 +8488,7 @@ $('#exSubmit').onclick=async()=>{const x=S.exam;if(!x)return;const m=x.items.fil
 $('#exQuit').onclick=async()=>{if(!await fraga('Avbryta provet? Inget resultat sparas.','Avbryt provet'))return;clearInterval(exT);exT=0;S.exam=null;save();renderProv()};
 $('#exPad').onclick=()=>{if($('#pad').hidden)$('#padBtn').click()};
 $('#exFm').onclick=()=>{if($('#pad').hidden)$('#padBtn').click();$('#padFm').open=true;renderPadFm();$('#padFmQ').focus()};
-$('#exRes').onclick=e=>{const b=e.target.closest('[data-self]');if(!b)return;const r=S.examRes[+b.dataset.r],it=r?.items[+b.dataset.self];if(!it||it.ok!==null)return;it.ok=b.dataset.ok==='1';if(!it.ok)exErr(r,it);exLv(r);save();renderProv()};
+$('#exRes').onclick=e=>{const b=e.target.closest('[data-self]');if(!b)return;const r=S.examRes[+b.dataset.r],it=r?.items[+b.dataset.self];if(!it||it.ok!==null)return;it.ok=b.dataset.ok==='1';if(!it.ok)exErr(r,it);exLart(it);exLv(r);save();renderProv()};
 // Offlinefil = hela appen + valda avsnitt (window.PRELOAD läses in vid start). Ljud kan inte sparas: Claude-rösten spelas av plattformen, så offline läser webbläsarens röst.
 async function offlineHtml(pods,open){let h=SRC.replace('<script id="app"',`<script>window.PRELOAD=${JSON.stringify({pods,open}).replace(/</g,'\\u003c')}<\/script><script id="app"`);
   // Typsnitten bakas in; går de inte att läsa (file://) tar enhetens egna över.
@@ -9962,7 +10174,7 @@ const val=v=>{try{if(v===undefined)return localStorage.getItem(KEY);localStorage
 const gl=snabb=>{try{const g=document.createElement('canvas').getContext('webgl2',{failIfMajorPerformanceCaveat:snabb}),namn=g&&String(g.getParameter(g.getExtension('WEBGL_debug_renderer_info')?.UNMASKED_RENDERER_WEBGL||g.RENDERER));g?.getExtension('WEBGL_lose_context')?.loseContext();return !!g&&!(snabb&&/swiftshader|llvmpipe|software|basic render/i.test(namn))}catch(e){return false}};
 if(!gl(false)||!window.DecompressionStream)return; // modellerna är gzip-packade; Safari före 16.4 får den enkla kartan
 const E=S.el,stage=E.stage,DB=Object.fromEntries(M.districts.map(d=>[d.id,d])),SB=Object.fromEntries(M.spots.map(s=>[s.id,s]));
-const synlig=()=>!document.hidden&&vy.classList.contains('on')&&stage.clientWidth>0;
+const synlig=()=>!document.hidden&&vy.classList.contains('on')&&stage.clientWidth>0&&!document.querySelector('#boD[open]');// staden vilar bakom pluggpasset
 let ctx=null,K=null,host=null,ab=null,inne=false,laddar=false,forlorad=0,utslagen=false;
 
 /* ---------- knappen Enkel karta / 3D-karta (sist i kvarterslistan) + laddningsrad ---------- */
@@ -10052,7 +10264,7 @@ function kostar(l,r,k,andra){let n=PROV[k][2];for(const q of hinder){const a=yta
   for(const o of andra){if(o===l||!o.r1)continue;const a=yta(o.r1,r);if(a)n+=KROCK+a*.2;if(korsar(o.r1,r,l.p))n+=60;if(korsar(r,o.r1,o.p))n+=60}return n}
 function skyltar(hopp){if(!L||L[0].b!==E.layer.firstElementChild)lista();const nu=performance.now(),cur=S.current(),w=W(),h=H(),fly=K.flyger();ruta++;
   if(!matta){for(const l of L){const r=l.b.querySelector(l.s?'b':'.cm-dn');l.w=l.b.offsetWidth;l.h=r.offsetHeight||30}matta=true}
-  if(nu>hud){hud=nu+500;const o=stage.getBoundingClientRect();hinder=[...stage.querySelectorAll('.cm-crumb,.cm-back,.cm-legT,.cm-leg ul,.cm-orb,.cm-hint,.cm-last')].map(e=>e.getBoundingClientRect()).filter(r=>r.width>1).map(r=>[r.left-o.left-4,r.top-o.top-4,r.right-o.left+4,r.bottom-o.top+4])}
+  if(nu>hud){hud=nu+500;const o=stage.getBoundingClientRect();hinder=[...stage.querySelectorAll('.cm-crumb,.cm-back,.cm-legT,.cm-leg ul,.cm-orb,.cm-hint,.cm-last'),document.getElementById('boK')].filter(Boolean).map(e=>e.getBoundingClientRect()).filter(r=>r.width>1).map(r=>[r.left-o.left-4,r.top-o.top-4,r.right-o.left+4,r.bottom-o.top+4])}
   stage.classList.toggle('flyger',fly&&K.k()<.72);
   const syns=[],v=K.lage();
   for(const l of L){const med=cur?l.s&&l.d===cur:!l.s;if(!med){ute(l,true);continue}

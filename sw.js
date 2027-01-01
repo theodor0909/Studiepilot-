@@ -1,4 +1,4 @@
-// Studiepilot offline: sidan hämtas från nätet först (nya versioner direkt) och från cache när nätet saknas.
+// Studiepilot offline: sidan hämtas från nätet först (nya versioner direkt) och från cache när nätet saknas eller är långsamt.
 // Filer med hash i namnet (3D-staden) ändras aldrig: cache först, och när en ny version sparas tas den gamla bort.
 // Övriga filer visas från cache och uppdateras i bakgrunden till nästa gång.
 // Ljud hämtas med Range-anrop på iPhone; de går direkt till nätet, annars kan uppspelningen gå sönder.
@@ -12,5 +12,7 @@ self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);
   const fast=HASH.test(u.pathname),spara=async res=>{const c=await caches.open(C);await c.put(r,res);
     if(fast)for(const k of await c.keys())if(k.url!==r.url&&HASH.test(new URL(k.url).pathname)&&stam(k.url)===stam(r.url))await c.delete(k)};
   const net=()=>fetch(r).then(res=>{if(res.status===200)e.waitUntil(spara(res.clone()).catch(()=>{}));return res}); // full lagring får inte stoppa sidan
-  if(r.mode==='navigate')return e.respondWith(net().catch(()=>caches.match(r).then(x=>x||caches.match('./'))));
+  // Långsamt nät: efter 2,5 s visas den sparade sidan. Den nya sparas ändå och visas nästa gång.
+  if(r.mode==='navigate'){const spar=()=>caches.match(r).then(x=>x||caches.match('./')),n=net();n.catch(()=>{});e.waitUntil(n.catch(()=>{}));
+    return e.respondWith(Promise.race([n,new Promise(ok=>setTimeout(()=>spar().then(x=>x?ok(x):0),2500))]).catch(()=>spar().then(x=>x||Response.error())))}
   e.respondWith(caches.match(r).then(x=>{if(!x)return net();if(!fast)e.waitUntil(net().catch(()=>{}));return x}))});
