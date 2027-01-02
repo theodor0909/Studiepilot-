@@ -4247,7 +4247,7 @@ $('#rwOn').onchange=$('#rwRule').onchange=()=>{S.reward={on:$('#rwOn').checked,r
 $('#prLog').onclick=()=>{const b=prB(),d=$('#prLogD').value||today();if(!b.kg){$('#prLogMsg').textContent='Skriv in din vikt i fältet Vikt först.';$('#pb-kg')?.focus();return}b.hist[d]=b.kg;save();$('#prLogMsg').textContent=`Sparat: ${nf(b.kg)} kg (${d}).`;prChart()};
 
 /* ---------- 3D-delar som laddas först när de behövs (docs/KROPP.md). build.py fyller i filnamnen. ---------- */
-const TRE={"kropp": {"js": "kropp3d-a8b93fd239.js", "byte": {"three": 939585, "js": 141955}}, "mat": {"js": "mat3d-de4469072b.js", "byte": {"three": 939585, "js": 82578}}, "livs": {"kallor.json": "kallor-7b51327a7c.json", "off-00.json": "off-00-771ec30938.json", "off-01.json": "off-01-07a5d4a535.json", "off-02.json": "off-02-e6dcfa222d.json", "off-03.json": "off-03-cb56a3c3c2.json", "off-04.json": "off-04-efb166098e.json", "off-05.json": "off-05-b753750168.json", "off-06.json": "off-06-b7eb90699c.json", "off-07.json": "off-07-0689340cde.json", "off-08.json": "off-08-eed4ca4d25.json", "off-09.json": "off-09-ea27a1044e.json", "off-10.json": "off-10-fbd675d2e0.json", "off-11.json": "off-11-ec0e81c470.json", "off-12.json": "off-12-6e903a1cc3.json", "off-13.json": "off-13-72affb4d53.json", "off-14.json": "off-14-0271d8195a.json", "off-15.json": "off-15-7fd71e6845.json", "off-16.json": "off-16-5ce11a2c88.json", "off-17.json": "off-17-6ff7182f99.json", "off-18.json": "off-18-0996cf8d35.json", "off-19.json": "off-19-ed5768ede5.json", "off-20.json": "off-20-0af61efb80.json", "off-21.json": "off-21-10a737f954.json", "off-22.json": "off-22-decc032a6d.json", "off-23.json": "off-23-a9ee23e2bd.json", "off-24.json": "off-24-6f1f89037e.json", "off-25.json": "off-25-1aa3531f66.json", "off-26.json": "off-26-548010c0ee.json", "off-27.json": "off-27-87fd2c213a.json", "off-28.json": "off-28-4c500f13fa.json", "off-29.json": "off-29-4e63fb08f7.json", "off-30.json": "off-30-0f458c3478.json", "off-31.json": "off-31-ee347571f0.json", "off-32.json": "off-32-46e6dc2f09.json", "off-33.json": "off-33-1835052556.json", "off-34.json": "off-34-a06ea3be4e.json", "off-35.json": "off-35-9e94f5426a.json", "off-36.json": "off-36-dfe5802798.json", "off-37.json": "off-37-8a1ca586ce.json", "off-38.json": "off-38-0c532faf71.json", "off-39.json": "off-39-4c23f6c45b.json", "off-40.json": "off-40-e5f6779cc1.json", "off-41.json": "off-41-3aecb18752.json", "off-42.json": "off-42-eea3580fd5.json", "off-43.json": "off-43-b9de566316.json", "off-44.json": "off-44-6e978eedd6.json", "off-45.json": "off-45-500fb75682.json", "off-46.json": "off-46-c380d08586.json", "off-47.json": "off-47-dba4679fcf.json", "off-48.json": "off-48-66dc5f295f.json", "off-49.json": "off-49-8589acf1cd.json", "off-50.json": "off-50-e05a03d013.json", "off-51.json": "off-51-ececff6ec6.json", "off-52.json": "off-52-7cd12f0500.json", "off-53.json": "off-53-40651a53b0.json", "off-54.json": "off-54-a5d47cf102.json", "off-55.json": "off-55-435ec62db3.json", "off-56.json": "off-56-f72d66ab48.json", "off-57.json": "off-57-78027f5749.json", "off-58.json": "off-58-9085720bea.json", "off-59.json": "off-59-5d3a836931.json", "off-60.json": "off-60-7443417471.json", "off-61.json": "off-61-7296ff7741.json", "off-62.json": "off-62-8322648dbf.json", "off-63.json": "off-63-56dec8835c.json", "off-namn.json": "off-namn-b0cce5be91.json", "orter.json": "orter-6f1773bb2f.json", "platser.json": "platser-446d59dcc1.json", "portioner.json": "portioner-4b79fcdaa2.json", "slv.json": "slv-8632634dc7.json", "snabb.json": "snabb-05f6de75b4.json", "zxing.js": "zxing-739684e946.js", "zxing_reader.wasm": "zxing_reader-98354cd653.wasm"}, "lab": {"js": "lab3d-bd4f72b932.js", "byte": {"three": 939585, "js": 57231}}, "labb": {"kort.webp": "kort-be4631a87d.webp"}},skrP={};
+const TRE={"kropp": {"js": "kropp3d-185c6fcf80.js", "byte": {"three": 939585, "js": 160678}}, "mat": {"js": "mat3d-8cb8fc5fed.js", "byte": {"three": 939585, "js": 86844}}, "livs": {"kallor.json": "kallor-7b51327a7c.json", "off-00.json": "off-00-771ec30938.json", "off-01.json": "off-01-07a5d4a535.json", "off-02.json": "off-02-e6dcfa222d.json", "off-03.json": "off-03-cb56a3c3c2.json", "off-04.json": "off-04-efb166098e.json", "off-05.json": "off-05-b753750168.json", "off-06.json": "off-06-b7eb90699c.json", "off-07.json": "off-07-0689340cde.json", "off-08.json": "off-08-eed4ca4d25.json", "off-09.json": "off-09-ea27a1044e.json", "off-10.json": "off-10-fbd675d2e0.json", "off-11.json": "off-11-ec0e81c470.json", "off-12.json": "off-12-6e903a1cc3.json", "off-13.json": "off-13-72affb4d53.json", "off-14.json": "off-14-0271d8195a.json", "off-15.json": "off-15-7fd71e6845.json", "off-16.json": "off-16-5ce11a2c88.json", "off-17.json": "off-17-6ff7182f99.json", "off-18.json": "off-18-0996cf8d35.json", "off-19.json": "off-19-ed5768ede5.json", "off-20.json": "off-20-0af61efb80.json", "off-21.json": "off-21-10a737f954.json", "off-22.json": "off-22-decc032a6d.json", "off-23.json": "off-23-a9ee23e2bd.json", "off-24.json": "off-24-6f1f89037e.json", "off-25.json": "off-25-1aa3531f66.json", "off-26.json": "off-26-548010c0ee.json", "off-27.json": "off-27-87fd2c213a.json", "off-28.json": "off-28-4c500f13fa.json", "off-29.json": "off-29-4e63fb08f7.json", "off-30.json": "off-30-0f458c3478.json", "off-31.json": "off-31-ee347571f0.json", "off-32.json": "off-32-46e6dc2f09.json", "off-33.json": "off-33-1835052556.json", "off-34.json": "off-34-a06ea3be4e.json", "off-35.json": "off-35-9e94f5426a.json", "off-36.json": "off-36-dfe5802798.json", "off-37.json": "off-37-8a1ca586ce.json", "off-38.json": "off-38-0c532faf71.json", "off-39.json": "off-39-4c23f6c45b.json", "off-40.json": "off-40-e5f6779cc1.json", "off-41.json": "off-41-3aecb18752.json", "off-42.json": "off-42-eea3580fd5.json", "off-43.json": "off-43-b9de566316.json", "off-44.json": "off-44-6e978eedd6.json", "off-45.json": "off-45-500fb75682.json", "off-46.json": "off-46-c380d08586.json", "off-47.json": "off-47-dba4679fcf.json", "off-48.json": "off-48-66dc5f295f.json", "off-49.json": "off-49-8589acf1cd.json", "off-50.json": "off-50-e05a03d013.json", "off-51.json": "off-51-ececff6ec6.json", "off-52.json": "off-52-7cd12f0500.json", "off-53.json": "off-53-40651a53b0.json", "off-54.json": "off-54-a5d47cf102.json", "off-55.json": "off-55-435ec62db3.json", "off-56.json": "off-56-f72d66ab48.json", "off-57.json": "off-57-78027f5749.json", "off-58.json": "off-58-9085720bea.json", "off-59.json": "off-59-5d3a836931.json", "off-60.json": "off-60-7443417471.json", "off-61.json": "off-61-7296ff7741.json", "off-62.json": "off-62-8322648dbf.json", "off-63.json": "off-63-56dec8835c.json", "off-namn.json": "off-namn-b0cce5be91.json", "orter.json": "orter-6f1773bb2f.json", "platser.json": "platser-446d59dcc1.json", "portioner.json": "portioner-4b79fcdaa2.json", "slv.json": "slv-8632634dc7.json", "snabb.json": "snabb-05f6de75b4.json", "zxing.js": "zxing-739684e946.js", "zxing_reader.wasm": "zxing_reader-98354cd653.wasm"}, "lab": {"js": "lab3d-c831c9346e.js", "byte": {"three": 939585, "js": 57355}}, "labb": {"kort.webp": "kort-be4631a87d.webp"}},skrP={};
 const hamtaSkript=u=>skrP[u]||(skrP[u]=new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>{delete skrP[u];s.remove();no(Error(u))};document.head.append(s)}));
 const tre3d=async n=>{const G={kropp:'SPKROPP',mat:'SPMAT',lab:'SPLAB'}[n];if(!window.SP3)await hamtaSkript('three-186-stad.js');if(!window[G])await hamtaSkript(TRE[n].js);return window[G]};
 const treNiva=()=>matchMedia('(pointer:coarse)').matches||Math.min(screen.width,screen.height)<700||(navigator.deviceMemory||8)<4?'lag':'hog';
@@ -4465,23 +4465,192 @@ Bollslam|Ry,Ma|Ax,Sä|ÖV|Sträck dig hel, släng medicinbollen i golvet med hel
 Björngång|Ma,Ax|Fl|BVt|Knäna strax ovanför golvet, motsatt hand och fot fram. Sekunder|Höften åker upp; höften gungar; för långa steg|N|bear crawl
 Nackböj liggande|Na||ÖV|Dra in hakan och lyft huvudet lugnt, utan vikt|Sticker fram hakan; rycker; lägger på vikt|N|neck flexion neck curl
 Nacklyft på mage|Na||ÖV|Lyft huvudet tills nacken är i linje med ryggen, utan vikt|Böjer nacken långt bakåt; rycker; lägger på vikt|N|neck extension
-Sidosteg med band|Sä||HV|Band runt smalbenen, lätt böjda knän, små steg åt sidan|Knän faller in; släpar foten; reser sig|N|banded lateral walk`.trim().split('\n').map(r=>{const[n,p,i,mu,t,f,l,en]=r.split('|'),g=s=>s?s.split(',').map(k=>GYF[k]):[];return{n,p:g(p),i:g(i),m:mu[0],u:mu[1],t,f:f.split('; '),tid:mu[2]==='t',l,en}});
+Sidosteg med band|Sä||HV|Band runt smalbenen, lätt böjda knän, små steg åt sidan|Knän faller in; släpar foten; reser sig|N|banded lateral walk
+Bänkpress i Smith|Br|Tr,Ax|TM|Bänken så att stången landar på nedre bröstet, skulderblad ihop, sänk lugnt|Bänken för långt bak; armbågar rakt ut; glömmer säkerhetsstoppen|N|smith machine bench press
+Nedåtlutande bänkpress|Br|Tr,Ax|TS|Lås benen under rullarna, stång till nedersta delen av bröstet, pressa rakt upp|Sänker mot halsen; för brant bänk; tränar utan passning|H|decline bench press
+Lutande bröstpress i maskin|Br|Ax,Tr|TM|Sitsen så att handtagen börjar vid övre bröstet, pressa snett uppåt|Lyfter ryggen från stödet; axlar vid öronen; halva reps|N|incline chest press machine
+Assisterade dips|Tr,Br|Ax|TM|Knäna på plattan, lätt framåtlutad, sänk tills överarmen är ungefär vågrät|För mycket hjälp; sjunker för djupt; hoppar av plattan|N|assisted dip machine
+Assisterade chins|Ry|Bi|DM|Knäna på plattan, börja med skulderbladen, dra bröstet mot stången|Studsar på plattan; halva reps; för mycket hjälp|N|assisted pull up machine
+Enarms latsdrag|Ry|Bi|DK|Låren under rullen, dra armbågen ner mot höften, hela vägen upp|Vrider kroppen; drar med handen; axeln vid örat|N|single arm lat pulldown
+Kabelrodd brett grepp|Ry|Ax,Bi|DK|Brett grepp, armbågarna ut, dra mot övre delen av magen|Gungar med ryggen; axlar vid öronen; för tungt|N|wide grip seated cable row
+Framåtlutad hantelrodd|Ry|Bi,Ax|DH|Fäll i höften med rak rygg, dra båda hantlarna mot höften|Reser sig när det blir tungt; rund rygg; rycker|V|bent over dumbbell row
+T-bar rodd med bröststöd|Ry|Bi,Ax|DM|Bröstet kvar mot dynan, dra armbågarna bakåt, sänk ända ner|Lyfter bröstet; rycker; halva reps|N|chest supported t bar row
+Upphöjda marklyft|Ry,Sä|Bl,Fl|HS|Stången strax under knäna på klossar, spänd bål, skjut fram höften|Rund rygg; lutar sig bakåt högst upp; för tungt för tidigt|H|rack pull block pull
+Skivstångscurl|Bi||ÖS|Armbågarna stilla vid sidorna, hela vägen ner|Gungar med ryggen; armbågarna åker fram; viker handleden|N|barbell curl
+Preacher curl med hantel|Bi||ÖH|Hela överarmen mot dynan, sänk lugnt tills armen nästan är rak|Släpper ner vikten; lyfter armbågen; för tungt|N|single arm dumbbell preacher curl
+Curlmaskin|Bi||ÖM|Armbågarna i linje med maskinens axel, sänk lugnt|Lyfter armbågarna; släpper ner vikten; halva reps|N|machine biceps curl
+Hammercurl på lutande bänk|Bi,Un||ÖH|Luta dig mot bänken, tummen upp hela vägen, överarmen stilla|Armbågarna åker fram; lämnar bänken; för tungt|N|incline hammer curl
+Dipsmaskin|Tr|Br,Ax|TM|Ryggen mot stödet, tryck rakt ner med armbågarna nära kroppen|Axlar vid öronen; lutar sig fram; släpper upp vikten|N|seated dip machine
+Enarms pushdown|Tr||TK|Överarmen stilla mot sidan, sträck hela vägen ner|Armbågen åker fram; vrider kroppen; för tungt|N|single arm triceps pushdown
+Fransk press med stång|Tr||TS|Armbågarna pekar framåt, sänk bakom huvudet och sträck upp|Svankar; armbågarna glider ut; för tungt|V|standing overhead barbell triceps extension
+Framåtlyft i kabel|Ax|Br|TK|Ryggen mot tornet, lyft med nästan raka armar till axelhöjd|Lutar sig bakåt; lyfter för högt; slänger upp vikten|N|cable front raise
+Y-lyft i kabel|Ax,Ry||DK|Låga trissor, lyft armarna snett uppåt till ett Y med axlarna nere|Axlar vid öronen; svankar; för tungt|N|cable y raise
+Omvända flyes på lutande bänk|Ax|Ry|DH|Bröstet mot bänken, för armarna ut åt sidan i axelhöjd|Lyfter bröstet; drar med ryggen; för tungt|N|chest supported rear delt fly
+Sidolyft i maskin|Ax||ÖM|Axeln i höjd med maskinens axel, tryck ut med armbågarna till axelhöjd|Axlar vid öronen; lyfter för högt; tar fart|N|machine lateral raise
+Axelpress i Smith|Ax|Tr|TM|Bänken så att stången går strax framför ansiktet, ner till hakan|Svankar; stången för långt fram; halva reps|N|smith machine shoulder press
+Kabelshrugs|Ry||DK|Lyft axlarna rakt upp, håll kort, sänk lugnt|Rullar axlarna; böjer armarna; rycker|N|cable shrug
+Knäböj med hantlar|Fl,Sä||KH|Hantlarna längs sidorna, knän följer tår, hela foten i golvet|Rund rygg; hälar lyfter; knän faller in|N|dumbbell squat
+Knäböj med upphöjda hälar|Fl|Sä|KH|Hälarna på en låg kloss, upprätt överkropp, låt knäna gå fram|Går upp på tå; knän faller in; släpper ner sig|V|heel elevated goblet squat cyclist squat
+Boxböj|Sä,Fl|Ry,Bl|KS|Skjut höften bakåt, sätt dig lugnt på boxen, res dig med spänd bål|Dunsar ner; gungar för att komma upp; slappnar av på boxen|H|box squat
+Bältesböj|Fl,Sä||KM|Bältet över höften, håll i räcket, sänk rakt ner mellan plattorna|Drar sig upp med armarna; hälar lyfter; kort rörelse|N|belt squat
+Pendelknäböj|Fl|Sä|KM|Ryggen mot dynan, sänk djupt och kontrollerat, tryck genom hela foten|Höften lämnar dynan; studsar i botten; låser knäna hårt|N|pendulum squat
+Enbens benpress|Fl|Sä|KM|En fot mitt på plattan, den andra i golvet, sänk så djupt höften är still|Höften vrider sig; knät faller in; låser knät hårt|N|single leg press
+Splitböj med främre foten högt|Fl,Sä|Bl|KH|Främre foten på en låg platta, sänk rakt ner, trycket i främre foten|Trycker från med bakre foten; knät faller in; för hög platta|V|front foot elevated split squat
+Korsutfall|Sä,Fl|In|KH|Kliv snett bakåt bakom andra benet, höften rakt fram|Höften vrider sig; knät faller in; för långt steg|V|curtsy lunge
+Stående lårcurl i kabel|Bl||HK|Manschett runt vristen, håll i dig, böj knät med höften still|Svankar; låret åker fram; släpper ner foten|N|standing cable leg curl
+Rumänska marklyft i Smith|Bl|Sä,Ry|HM|Höften bakåt, stången nära låren, rak rygg|Böjer knäna för mycket; rund rygg; står för långt från stången|V|smith machine romanian deadlift
+Höftlyft i Smith|Sä|Bl|HM|Skulderbladen mot bänken, dyna på stången, skenben lodräta högst upp|Svankar högst upp; fötter för nära; glömmer säkerhetsstoppen|N|smith machine hip thrust
+Höftabduktion i kabel|Sä||HK|Manschett runt vristen, för benet rakt ut åt sidan, kroppen still|Lutar kroppen; vrider ut foten; tar fart|N|cable hip abduction
+Musslan|Sä||HV|Ligg på sidan med böjda knän, fötterna ihop, öppna översta knät|Rullar bakåt med höften; öppnar för fort; fötterna glider isär|N|clamshell
+Vadpress i Smith|Va||ÖM|Trampdynorna på en kloss, hela vägen ner och upp, paus i båda lägena|Studsar; halva reps; böjer knäna|N|smith machine calf raise
+Copenhagen-planka|In,Ma||BVt|Översta benet på bänken, lyft höften och håll kroppen rak. Sekunder|Höften sjunker; vrider sig; börjar med för långt ben|V|copenhagen plank
+Crunch i maskin|Ma||BM|Rulla ihop ryggen och för revbenen mot höften, sakta tillbaka|Drar med armarna; fäller bara i höften; för tungt|N|machine crunch ab machine
+Situps på lutande bänk|Ma|Fl|BV|Fötterna under rullarna, rulla upp kota för kota, sakta ner|Kastar sig upp; drar i nacken; för brant bänk|V|decline sit up
+Skålen|Ma|Fl|BVt|Ländryggen mot golvet, lyft axlar och ben lågt och håll. Sekunder|Svankar; håller andan; benen för lågt|V|hollow hold
+Saxsparkar|Ma|Fl|BVt|Ländryggen mot golvet, små växlande lyft med raka ben. Sekunder|Svankar; för stora sparkar; spänner nacken|N|flutter kicks
+Axeltouch i planka|Ma|Ax,Br|BV|Brett mellan fötterna, rör motsatt axel utan att höften gungar|Höften vickar; för fort; höften för högt|N|plank shoulder taps
+Knälyft i ställning|Ma|Fl|BV|Underarmarna på stöden, ryggen mot dynan, rulla upp bäckenet|Gungar; lyfter bara låren; axlar vid öronen|N|captains chair knee raise
+Bålrotation i kabel|Ma||BK|Kabeln i brösthöjd, vrid överkroppen med nästan raka armar|Drar med armarna; höften följer inte med; för tungt|N|cable trunk rotation horizontal woodchop
+Vindrutetorkare|Ma|Fl|BV|Ligg med armarna ut, för benen sakta från sida till sida|Axlarna lyfter; för fort; svankar|V|lying windshield wipers`.trim().split('\n').map(r=>{const[n,p,i,mu,t,f,l,en]=r.split('|'),g=s=>s?s.split(',').map(k=>GYF[k]):[];return{n,p:g(p),i:g(i),m:mu[0],u:mu[1],t,f:f.split('; '),tid:mu[2]==='t',l,en}});
 const GYX=GYB.map(x=>[x.n,x.p[0],x.t]),GYBK=new Map(GYB.map(x=>[x.n.toLowerCase(),x]));
 // En sida i taget. A = görs alltid så, V = du väljer själv. Tillväxten är densamma (B5), så det är utrustning, jämnhet och tid som avgör.
-const GYS={A:'Utfall,Bulgarian split squat,Hantelrodd,Step-ups,Kabelkickback,Sidoplanka,Pallof press,Utåtrotation i kabel,Inåtrotation i kabel,Tricepsextension tvärs över,Katanaextension,Keenan flap,Keenan flap sagittal,Enarms latsdrag på knä,Enarms kabelrodd,Gorillarodd,Renegaderodd,Bayesian curl,Koncentrationscurl,Resväskegång,Bakåtutfall,Gående utfall,Splitböj,Sidoutfall,Enbensknäböj,Enbens rumänska marklyft,Enbens höftlyft,Enbens glute bridge,Åsnespark,Höftlyft åt sidan på knä,Knälyft i kabel,Enbens vadpress,Vedhuggaren,Sidoböj med hantel,Kettlebellpress,Sidosteg med band',
- V:'Benpress,Benspark,Lårcurl,Sittande lårcurl,Hack squat,Vadpress,Sittande vadpress,Vadpress i benpress,Latsdrag,Sittande rodd,Maskinrodd,Hantelrodd med bröststöd,Rak-arms pulldown,Bröstpress maskin,Bröstpress med kabel,Pec deck,Kabelflyes,Kabelflyes nedifrån,Sittande kabelflyes,Hantelpress lutande,Hantelpress plan,Golvpress med hantlar,Hantelpress axlar,Stående hantelpress,Axelpress i maskin,Landminepress,Sidolyft,Sidolyft i kabel,Framåtlyft,Omvända flyes,Omvänd pec deck,Omvända kabelflyes,Shrugs,Hantelcurl,Hammercurl,Hantelcurl lutande,Kabelcurl,Kabelcurl i axelhöjd,Preacher curl,Spidercurl,Zottmancurl,Hammercurl tvärs över,Triceps pushdown,Triceps overhead,Fransk press med hantel,Skullcrushers med hantlar,Triceps kickback,Handledscurl,Omvänd handledscurl'};
+const GYS={A:'Utfall,Bulgarian split squat,Hantelrodd,Step-ups,Kabelkickback,Sidoplanka,Pallof press,Utåtrotation i kabel,Inåtrotation i kabel,Tricepsextension tvärs över,Katanaextension,Keenan flap,Keenan flap sagittal,Enarms latsdrag på knä,Enarms kabelrodd,Gorillarodd,Renegaderodd,Bayesian curl,Koncentrationscurl,Resväskegång,Bakåtutfall,Gående utfall,Splitböj,Sidoutfall,Enbensknäböj,Enbens rumänska marklyft,Enbens höftlyft,Enbens glute bridge,Åsnespark,Höftlyft åt sidan på knä,Knälyft i kabel,Enbens vadpress,Vedhuggaren,Sidoböj med hantel,Kettlebellpress,Sidosteg med band,Enarms latsdrag,Enarms pushdown,Preacher curl med hantel,Enbens benpress,Splitböj med främre foten högt,Korsutfall,Stående lårcurl i kabel,Höftabduktion i kabel,Musslan,Copenhagen-planka,Bålrotation i kabel',
+ V:'Benpress,Benspark,Lårcurl,Sittande lårcurl,Hack squat,Vadpress,Sittande vadpress,Vadpress i benpress,Latsdrag,Sittande rodd,Maskinrodd,Hantelrodd med bröststöd,Rak-arms pulldown,Bröstpress maskin,Bröstpress med kabel,Pec deck,Kabelflyes,Kabelflyes nedifrån,Sittande kabelflyes,Hantelpress lutande,Hantelpress plan,Golvpress med hantlar,Hantelpress axlar,Stående hantelpress,Axelpress i maskin,Landminepress,Sidolyft,Sidolyft i kabel,Framåtlyft,Omvända flyes,Omvänd pec deck,Omvända kabelflyes,Shrugs,Hantelcurl,Hammercurl,Hantelcurl lutande,Kabelcurl,Kabelcurl i axelhöjd,Preacher curl,Spidercurl,Zottmancurl,Hammercurl tvärs över,Triceps pushdown,Triceps overhead,Fransk press med hantel,Skullcrushers med hantlar,Triceps kickback,Handledscurl,Omvänd handledscurl,Lutande bröstpress i maskin,Framåtlutad hantelrodd,T-bar rodd med bröststöd,Hammercurl på lutande bänk,Curlmaskin,Y-lyft i kabel,Omvända flyes på lutande bänk,Sidolyft i maskin'};
 for(const k in GYS)for(const n of GYS[k].split(',')){const x=GYBK.get(n.toLowerCase());console.assert(x&&!x.s,'GYS '+n);if(x)x.s=k}
 // Vad stödet gör: åt vilket håll lasten drar kroppen, och vad som håller emot. tests/kropp3d.js mäter att 3D-figurens dyna verkligen sitter där.
-const GYST=new Map([["Keenan flap", "Vajern drar dig i sidled mot tornet. Dynan sitter på just den sidan och håller emot, så du kan ta i utan att tippa"], ["Keenan flap sagittal", "Vajern drar dig framåt. Bröstet mot dynan håller emot, så ryggen slipper jobba för att hålla dig kvar"], ["Hantelrodd med bröststöd,Sälrodd,Kelso shrugs,Y-lyft på bänk,Spidercurl", "Vikten drar överkroppen nedåt. Bänken bär den, så ländryggen får vila och du kan inte ta fart"], ["Maskinrodd,Omvänd pec deck", "När du drar mot dig dras kroppen framåt. Dynan mot bröstet håller emot"], ["Latsdrag,Latsdrag smalt grepp,Latsdrag underhandsgrepp", "Vikten vill lyfta dig från sitsen. Rullen över låren håller dig nere"], ["Bröstpress maskin,Pec deck,Sittande kabelflyes", "När du för vikten framåt trycks kroppen bakåt. Ryggstödet håller emot"], ["Sittande lårcurl", "När du drar ner hälarna vill låren lyfta. Dynan ovanpå håller dem nere"]].flatMap(([n,t])=>n.split(',').map(x=>[x,t])));
+const GYST=new Map([["Keenan flap", "Vajern drar dig i sidled mot tornet. Dynan sitter på just den sidan och håller emot, så du kan ta i utan att tippa"], ["Keenan flap sagittal", "Vajern drar dig framåt. Bröstet mot dynan håller emot, så ryggen slipper jobba för att hålla dig kvar"], ["Hantelrodd med bröststöd,Sälrodd,Kelso shrugs,Y-lyft på bänk,Spidercurl,T-bar rodd med bröststöd,Omvända flyes på lutande bänk", "Vikten drar överkroppen nedåt. Bänken bär den, så ländryggen får vila och du kan inte ta fart"], ["Maskinrodd,Omvänd pec deck", "När du drar mot dig dras kroppen framåt. Dynan mot bröstet håller emot"], ["Latsdrag,Latsdrag smalt grepp,Latsdrag underhandsgrepp,Enarms latsdrag", "Vikten vill lyfta dig från sitsen. Rullen över låren håller dig nere"], ["Bröstpress maskin,Lutande bröstpress i maskin,Pec deck,Sittande kabelflyes", "När du för vikten framåt trycks kroppen bakåt. Ryggstödet håller emot"], ["Sittande lårcurl", "När du drar ner hälarna vill låren lyfta. Dynan ovanpå håller dem nere"], ["Assisterade chins,Assisterade dips", "Plattan trycker uppåt under knäna och bär en del av din vikt. Mer vikt på maskinen gör det lättare"]].flatMap(([n,t])=>n.split(',').map(x=>[x,t])));
 for(const n of GYST.keys())console.assert(GYBK.has(n.toLowerCase()),'GYST '+n);
 const GYK=[[/adduk|insida lår/i,'Insida lår'],[/handled|wrist|underarm|grepp/i,'Underarmar'],[/lårcurl|leg curl|rumänsk|rdl|marklyft|deadlift|good morning/i,'Baksida lår'],[/höftlyft|hip thrust|glute|säte|kickback/i,'Säte'],[/knäböj|squat|benpress|utfall|lunge|split|benspark|leg ext|step.?up/i,'Framsida lår'],[/vad|calf/i,'Vader'],
  [/triceps|pushdown|skull|french|dips/i,'Triceps'],[/curl|biceps|hammer/i,'Biceps'],[/bänk|bröst|fly|armhäv|chest|push.?up/i,'Bröst'],[/chins|pull.?up|lat|rodd|row|pulldown|marklyft/i,'Rygg'],[/axel|militär|ohp|overhead|sidolyft|lateral|face.?pull|shoulder|press/i,'Axlar'],[/mage|plank|crunch|benlyft|ab|core/i,'Mage']];
 const gyEgna=()=>Array.isArray(S.gym?.egna)?S.gym.egna:[];
+// Andra namn på samma övning. Ordens ordning, bindestreck och plural-s spelar ingen roll.
+const GYAL=`bench press,barbell bench press,bench,flat bench press,bänk=Bänkpress
+incline dumbbell press,incline db press,incline dumbbell bench press=Hantelpress lutande
+dumbbell press,dumbbell bench press,db bench press,flat dumbbell press,hantelpress=Hantelpress plan
+incline bench press,incline press,incline barbell press,snedbänk,sned bänkpress=Lutande bänkpress
+incline smith press,incline smith machine press,smith incline press=Lutande bänkpress i Smith
+decline press,decline bench=Nedåtlutande bänkpress
+smith bench press,bänkpress smithmaskin=Bänkpress i Smith
+close grip bench press,cgbp=Bänkpress smal
+chest press,chest press machine,machine chest press,bröstpress=Bröstpress maskin
+incline machine press,incline chest press,hammer strength incline press=Lutande bröstpress i maskin
+cable fly,cable crossover,cable chest fly,crossover=Kabelflyes
+low to high cable fly,low cable fly=Kabelflyes nedifrån
+machine fly,chest fly machine,pec fly,pec dec,butterfly,chest fly=Pec deck
+dumbbell fly,db fly=Hantelflyes
+push up,pushup,press up=Armhävningar
+incline push up=Armhävningar mot bänk
+decline push up=Armhävningar med fötterna högt
+knee push up=Armhävningar på knä
+close grip push up=Diamantarmhävningar
+dip,dips,parallel bar dip,chest dip=Dips
+bench dip=Bänkdips
+overhead press,ohp,shoulder press,barbell shoulder press,strict press,standing press,axelpress=Militärpress
+dumbbell shoulder press,db shoulder press,seated dumbbell press,hantelpress sittande=Hantelpress axlar
+standing dumbbell press=Stående hantelpress
+machine shoulder press,shoulder press machine,axelpress maskin=Axelpress i maskin
+lateral raise,side raise,dumbbell lateral raise,db lateral raise,side lateral raise,hantellyft åt sidan=Sidolyft
+cable lateral raise,single arm cable lateral raise=Sidolyft i kabel
+lateral raise machine,sidolyft maskin=Sidolyft i maskin
+front raise,dumbbell front raise=Framåtlyft
+upright row=Stående drag
+rear delt fly,rear delt raise,bent over lateral raise=Omvända flyes
+reverse pec deck,reverse pec dec,rear delt machine,reverse fly machine=Omvänd pec deck
+cable rear delt fly,reverse cable fly=Omvända kabelflyes
+face pull,facepull=Face pulls
+shrug,dumbbell shrug=Shrugs
+barbell shrug=Skivstångsshrugs
+pull up,pullup,wide grip pull up=Pullups
+chin up,chinup=Chins
+lat pulldown,pulldown,lat pull down,wide grip lat pulldown,wide grip pulldown,latsdrag brett grepp=Latsdrag
+close grip pulldown,v bar pulldown,neutral grip pulldown=Latsdrag smalt grepp
+reverse grip lat pulldown,underhand pulldown=Latsdrag underhandsgrepp
+straight arm pulldown,straight arm lat pulldown,cable pullover=Rak-arms pulldown
+barbell row,bent over row,bb row,bent over barbell row=Skivstångsrodd
+dumbbell row,one arm dumbbell row,single arm dumbbell row,db row=Hantelrodd
+chest supported row,incline dumbbell row=Hantelrodd med bröststöd
+seated row,seated cable row,cable row,kabelrodd=Sittande rodd
+single arm cable row,one arm cable row=Enarms kabelrodd
+machine row,row machine,plate loaded row,high row=Maskinrodd
+t bar row,tbar row=T-bar rodd
+inverted row,australian pull up=Inverterad rodd
+deadlift,conventional deadlift,barbell deadlift=Marklyft
+sumo deadlift=Sumomarklyft
+trap bar deadlift,hex bar deadlift=Marklyft med trapbar
+rack pull,block pull=Upphöjda marklyft
+romanian deadlift,rdl,barbell rdl,barbell romanian deadlift=Rumänska marklyft
+dumbbell rdl,dumbbell romanian deadlift,db rdl=Rumänska marklyft med hantlar
+stiff leg deadlift,stiff legged deadlift,straight leg deadlift=Raka marklyft
+single leg rdl,single leg romanian deadlift=Enbens rumänska marklyft
+back extension,hyperextension,45 degree back extension,ryggresning=Rygglyft
+squat,back squat,barbell squat,barbell back squat,böj=Knäböj
+front squat=Frontböj
+smith squat,smith machine squat=Knäböj i Smith
+air squat,bodyweight squat=Knäböj utan vikt
+leg press,45 degree leg press=Benpress
+leg extension,quad extension,leg extension machine=Benspark
+leg curl,lying leg curl,hamstring curl,prone leg curl=Lårcurl
+seated leg curl,seated hamstring curl=Sittande lårcurl
+lunge,dumbbell lunge=Utfall
+walking lunge=Gående utfall
+reverse lunge=Bakåtutfall
+side lunge,lateral lunge=Sidoutfall
+split squat=Splitböj
+bulgarian split squat,bss,bulgarian,bulgariska utfall,bulgarisk utfall=Bulgarian split squat
+step up=Step-ups
+hip thrust,barbell hip thrust=Höftlyft
+hip abduction,abductor machine,hip abductor,abduktion=Höftabduktion maskin
+hip adduction,adductor machine,hip adductor,adduktion=Höftadduktion i maskin
+glute kickback,cable kickback,cable glute kickback=Kabelkickback
+calf raise,standing calf raise,vadresning=Vadpress
+seated calf raise,sittande vadresning=Sittande vadpress
+leg press calf raise=Vadpress i benpress
+bicep curl,biceps curl,ez bar curl,ez curl=Bicepscurl
+bb curl,barbell bicep curl=Skivstångscurl
+dumbbell curl,db curl,dumbbell bicep curl=Hantelcurl
+hammer curl,dumbbell hammer curl=Hammercurl
+incline dumbbell curl,incline curl=Hantelcurl lutande
+cable curl,cable bicep curl=Kabelcurl
+preacher curl machine,machine curl,bicep curl machine,machine preacher curl=Curlmaskin
+rope hammer curl=Hammercurl med rep
+reverse curl=Omvänd curl
+wrist curl=Handledscurl
+tricep pushdown,triceps pushdown,tricep pressdown,pushdown,triceps press down=Triceps pushdown
+rope pushdown,tricep rope pushdown,rope tricep pushdown,triceps rope pushdown=Triceps pushdown med rep
+skull crusher,skullcrusher,lying tricep extension,lying triceps extension=Skullcrushers
+overhead tricep extension,overhead triceps extension,cable overhead tricep extension,overhead cable extension=Triceps overhead
+dumbbell overhead tricep extension,dumbbell french press=Fransk press med hantel
+french press,fransk press=Fransk press med stång
+tricep kickback=Triceps kickback
+plank,planka=Plankan
+side plank=Sidoplanka
+cable crunch=Cable crunch
+ab crunch machine,machine crunch,magmaskin=Crunch i maskin
+hanging leg raise=Hängande benlyft
+hanging knee raise=Hängande knälyft
+leg raise,lying leg raise=Liggande benlyft
+sit up,situp=Situps
+ab rollout,ab wheel rollout,maghjul=Ab wheel
+wood chop,cable woodchop,woodchopper=Vedhuggaren
+mountain climber=Bergsklättrare
+farmer walk,farmer carry,farmers carry=Farmers walk
+kettlebell swing=Kettlebellsving
+power clean,clean=Frivändning
+push press=Pushpress
+dead hang=Häng i stång`;
+const gyOrd=n=>String(n??'').toLowerCase().replace(/[^a-zåäöé0-9]+/g,' ').trim().split(' ').map(w=>w.length>3&&!w.endsWith('ss')?w.replace(/s$/,''):w).sort();
+const GYALK=new Map();for(const x of GYB){GYALK.set(gyOrd(x.en).join(' '),x);GYALK.set(gyOrd(x.n).join(' '),x)}
+for(const r of GYAL.split('\n')){const[k,n]=r.split('='),x=GYBK.get(n.toLowerCase());console.assert(x,'GYAL '+n);for(const a of k.split(','))GYALK.set(gyOrd(a).join(' '),x)}
+// närmaste rörelsen: det längsta kända namnet vars alla ord finns med. Ord som "curl" och "press" säger för lite ensamma.
+const GYALL=[...GYALK].map(([k,x])=>[k.split(' '),x]).filter(([k])=>k.length>1||/^(squat|deadlift|pullup|chinup|chin|dip|crunch|lunge|pushup|shrug|plank|plankan|knäböj|marklyft|bänkpress|utfall|sidolyft|armhävningar|latsdrag|benpress|benspark|lårcurl|höftlyft|vadpress|situp|skullcrusher|pushdown|burpee)$/.test(k[0])).sort((a,b)=>b[0].length-a[0].length);
+const gySom=n=>{const o=gyOrd(n),x=GYALK.get(o.join(' '));return x?{x,lika:true}:{x:GYALL.find(([k])=>k.every(w=>o.includes(w)))?.[1]}};
 // Allt om en övning. Egen text som inte finns i listan: huvudmuskeln gissas av namnet, inga halva set, märks "ungefärlig".
-function gyInfo(n){const k=String(n??'').trim().toLowerCase(),b=GYBK.get(k)||gyEgna().find(x=>x.n.toLowerCase()===k);if(b)return b;
-  const g=GYK.find(([r])=>r.test(k));return{n:String(n??'').trim(),p:g?[g[1]]:[],i:[],m:'Ö',u:/hantel|db |dumbbell/i.test(k)?'H':/maskin|machine/i.test(k)?'M':/kabel|cable|pulldown/i.test(k)?'K':/armhäv|chins|pull.?up|dips|plank/i.test(k)?'V':'S',t:'',f:[],ca:true,tid:/plank/i.test(k)}}
+function gyInfo(n){const k=String(n??'').trim().toLowerCase(),b=GYBK.get(k)||gyEgna().find(x=>x.n.toLowerCase()===k);if(b)return b;let c=gyInfoM.get(k);if(!c)gyInfoM.set(k,c=gyGissa(n,k));return c}
+const gyInfoM=new Map();
+function gyGissa(n,k){const s=gySom(n);if(s.lika)return{...s.x,n:String(n).trim(),som:s.x.n};// samma övning under ett annat namn
+  const g=GYK.find(([r])=>r.test(k));return{n:String(n??'').trim(),p:g?[g[1]]:[],i:[],m:'Ö',u:/hantel|db |dumbbell/i.test(k)?'H':/maskin|machine/i.test(k)?'M':/kabel|cable|pulldown/i.test(k)?'K':/armhäv|chins|pull.?up|dips|plank/i.test(k)?'V':'S',t:'',f:[],ca:true,tid:/plank/i.test(k),som:s.x?.n}}
 const gyGrp=n=>gyInfo(n).p[0]||'';
-console.assert(GYB.length===185&&GYB.every(x=>x.p.concat(x.i).every(Boolean)&&GYFL[x.l]&&x.en)&&gyGrp('Bänkpress')==='Bröst'&&gyGrp('lårcurl maskin')==='Baksida lår'&&gyGrp('Hantelcurl')==='Biceps'&&gyGrp('Squat')==='Framsida lår'&&gyInfo('knäböj').p[1]==='Säte'&&gyInfo('Rack pulls')?.ca,'gyInfo');
+console.assert(GYB.length===231&&GYB.every(x=>x.p.concat(x.i).every(Boolean)&&GYFL[x.l]&&x.en)&&gyGrp('Bänkpress')==='Bröst'&&gyGrp('lårcurl maskin')==='Baksida lår'&&gyGrp('Hantelcurl')==='Biceps'&&gyGrp('Squat')==='Framsida lår'&&gyInfo('knäböj').p[1]==='Säte'&&gyInfo('Rack pulls').som==='Upphöjda marklyft'&&gyInfo('Dumbbell Bench-Press').n==='Dumbbell Bench-Press'&&gyInfo('Dumbbell Bench-Press').p[0]==='Bröst'&&gyInfo('Paused bench press').ca&&gyInfo('Paused bench press').som==='Bänkpress'&&gyInfo('Min egen grej').ca&&!gyInfo('Min egen grej').som,'gyInfo');
 const gyFler=x=>x.p.length+x.i.length>1;// flerledsövning
 // Mallar: [namn, [[övning, set, reps från, reps till]]]
 const GYT=[['Helkropp A',[['Knäböj',3,5,8],['Bänkpress',3,6,10],['Sittande rodd',3,8,12],['Höftlyft',2,8,12],['Hängande benlyft',2,10,15]]],['Helkropp B',[['Marklyft',3,5,8],['Militärpress',3,6,10],['Latsdrag',3,8,12],['Utfall',2,8,12],['Bicepscurl',2,10,15]]],
@@ -4677,8 +4846,8 @@ const gyKSil=GYSIL.map(p=>`<path class="ks" d="${gyKurva(p)}"/>`).join(''),gyKMu
 function gyKropp2(v,{vald,vy=['fram','bak'],klick}={}){const H=f=>`<g>${f}</g><g transform="translate(160) scale(-1 1)">${f}</g>`;
   return`<div class="gykr${klick?' klick':''}" aria-hidden="true">${vy.map(s=>`<svg viewBox="13 0 134 362">${H(gyKSil)}${gyKMu[s].map(([g,p])=>`<g class="${g==='-'?'kn':'km'+(v[g]==null?' tom':'')+(vald===g?' vald':'')}"${g==='-'?'':` data-g="${g}" style="--v:${Math.round((v[g]||0)*100)}%"`}>${H(p)}</g>`).join('')}</svg>`).join('')}</div>`}
 // Stillbild av 3D-figuren i övningen (7x7 rutor per ark). Egna övningar får muskelsiluetten i stället.
-const GYBI={"filer":["ovn/ovn-0-125a165fee.webp","ovn/ovn-1-1be060a84b.webp","ovn/ovn-2-916ff7332b.webp","ovn/ovn-3-483ca7268e.webp"],"namn":["Bänkpress","Hantelpress lutande","Armhävningar","Dips","Knäböj","Benpress","Utfall","Bulgarian split squat","Benspark","Marklyft","Rumänska marklyft","Lårcurl","Höftlyft","Vadpress","Chins","Latsdrag","Skivstångsrodd","Sittande rodd","Hantelrodd","Militärpress","Hantelpress axlar","Sidolyft","Face pulls","Bicepscurl","Hammercurl","Triceps pushdown","Skullcrushers","Hängande benlyft","Cable crunch","Plankan","Frontböj","Goblet squat","Hack squat","Step-ups","Sumomarklyft","Good morning","Rygglyft","Glute bridge","Kabelkickback","Höftabduktion maskin","Sittande vadpress","Pullups","Rak-arms pulldown","T-bar rodd","Inverterad rodd","Shrugs","Bänkpress smal","Lutande bänkpress","Hantelpress plan","Bröstpress maskin","Kabelflyes","Pec deck","Arnoldpress","Omvända flyes","Preacher curl","Hantelcurl lutande","Kabelcurl","Triceps overhead","Bänkdips","Ab wheel","Russian twist","Sidoplanka","Dead bug","Pallof press","Hantelflyes","Lutande hantelflyes","Lutande bänkpress i Smith","Golvpress med hantlar","Bröstpress med kabel","Kabelflyes nedifrån","Sittande kabelflyes","Plattpress","Pullover med hantel","Armhävningar på knä","Armhävningar mot bänk","Armhävningar med fötterna högt","Diamantarmhävningar","Pike-armhävningar","Skulderbladsarmhävningar","Sidolyft i kabel","Framåtlyft","Axelpress i maskin","Landminepress","Stående drag","Omvänd pec deck","Omvända kabelflyes","Y-lyft på bänk","Utåtrotation i kabel","Inåtrotation i kabel","Stående hantelpress","Pushpress","Triceps pushdown med rep","Fransk press med hantel","Skullcrushers med hantlar","Triceps kickback","Katanaextension","Tricepsextension tvärs över","Keenan flap","Keenan flap sagittal","Hantelrodd med bröststöd","Sälrodd","Maskinrodd","Pendlayrodd","Lat prayer","Enarms latsdrag på knä","Latsdrag smalt grepp","Latsdrag underhandsgrepp","Kelso shrugs","Skivstångsshrugs","Enarms kabelrodd","Gorillarodd","Renegaderodd","Skulderbladsdrag i stång","Häng i stång","Marklyft med trapbar","Raka marklyft","Höftsträckning med kabel","Omvända rygglyft","Superman","Fågelhunden","Hantelcurl","Bayesian curl","Spidercurl","Koncentrationscurl","Drag curl","Zottmancurl","Kabelcurl i axelhöjd","Hammercurl tvärs över","Hammercurl med rep","Omvänd curl","Handledscurl","Omvänd handledscurl","Farmers walk","Resväskegång","Knäböj utan vikt","Knäböj i Smith","Landmineknäböj","Sumoknäböj med hantel","Jägarvila","Sissy squat","Omvänd nordic","Bakåtutfall","Gående utfall","Splitböj","Sidoutfall","Enbensknäböj","Sittande lårcurl","Nordic hamstring","Lårcurl på boll","Rumänska marklyft med hantlar","Enbens rumänska marklyft","Enbens höftlyft","Enbens glute bridge","Åsnespark","Höftlyft åt sidan på knä","Höftadduktion i maskin","Knälyft i kabel","Vadpress i benpress","Enbens vadpress","Tålyft mot vägg","Crunch","Situps","Liggande benlyft","Omvänd crunch","Cykelcrunch","Fällkniven","Båten","Hängande knälyft","Knäindrag på boll","Bergsklättrare","Vedhuggaren","Sidoböj med hantel","Kettlebellsving","Kettlebellpress","Thruster med hantlar","Z-press","Frivändning","Upphopp","Jumping jacks","Burpees","Bollslam","Björngång","Nackböj liggande","Nacklyft på mage","Sidosteg med band"]},GYBN=new Map(GYBI.namn.map((n,i)=>[n,i])),GYBAK=['Rygg','Triceps','Baksida lår','Säte','Vader'];
-function gyBild(n,kl=''){const i=GYBN.get(n);if(i!=null)return`<i class="gyb ${kl}" aria-hidden="true" style="--u:url(${GYBI.filer[i/49|0]});--p:${(i%7/6*100).toFixed(2)}% ${((i%49/7|0)/6*100).toFixed(2)}%"></i>`;
+const GYBI={"filer":["ovn/ovn-0-125a165fee.webp","ovn/ovn-1-1be060a84b.webp","ovn/ovn-2-916ff7332b.webp","ovn/ovn-3-9fa9be6aa2.webp","ovn/ovn-4-a428ab2611.webp"],"namn":["Bänkpress","Hantelpress lutande","Armhävningar","Dips","Knäböj","Benpress","Utfall","Bulgarian split squat","Benspark","Marklyft","Rumänska marklyft","Lårcurl","Höftlyft","Vadpress","Chins","Latsdrag","Skivstångsrodd","Sittande rodd","Hantelrodd","Militärpress","Hantelpress axlar","Sidolyft","Face pulls","Bicepscurl","Hammercurl","Triceps pushdown","Skullcrushers","Hängande benlyft","Cable crunch","Plankan","Frontböj","Goblet squat","Hack squat","Step-ups","Sumomarklyft","Good morning","Rygglyft","Glute bridge","Kabelkickback","Höftabduktion maskin","Sittande vadpress","Pullups","Rak-arms pulldown","T-bar rodd","Inverterad rodd","Shrugs","Bänkpress smal","Lutande bänkpress","Hantelpress plan","Bröstpress maskin","Kabelflyes","Pec deck","Arnoldpress","Omvända flyes","Preacher curl","Hantelcurl lutande","Kabelcurl","Triceps overhead","Bänkdips","Ab wheel","Russian twist","Sidoplanka","Dead bug","Pallof press","Hantelflyes","Lutande hantelflyes","Lutande bänkpress i Smith","Golvpress med hantlar","Bröstpress med kabel","Kabelflyes nedifrån","Sittande kabelflyes","Plattpress","Pullover med hantel","Armhävningar på knä","Armhävningar mot bänk","Armhävningar med fötterna högt","Diamantarmhävningar","Pike-armhävningar","Skulderbladsarmhävningar","Sidolyft i kabel","Framåtlyft","Axelpress i maskin","Landminepress","Stående drag","Omvänd pec deck","Omvända kabelflyes","Y-lyft på bänk","Utåtrotation i kabel","Inåtrotation i kabel","Stående hantelpress","Pushpress","Triceps pushdown med rep","Fransk press med hantel","Skullcrushers med hantlar","Triceps kickback","Katanaextension","Tricepsextension tvärs över","Keenan flap","Keenan flap sagittal","Hantelrodd med bröststöd","Sälrodd","Maskinrodd","Pendlayrodd","Lat prayer","Enarms latsdrag på knä","Latsdrag smalt grepp","Latsdrag underhandsgrepp","Kelso shrugs","Skivstångsshrugs","Enarms kabelrodd","Gorillarodd","Renegaderodd","Skulderbladsdrag i stång","Häng i stång","Marklyft med trapbar","Raka marklyft","Höftsträckning med kabel","Omvända rygglyft","Superman","Fågelhunden","Hantelcurl","Bayesian curl","Spidercurl","Koncentrationscurl","Drag curl","Zottmancurl","Kabelcurl i axelhöjd","Hammercurl tvärs över","Hammercurl med rep","Omvänd curl","Handledscurl","Omvänd handledscurl","Farmers walk","Resväskegång","Knäböj utan vikt","Knäböj i Smith","Landmineknäböj","Sumoknäböj med hantel","Jägarvila","Sissy squat","Omvänd nordic","Bakåtutfall","Gående utfall","Splitböj","Sidoutfall","Enbensknäböj","Sittande lårcurl","Nordic hamstring","Lårcurl på boll","Rumänska marklyft med hantlar","Enbens rumänska marklyft","Enbens höftlyft","Enbens glute bridge","Åsnespark","Höftlyft åt sidan på knä","Höftadduktion i maskin","Knälyft i kabel","Vadpress i benpress","Enbens vadpress","Tålyft mot vägg","Crunch","Situps","Liggande benlyft","Omvänd crunch","Cykelcrunch","Fällkniven","Båten","Hängande knälyft","Knäindrag på boll","Bergsklättrare","Vedhuggaren","Sidoböj med hantel","Kettlebellsving","Kettlebellpress","Thruster med hantlar","Z-press","Frivändning","Upphopp","Jumping jacks","Burpees","Bollslam","Björngång","Nackböj liggande","Nacklyft på mage","Sidosteg med band","Bänkpress i Smith","Nedåtlutande bänkpress","Lutande bröstpress i maskin","Assisterade dips","Assisterade chins","Enarms latsdrag","Kabelrodd brett grepp","Framåtlutad hantelrodd","T-bar rodd med bröststöd","Upphöjda marklyft","Skivstångscurl","Preacher curl med hantel","Curlmaskin","Hammercurl på lutande bänk","Dipsmaskin","Enarms pushdown","Fransk press med stång","Framåtlyft i kabel","Y-lyft i kabel","Omvända flyes på lutande bänk","Sidolyft i maskin","Axelpress i Smith","Kabelshrugs","Knäböj med hantlar","Knäböj med upphöjda hälar","Boxböj","Bältesböj","Pendelknäböj","Enbens benpress","Splitböj med främre foten högt","Korsutfall","Stående lårcurl i kabel","Rumänska marklyft i Smith","Höftlyft i Smith","Höftabduktion i kabel","Musslan","Vadpress i Smith","Copenhagen-planka","Crunch i maskin","Situps på lutande bänk","Skålen","Saxsparkar","Axeltouch i planka","Knälyft i ställning","Bålrotation i kabel","Vindrutetorkare"]},GYBN=new Map(GYBI.namn.map((n,i)=>[n,i])),GYBAK=['Rygg','Triceps','Baksida lår','Säte','Vader'];
+function gyBild(n,kl=''){const i=GYBN.get(n)??GYBN.get(gyInfo(n).som);if(i!=null)return`<i class="gyb ${kl}" aria-hidden="true" style="--u:url(${GYBI.filer[i/49|0]});--p:${(i%7/6*100).toFixed(2)}% ${((i%49/7|0)/6*100).toFixed(2)}%"></i>`;
   const g=gyInfo(n).p[0];return`<i class="gyb sil ${kl}" aria-hidden="true">${gyKropp2(g?{[g]:1}:{},{vy:[GYBAK.includes(g)?'bak':'fram']})}</i>`}
 const gySkala=(a,b,t='')=>`<div class="gyskala"><span>${a}</span><i></i><span>${b}</span>${t?`<em>${t}</em>`:''}</div>`;
 
@@ -5123,27 +5292,29 @@ function gyLib(){const q=$('#gyLQ').value.trim().toLowerCase(),ix=gyIx(),hist=ne
     $('#gyLib').innerHTML=(S0.length?`<h2>Senast använda</h2><ol class="gyplan" tabindex="0" aria-label="Senast använda">${S0.map(o=>`<li><button type="button" data-gy="ovn" data-n="${esc(o.n)}">${gyBild(o.n)}<b>${esc(o.n)}</b><span>${o.pass.length} pass</span></button></li>`).join('')}</ol>`:'')
       +`<h2>Välj muskel</h2><div class="gymr">${GYG.map(g=>`<button type="button" class="${kl(g)}" data-gy="libm" data-g="${g}">${vy(g)}<b>${g}</b><span>${n(g)}</span></button>`).join('')}</div><div class="gychips">${GYGX.map(g=>`<button type="button" data-gy="libm" data-g="${g}">${g}</button>`).join('')}<button type="button" data-gy="libm">Visa alla</button></div>`;return}
   $('#gyLib').innerHTML=[...(gyFm?[gyFm]:[]),...[...GYG,...GYGX,''].filter(g=>!gyFm||g!==gyFm)].map(g=>{const X=L.filter(x=>(x.p[0]||'')===g);return X.length?`<section class="gygrp${kl(g)}"><h2>${GYG.includes(g)?vy(g):''}${g||'Övrigt'}</h2><div class="gyvl">${X.map(x=>{const h=hist.get(x.n.toLowerCase()),e=h?.pass.findLast(p=>p.e)?.e;return`<button type="button" class="bi" data-gy="ovn" data-n="${esc(x.n)}">${gyBild(x.n)}<b>${esc(x.n)}</b><span>${x.ca?'Ungefärlig':GYU[x.u]||''}${x.egen?' · egen':''}${x.l&&x.l!=='N'?' · '+GYFL[x.l].toLowerCase():''}${h?` · ${h.pass.length} pass${e?`, ca ${nf(e.v,0)} kg`:''}`:''}</span></button>`}).join('')}</div></section>`:''}).join('')||'<p class="gytom">Ingen övning matchar. Prova ett annat ord, eller skapa en egen.</p>'}
-function gyOvnBlad(n){const x=gyInfo(n),ix=gyIx(),E=[...ix.E.values()].filter(o=>o.n.toLowerCase()===x.n.toLowerCase()).sort((a,b)=>b.pass.length-a.pass.length),o=E[0],s=S.gymNu,iLive=s&&s.ex.some(e=>e.n.toLowerCase()===x.n.toLowerCase()),v={};for(const g of x.i)v[g]=.35;for(const g of x.p)v[g]=1;
+function gyOvnBlad(n){const x=gyInfo(n),vis=GYBK.get(String(x.som||'').toLowerCase()),T=vis||x,ix=gyIx(),E=[...ix.E.values()].filter(o=>o.n.toLowerCase()===x.n.toLowerCase()).sort((a,b)=>b.pass.length-a.pass.length),o=E[0],s=S.gymNu,iLive=s&&s.ex.some(e=>e.n.toLowerCase()===x.n.toLowerCase()),v={};for(const g of x.i)v[g]=.35;for(const g of x.p)v[g]=1;
   const q=o?.pass.filter(p=>p.e)||[],R=o?o.pass.slice(-4).reverse():[];
   gyBlad(x.n,`<div class="gyo3" id="gyO3" hidden></div><div class="row" id="gyO3k" hidden><button type="button" data-gy="opaus" aria-pressed="false">Pausa</button><button type="button" data-gy="osakta" aria-pressed="false">Långsamt</button></div>
    <div class="gyos">${gyKropp2(v)}<div>${x.p.length?`<p><b>${esc(x.p.join(', '))}</b>${x.i.length?`<br><span class="mute">Hjälper till: ${esc(x.i.map(g=>g.toLowerCase()).join(', '))}</span>`:''}</p>`:''}<p class="mute">${GYU[x.u]||''}${x.l?'. '+GYFL[x.l]:''}${x.s==='A'?'. Görs en sida i taget':x.s?'. Går att köra en sida i taget':''}${x.ca?'. Musklerna är gissade av namnet.':''}</p></div></div>
-   ${x.t?`<h3>Gör så här</h3><p class="gytek">${esc(x.t)}.</p>`:''}${GYST.has(x.n)?`<h3>Vad stödet gör</h3><p class="gytek">${GYST.get(x.n)}.</p>`:''}${x.f?.length?`<h3>Vanliga fel</h3><ul class="gyfel">${x.f.map(f=>`<li>${esc(f[0].toUpperCase()+f.slice(1))}</li>`).join('')}</ul>`:''}
-   ${x.t?`<p class="mute">${x.l==='H'?'Lär dig den här av en tränare på plats, med lätt stång, innan du lägger på vikt.':'Be någon kunnig titta på din teknik när du lär dig fria vikter.'}</p>`:''}
+   ${vis?`<p class="mute">Rörelsen som visas: ${esc(vis.n)}${x.ca?', den närmaste i listan':''}.</p>`:''}${T.t?`<h3>Gör så här</h3><p class="gytek">${esc(T.t)}.</p>`:''}${GYST.has(T.n)?`<h3>Vad stödet gör</h3><p class="gytek">${GYST.get(T.n)}.</p>`:''}${T.f?.length?`<h3>Vanliga fel</h3><ul class="gyfel">${T.f.map(f=>`<li>${esc(f[0].toUpperCase()+f.slice(1))}</li>`).join('')}</ul>`:''}
+   ${T.t?`<p class="mute">${T.l==='H'?'Lär dig den här av en tränare på plats, med lätt stång, innan du lägger på vikt.':'Be någon kunnig titta på din teknik när du lär dig fria vikter.'}</p>`:''}
    <h3>Din historik</h3>${o?`<div id="gyOc"></div><table class="gypt">${R.map(p=>`<tr><th>${esc(gyD(p.date))}</th><td>${p.sets.map(s=>`<span>${s.kg?gyKg(s.kg)+'×':''}${s.r}${x.tid?' s':''}</span>`).join(' ')}</td></tr>`).join('')}</table><button type="button" class="gytxt" data-gy="till" data-k="${esc(o.k)}">All statistik för övningen</button>`:'<p>Inte provad än.</p>'}
-   ${x.egen?`<div class="row"><button type="button" data-gy="egen" data-n="${esc(x.n)}">Ändra övningen</button><button type="button" data-gy="egenbort" data-n="${esc(x.n)}">Ta bort</button></div>`:x.ca&&x.n?`<button type="button" data-gy="egen" data-n="${esc(x.n)}">Välj muskler för övningen</button>`:''}
+   ${x.egen?`<div class="row"><button type="button" data-gy="egen" data-n="${esc(x.n)}">Ändra övningen</button><button type="button" data-gy="egenbort" data-n="${esc(x.n)}">Ta bort</button></div>`:x.ca&&x.n?`<button type="button" data-gy="egen" data-n="${esc(x.n)}">${vis?'Välj muskler och rörelse':'Välj muskler och visning'}</button>`:''}
    ${gyLEl.open&&iLive?'':`<div class="gyfot"><button type="button" class="pri gystor" data-gy="medovn" data-n="${esc(x.n)}">${s?'Lägg till i passet':'Starta pass med övningen'}</button></div>`}`);
   if(q.length>1)gyDia($('#gyOc'),{typ:'linje',h:150,namn:'Uppskattat 1RM',xt:d=>gyD(dkey(new Date(2000,0,1+d-gyDn('2000-01-01')))),pts:q.slice(-40).map(p=>({x:p.d,y:p.e.v,hal:p.e.grov,t:`<b>ca ${nf(p.e.v,0)} kg</b> ${gySetT(p.e.s,x)} · ${esc(gyD(p.date))}`}))});
-  gyOStart(x.n)}
+  gyOStart(T.n)}
 async function gyOStart(n){const t=++gyOn;try{const K=await tre3d('kropp');if(t!==gyOn||typeof K?.ovning!=='function'||!K.ovningar?.includes(n))return;gyKStang();const el=$('#gyO3');el.hidden=false;const o=await K.ovning(el,{niva:treNiva(),rm:matchMedia('(prefers-reduced-motion:reduce)').matches,id:n});if(t!==gyOn){o.stang();return}gyO3=o;$('#gyO3k').hidden=false}
   catch(e){console.warn('övningen i 3D',e);if(t===gyOn&&$('#gyO3'))$('#gyO3').hidden=true}}
 GYA.opaus=b=>{const p=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',p);b.textContent=p?'Spela':'Pausa';gyO3?.paus(p)};GYA.osakta=b=>{const p=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',p);gyO3?.takt(p?.4:1)};
 GYA.medovn=b=>{const n=b.dataset.n;$('#gySheet').close();if(S.gymNu){if(!gyLEl.open)gyLiveOppna();gyLaggTill(n)}else gyStarta('Eget pass',[[n,3,...(gyInfo(n).tid?[30,60]:[8,12])]])};
 GYA.egen=b=>{const n=b.dataset.n,x=n?gyInfo(n):{n:'',p:[],i:[],u:'S',m:'Ö'};gyBlad(n?'Ändra övning':'Egen övning',`<div class="gyfalt"><label for="gyEn">Namn</label><input id="gyEn" maxlength="60" value="${esc(x.n)}"><label for="gyEp">Huvudmuskel</label><select id="gyEp">${GYG.map(g=>`<option${x.p[0]===g?' selected':''}>${g}</option>`).join('')}</select>
-   <label for="gyEu">Utrustning</label><select id="gyEu">${Object.entries(GYU).map(([k,t])=>`<option value="${k}"${x.u===k?' selected':''}>${t}</option>`).join('')}</select><label for="gyEm">Rörelse</label><select id="gyEm">${[['T','Tryck ifrån dig'],['D','Dra mot dig'],['K','Ben, böja knäna'],['H','Ben, fälla i höften'],['B','Mage och bål'],['Ö','Annat']].map(([k,t])=>`<option value="${k}"${x.m===k?' selected':''}>${t}</option>`).join('')}</select></div>
+   <label for="gyEu">Utrustning</label><select id="gyEu">${Object.entries(GYU).map(([k,t])=>`<option value="${k}"${x.u===k?' selected':''}>${t}</option>`).join('')}</select><label for="gyEm">Rörelse</label><select id="gyEm">${[['T','Tryck ifrån dig'],['D','Dra mot dig'],['K','Ben, böja knäna'],['H','Ben, fälla i höften'],['B','Mage och bål'],['Ö','Annat']].map(([k,t])=>`<option value="${k}"${x.m===k?' selected':''}>${t}</option>`).join('')}</select>
+   <label for="gyEv">Visa rörelsen som</label><select id="gyEv"><option value="">Ingen visning</option>${[...GYG,...GYGX].map(g=>`<optgroup label="${g}">${GYB.filter(y=>y.p[0]===g).map(y=>`<option${x.som===y.n?' selected':''}>${esc(y.n)}</option>`).join('')}</optgroup>`).join('')}</select></div>
    <h3>Hjälpmuskler</h3><div class="gychips" id="gyEi">${GYG.map(g=>`<button type="button" aria-pressed="${x.i.includes(g)}">${g}</button>`).join('')}</div><p id="gyEf" role="status"></p><div class="gyfot"><button type="button" class="pri gystor" id="gyEs">Spara övningen</button></div>`);
+  let valt=!!x.som;$('#gyEv').onchange=()=>{valt=true};$('#gyEn').oninput=e=>{if(!valt)$('#gyEv').value=gySom(e.target.value).x?.n||''};
   $('#gyEi').onclick=e=>{const k=e.target.closest('button');if(k)k.setAttribute('aria-pressed',k.getAttribute('aria-pressed')!=='true')};
   $('#gyEs').onclick=()=>{const nn=$('#gyEn').value.trim(),p=$('#gyEp').value,k=nn.toLowerCase();if(!nn){$('#gyEf').textContent='Ge övningen ett namn.';$('#gyEn').focus();return}if(GYBK.has(k)||gyEgna().some(y=>y.n.toLowerCase()===k&&y.n!==n)){$('#gyEf').textContent='Den övningen finns redan.';return}
-    const y={n:nn,p:[p],i:$$('#gyEi [aria-pressed="true"]').map(z=>z.textContent).filter(g=>g!==p),u:$('#gyEu').value,m:$('#gyEm').value,t:'',f:[],egen:1};if(n&&n!==nn){for(const w of gyW())for(const e of gyXx(w))if(String(e.n).toLowerCase()===n.toLowerCase())e.n=nn;for(const e of S.gymNu?.ex||[])if(e.n===n)e.n=nn}
+    const y={n:nn,p:[p],i:$$('#gyEi [aria-pressed="true"]').map(z=>z.textContent).filter(g=>g!==p),u:$('#gyEu').value,m:$('#gyEm').value,t:'',f:[],egen:1,...($('#gyEv').value?{som:$('#gyEv').value}:{})};if(n&&n!==nn){for(const w of gyW())for(const e of gyXx(w))if(String(e.n).toLowerCase()===n.toLowerCase())e.n=nn;for(const e of S.gymNu?.ex||[])if(e.n===n)e.n=nn}
     S.gym.egna=[...gyEgna().filter(z=>z.n!==n),y];gySpar();gyRender();gyOvnBlad(nn)}};
 GYA.egenbort=b=>{const f=gyEgna();S.gym.egna=f.filter(x=>x.n!==b.dataset.n);gySpar();$('#gySheet').close();gyRender();gySag(b.dataset.n+' är borttagen ur listan. Loggade set finns kvar.',()=>{S.gym.egna=f;gySpar();gyRender()})};
 
@@ -5162,13 +5333,22 @@ Skriv kort med vanlig text utan rubriker eller listtecken: vad som går bra, var
 /* ---------- Program för muskeltillväxt. Reglerna och källorna står i docs/fakta-kropp.md, B5. ----------
    Appen bygger alltid ett eget program först (gpBygg). AI:n får ändra det efter elevens önskemål, och gpKoll granskar svaret.
    S.gym.prog={namn,info,vana,pass:[{namn,ex:[[övning,set,lo,hi,uni,rir,vila,varför,superset]]}]}, S.gym.progf = förra programmet, S.gym.pval = inställningarna */
-const GPU={stang:'Skivstång',hantel:'Hantlar',bank:'Ställbar bänk',kabel:'Kabelmaskin',smith:'Smithmaskin',benpress:'Benpress',hack:'Hack squat',benspark:'Benspark',curlsitt:'Sittande lårcurl',curlligg:'Liggande lårcurl',vad:'Vadmaskin, stående',vadsitt:'Vadmaskin, sittande',abd:'Höftabduktion',add:'Höftadduktion',brost:'Bröstpress',pec:'Pec deck',axel:'Axelpress',rodd:'Roddmaskin',lats:'Latsdrag',chins:'Chinsstång',dips:'Dipsställning',manschett:'Manschett till kabel',kula:'Kettlebell',boll:'Träningsboll',band:'Gummiband',trap:'Trapbar',ovrigt:'Bollar och hjul'};
-const GPP={full:['Fullt gym',Object.keys(GPU).filter(k=>!/trap|ovrigt/.test(k))],litet:['Litet gym',['stang','hantel','bank','kabel','lats','benpress','chins']],hantel:['Hantlar hemma',['hantel','bank']],kropp:['Bara kroppen',[]]};
+const GPU={stang:'Skivstång',hantel:'Hantlar',bank:'Ställbar bänk',kabel:'Kabelmaskin',smith:'Smithmaskin',benpress:'Benpress',hack:'Hack squat',benspark:'Benspark',curlsitt:'Sittande lårcurl',curlligg:'Liggande lårcurl',vad:'Vadmaskin, stående',vadsitt:'Vadmaskin, sittande',abd:'Höftabduktion',add:'Höftadduktion',brost:'Bröstpress',pec:'Pec deck',axel:'Axelpress',rodd:'Roddmaskin',lats:'Latsdrag',chins:'Chinsstång',dips:'Dipsställning',manschett:'Manschett till kabel',kula:'Kettlebell',boll:'Träningsboll',band:'Gummiband',trap:'Trapbar',fler:'Fler maskiner (curl, dips, sidolyft, crunch)',ovrigt:'Bollar och hjul'};
+const GPP={full:['Fullt gym',Object.keys(GPU).filter(k=>!/trap|ovrigt|fler/.test(k))],litet:['Litet gym',['stang','hantel','bank','kabel','lats','benpress','chins']],hantel:['Hantlar hemma',['hantel','bank']],kropp:['Bara kroppen',[]]};
 // Vad varje övning kräver. + = allt behövs, / = något av dem. Saknas raden gäller redskapet i övningslistan.
-const GPQ={};for(const r of`Hantelpress lutande,Hantelpress plan,Hantelflyes,Lutande hantelflyes,Hantelrodd med bröststöd,Hantelcurl lutande,Spidercurl,Kelso shrugs,Y-lyft på bänk,Pullover med hantel,Skullcrushers med hantlar:hantel+bank
+const GPQ={};for(const r of`Hantelpress lutande,Hantelpress plan,Hantelflyes,Lutande hantelflyes,Hantelrodd med bröststöd,Hantelcurl lutande,Spidercurl,Kelso shrugs,Y-lyft på bänk,Pullover med hantel,Skullcrushers med hantlar,Preacher curl med hantel,Hammercurl på lutande bänk,Omvända flyes på lutande bänk:hantel+bank
 Bänkpress,Bänkpress smal,Lutande bänkpress,Skullcrushers,Höftlyft,Sälrodd:stang+bank
 Preacher curl:stang+bank/hantel+bank
-Lutande bänkpress i Smith:smith+bank
+Lutande bänkpress i Smith,Bänkpress i Smith,Axelpress i Smith,Höftlyft i Smith:smith+bank
+Nedåtlutande bänkpress,Boxböj:stang+bank
+Rumänska marklyft i Smith,Vadpress i Smith:smith
+Lutande bröstpress i maskin:brost
+T-bar rodd med bröststöd:rodd
+Assisterade dips,Assisterade chins,Dipsmaskin,Curlmaskin,Sidolyft i maskin,Crunch i maskin,Bältesböj,Pendelknäböj:fler
+Enbens benpress:benpress
+Knälyft i ställning:dips
+Stående lårcurl i kabel,Höftabduktion i kabel:kabel+manschett
+Situps på lutande bänk:bank
 Knäböj i Smith:smith
 Benpress,Vadpress i benpress:benpress
 Hack squat:hack
@@ -5183,7 +5363,7 @@ Bröstpress maskin:brost
 Pec deck,Omvänd pec deck:pec
 Axelpress i maskin:axel
 Maskinrodd:rodd
-Latsdrag,Latsdrag smalt grepp,Latsdrag underhandsgrepp:lats/kabel
+Latsdrag,Latsdrag smalt grepp,Latsdrag underhandsgrepp,Enarms latsdrag:lats/kabel
 Chins,Pullups,Hängande benlyft,Hängande knälyft,Skulderbladsdrag i stång,Häng i stång:chins
 Dips:dips
 Inverterad rodd:stang/smith
